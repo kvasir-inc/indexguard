@@ -147,7 +147,7 @@ The ledger is a proposed asset whose defensibility is unvalidated. Proposed prod
 
 1. **Opt-in only.** Benchmark participation is separate explicit consent; a Radar customer never feeds the ledger by default.
 2. **Pseudonymization at the boundary; anonymization is not claimed.** Clause terms are normalized (sector/size/language-region buckets) before touching the corpus; re-identification controls remain #8.
-3. **Two suppression floors.** Subscriber-facing named benchmarks require **k ≥ 50** normalized observations; the public category-level index requires **k ≥ 200** per cell. Below the floor: *"not yet enough peer data"* — honesty as a feature.
+3. **Two proposed suppression floors.** Subscriber-facing named benchmarks would require **50 distinct independent peers**; the public category-level index would require **200 distinct independent peers** per cell. `n` means distinct independent peers, not normalized observation rows. Grain, distinct-peer counting, k enforcement, and anonymization remain OPEN #8. Below a validated floor, the proposed message would be *"not yet enough peer data"*; no enforcement or honesty guarantee is claimed.
 4. **Explicit `n=` and methodology on every proposed claim.** Median, p25–p75 band, normalization basis, and observation vintage would be printed with every figure. UWG Art. 3(1)(e) is VERIFIED only for its statutory comparison wording; BGE 132 III 414 and application to a specific benchmark remain OPEN for counsel. Neutral phrasing and no self-favoring are proposed internal controls.
 5. **Seeding without synthetic data.** The corpus pilot seeds the first cells; empty categories stay empty until real data exists.
 6. **Longitudinal, not snapshot.** The proposed ledger would store sequences to support peer-band comparisons; any appreciation or defensibility over time remains a hypothesis.
@@ -169,7 +169,7 @@ The ledger is a proposed asset whose defensibility is unvalidated. Proposed prod
 - Never that any notice is legally valid, enforceable, or "watertight" — the proposed output is a factual `Clause Calculation Trace`, not a legal-validity assertion or regulatory clearance.
 - Never a recovery guarantee, a success rate promise, or an outcome seal — every worked figure carries `[ILLUSTRATIVE EXAMPLE]`.
 - Never "we handle it for you" — the user sends every notice; no dispatch, custody, or intermediary role is proposed, and the regulatory perimeter remains OPEN for counsel.
-- Never a benchmark without its `n=`, methodology, and normalization basis; never a named-vendor comparison below the `k ≥ 50` subscriber floor or a public category index below `k ≥ 200`.
+- Never a benchmark without its `n=`, methodology, and normalization basis; the proposed `k ≥ 50` subscriber and `k ≥ 200` public floors mean distinct independent peers, with grain, counting, enforcement, and anonymization OPEN #8.
 - Never an interpretation of an ambiguous clause — refusal with fiduciary referral, always.
 - Never publish combined portfolio headlines before either product has live customer data.
 
@@ -195,7 +195,7 @@ A product whose value is "the math you can defend" must be conspicuously defensi
 - *"My CLM tool already reminds me of deadlines."* — Good — keep it. The bounded review did not establish whether each tool computes CHF adjustments or drafts notices, so no capability-absence claim is made. IndexGuard’s pinned-trace and user-sent draft workflow remains a proposal.
 - *"Is the output legally binding advice?"* — The proposal is a calculation record with citations, not an assertion of legal validity. You send the notice and your fiduciary reviews it; ambiguous clauses are refused. Whether the workflow constitutes regulated legal activity remains OPEN for counsel.
 - *"Why was my lease quarantined or rejected?"* — Lease exclusion is a proposed product-scope and risk decision with human review/appeal, not an automated legal determination. Limited OR/VMWG form and indexation rules are verified; BGE 110 II 494 and case-specific effects remain OPEN for counsel. IndexGuard targets outgoing B2B customer contracts.
-- *"What if your benchmark is wrong?"* — Every proposed figure would show its `n=`, methodology, normalization basis, and observation vintage. Below the applicable proposed subscriber or public suppression floor, nothing would be shown.
+- *"What if your benchmark is wrong?"* — Every proposed figure would show its distinct-peer `n=`, methodology, normalization basis, and observation vintage. Below the applicable proposed subscriber or public suppression floor, nothing would be shown; counting and enforcement remain OPEN #8.
 - *"We only have 8 contracts."* — The Radar tier covers up to 50; one correctly executed 2% escalation on a CHF 500k/yr contract returns the fee ~10× `[ILLUSTRATIVE EXAMPLE]`.
 
 ---

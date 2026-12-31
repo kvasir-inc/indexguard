@@ -11,7 +11,7 @@
 
 ## 1. Executive Summary
 
-**IndexGuard** is the revenue-side mirror of [`kvasir-inc/flusswaechter`](https://github.com/kvasir-inc/flusswaechter): where Flusswächter audits *outgoing spend*, IndexGuard audits *incoming contractual revenue*. Swiss B2B service, maintenance, IT/MSP, cleaning/security, engineering, and industrial-supply SMEs upload their **outgoing customer contract PDFs once**; a confidence-gated multimodal extractor maps every clause into a **closed 4-family Swiss clause whitelist** (*reine Indexklausel*, *Kostenelement-/Spannungsklausel*, *Preisvorbehalt*, *Verzugszins/Fristen*); a deterministic engine syncs **version-pinned official `BFS LIK / EPI / PPI / BAUPREISINDEX` series** (published with the BFS *Anwendungsempfehlungen zur Indexierung* `[UNVERIFIED — claim-level source pending]`) and **`OR Art. 104 Abs. 1` statutory default interest (5% p.a.)** (rate verified in [LEGAL_REVIEW.md](LEGAL_REVIEW.md); day-count/application OPEN) — and delivers a rolling **60–90-Day Revenue Trigger Radar**, exact CHF adjustment traces citing the contract paragraph + pinned BFS snapshot, user-sent adjustment-notice drafts (DE/FR/IT/EN), and an **Opt-in pseudonymized Cross-SME Swiss Escalation-Norms Benchmark Ledger** (`k ≥ 50` subscriber-gated, `k ≥ 200` public category index).
+**IndexGuard** is the revenue-side mirror of [`kvasir-inc/flusswaechter`](https://github.com/kvasir-inc/flusswaechter): where Flusswächter audits *outgoing spend*, IndexGuard audits *incoming contractual revenue*. Swiss B2B service, maintenance, IT/MSP, cleaning/security, engineering, and industrial-supply SMEs upload their **outgoing customer contract PDFs once**; a confidence-gated multimodal extractor maps every clause into a **closed 4-family Swiss clause whitelist** (*reine Indexklausel*, *Kostenelement-/Spannungsklausel*, *Preisvorbehalt*, *Verzugszins/Fristen*); a deterministic engine syncs **version-pinned official `BFS LIK / EPI / PPI / BAUPREISINDEX` series** (published with the BFS *Anwendungsempfehlungen zur Indexierung* `[UNVERIFIED — claim-level source pending]`) and **`OR Art. 104 Abs. 1` statutory default interest (5% p.a.)** (rate verified in [LEGAL_REVIEW.md](LEGAL_REVIEW.md); day-count/application OPEN) — and delivers a rolling **60–90-Day Revenue Trigger Radar**, exact CHF adjustment traces citing the contract paragraph + pinned BFS snapshot, user-sent adjustment-notice drafts (DE/FR/IT/EN), and an **Opt-in pseudonymized Cross-SME Swiss Escalation-Norms Benchmark Ledger** (**proposed floors:** 50/200 distinct independent peers for subscriber/public; distinct-peer `n`, k enforcement, and anonymization OPEN #8).
 
 - **Buyer:** Swiss B2B SMEs (5–99 FTE: 122,749 firms `[UNVERIFIED — claim-level source pending]` out of 629,975 KMU) and their fiduciaries (*Treuhänder*; 12,772 NOGA-6920 firms `[UNVERIFIED — claim-level source pending]`) via white-label multi-entity reports.
 - **Competitive hypothesis:** the original dossier proposed that portfolio ingestion, pinned BFS computation, and a cross-SME corpus might differentiate the product. Competitor capabilities, prices, and absence claims are UNVERIFIED and no wargame-based validation is claimed.
@@ -69,10 +69,10 @@ Swiss B2B SMEs **may** hold portfolios of long-term customer contracts (facility
 - **Proposed Swiss-hosted design (compliance unverified), Paddle MoR, annual-invoicing bank-transfer option (3.5% fee verified in MSA clause 3.2; CHF conversion unverified).**
 
 ### 3.2 Phase 2 (Months 6–18) — the moat
-- **Opt-in pseudonymized Cross-SME Swiss Escalation-Norms Benchmark Ledger:** normalized clause-family × index-type × collar/cap × window × sector × canton series. Public category-level until `k ≥ 200` per category; named peer norms subscriber-gated at `k ≥ 50` with explicit `n=` on every figure, neutral medians, disclosed methodology.
+- **Proposed opt-in pseudonymized Cross-SME Swiss Escalation-Norms Benchmark Ledger:** normalized clause-family × index-type × collar/cap × window × sector × canton series. Proposed public/subscriber floors are 200/50 **distinct independent peers** per category, with explicit `n=` on every figure, neutral medians, and disclosed methodology. Grain, distinct-peer counting, k enforcement, and anonymization remain OPEN #8.
 - **Benchmark Pro tier:** *"Your service contracts escalate at LIK+0% with a 12-month window; peer median across n=85 Swiss facility-services SMEs is LIK with a ±2% collar, annual"* + a renewal **under-pricing scorecard** per contract.
 - **Fiduciary white-label portal:** up to 15 client entities, white-label PDFs, batch ingestion — fiduciaries hold their clients' contract archives; the channel multiplies.
-- **Quarterly "Swiss B2B Escalation-Norms Index"** — pseudonymized aggregate publication (anonymization unproven) (PR/SEO asset).
+- **Proposed quarterly "Swiss B2B Escalation-Norms Index"** — pseudonymized aggregate publication (anonymization unproven; distinct-peer `n`/k enforcement OPEN #8) (PR/SEO hypothesis).
 
 ### 3.3 End-to-End User Journey (self-serve, <15 minutes to first value)
 
@@ -115,7 +115,7 @@ Every monthly report is a **ranked list of contract revenue events**, not a dash
 | `Clause Calculation Trace` on every figure | Auditable line-by-line by the customer's own *Treuhänder*: clause text + pinned BFS snapshot + arithmetic |
 | Version-pinned BFS snapshots | "Which LIK value did we use on date X?" is always answerable — audit-safe by construction |
 | Lease quarantine/review at upload | Proposed scope control; no liability elimination or legal-validity guarantee is claimed |
-| `k ≥ 50` suppression + explicit `n=` | No benchmark published on thin data — honesty as the product's signature |
+| `k ≥ 50` proposed distinct-peer suppression + explicit `n=` | Proposed only; distinct-peer counting, k enforcement, and anonymization remain OPEN #8 — no thin-data or honesty guarantee |
 | User-sent notices, no proposed dispatch | Proposed workflow boundary; UPL and other regulatory questions remain OPEN for counsel |
 | 10-fiduciary vouching gate before public launch | Trust cold-start solved by co-ownership of the accuracy record (8/10 must vouch) |
 
@@ -127,7 +127,7 @@ Every monthly report is a **ranked list of contract revenue events**, not a dash
 |---|---|---|---|
 | **Free Clause-Scan** | **CHF 0** | Scan up to 2 contracts → detected trigger count + window dates only; no CHF amounts or drafts | SEO magnet / lead gen |
 | **Revenue Radar** | **CHF 79/mo · CHF 790/yr** | Up to 50 active customer contracts; monthly BFS LIK/EPI/PPI/BAUPREISINDEX sync; 60–90-day pre-notice alerts; `Clause Calculation Trace`; user-sent notice drafts; PWA push | 5–20 FTE SMEs |
-| **Benchmark Pro** | **CHF 149/mo · CHF 1,490/yr** | Up to 200 contracts + Escalation-Norms Ledger (`k ≥ 50`, `n=` shown) + renewal under-pricing scorecard + renegotiation dossier | 20–100 FTE SMEs |
+| **Benchmark Pro** | **CHF 149/mo · CHF 1,490/yr** | Up to 200 contracts + Escalation-Norms Ledger (proposed `k ≥ 50` distinct-peer floor, `n=` shown; grain, counting, enforcement, and anonymization OPEN #8) + renewal under-pricing scorecard + renegotiation dossier | 20–100 FTE SMEs |
 | **Fiduciary / Multi-Entity** | **CHF 249/mo · CHF 2,490/yr** | Up to 15 client entities (+ CHF 12/mo per extra), white-label client reports, batch ingestion | *Treuhänder* (multiplier channel) |
 
 - **Financial projections and sensitivity inputs:** use [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) §3–§4 as the canonical hypothesis set and [FINANCIAL_RECOMPUTATION.md](FINANCIAL_RECOMPUTATION.md) for independent arithmetic. Superseded conflicting values are not repeated here.
@@ -146,7 +146,7 @@ Every monthly report is a **ranked list of contract revenue events**, not a dash
 - Swiss SME communities and Accountex-class content adjacency — content, never cold outreach.
 
 **Stage 3 — Scale hypotheses (M9–M24; targets use FINANCIAL_MODEL §4).**
-- **Quarterly Swiss B2B Escalation-Norms Index** (pseudonymized, category-level; anonymization unproven, `k ≥ 200`): a proposed PR/SEO and Benchmark-Pro hypothesis; no publication or conversion outcome is guaranteed.
+- **Quarterly Swiss B2B Escalation-Norms Index** (pseudonymized, category-level; anonymization unproven, proposed `k ≥ 200` **distinct independent peer** floor): a proposed PR/SEO and Benchmark-Pro hypothesis; grain, counting, and enforcement remain OPEN #8; no publication or conversion outcome is guaranteed.
 - Programmatic SEO pages per clause family/sector ("Indexierung in Facility-Service-Verträgen: was üblich ist").
 - Fiduciary channel development (office targets are not canonicalized; see FINANCIAL_MODEL §4).
 
@@ -205,7 +205,7 @@ No cold outbound, no paid-ad burn, no demo-gating, no enterprise RFPs, no "book 
 | 3 | **Closed clause-schema whitelist + confidence gate:** non-conforming or <0.93-confidence clauses output `Verify Yourself — Not Computed` — no CHF figure or draft letter. | OR Art. 398 duty-of-care text VERIFIED; vendor/AI application and SAV KI-Wegleitung remain OPEN/UNVERIFIED |
 | 4 | **Proposed no-assurance vocabulary and no dispatch:** banned words include *"rechtssicher"*, *"Seal"*, and *"guaranteed claim"*. Output is a proposed factual `Clause Calculation Trace`; the user sends every notice. | UWG Art. 3(1)(e) verified; UPL/FINMA/SchKG and other regulatory questions remain OPEN (LEGAL_REVIEW.md §4) |
 | 5 | **Proposed version-pinned primary BFS snapshots:** every proposed calculation would pin exact series ID, base year, release date, and index value; implementation and anti-cache controls are UNVERIFIED #9. | BFS LIK/EPI/PPI/BAUPREISINDEX *Anwendungsempfehlungen*; metadata/citations remain #9 |
-| 6 | **Proposed benchmark hygiene:** disclosed methodology, neutral medians, `n=` on every figure, `k ≥ 50` subscriber floor, `k ≥ 200` public category floor, no self-favoring. | UWG Art. 3(1)(e) verified; BGE 132 III 414 application remains OPEN for counsel |
+| 6 | **Proposed benchmark hygiene:** disclosed methodology, neutral medians, `n=` on every figure, proposed 50/200 **distinct independent peer** subscriber/public floors, no self-favoring. | UWG Art. 3(1)(e) verified only for statutory wording; BGE 132 III 414 application remains OPEN for counsel; grain, distinct-peer `n`, k enforcement, and anonymization OPEN #8 |
 | 7 | **Competitive lead list and bounded quarterly re-sweep:** no matrix, price, or capability-absence claim is approved without claim-level evidence. | Proposed anti-falsification guardrail |
 | 8 | **Social-charge accounting:** P50 Y1/Y2/Y3 rates are 5.741%/10.0%/10.0%; P25 uses the CHF 530 minimum / 6.728% / 10.0%. P50 Y1 net is CHF 24,418.08 and P25 Y2 net is CHF 36,488.01 before cantonal tax and the excluded admin-cost supplement. | [AHV/IV Merkblatt 2.02](https://www.ahv-iv.ch/p/2.02.d) pp. 5–6 VERIFIED; profit-proxy application and any supplement amount remain OPEN |
 | 9 | **Strict hypothesis tagging:** zero present-tense traction claims; **0 customers, 0 audited contracts stated upfront**; every financial/ops/conversion/prevalence figure carries `[PRE-LAUNCH HYPOTHESIS]`. | Proposed hypothesis-tagging guardrail |

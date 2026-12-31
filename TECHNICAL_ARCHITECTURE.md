@@ -55,9 +55,9 @@ flowchart TB
         E1["Daily Cloud Run Job:\nofficial BFS opendata / STAT-TAB sync\n(LIK, EPI/PPI, Baupreisindex;\nofficial chaining tables)"]
         E2["bfs_index_snapshot rows:\nseries ID, base year, release date,\nvalue, payload sha256"]
     end
-    subgraph LEDGER["Escalation-Norms Ledger (k-gated, pseudonymized; anonymization unproven)"]
-        F1["One-way projection job\n(HMAC pseudonym, generalization)"]
-        F2["escalation_norm_mv:\nk 50 or more = subscriber tier;\nk 200 or more = public category index"]
+    subgraph LEDGER["Proposed Escalation-Norms Ledger (row-level pseudonyms; distinct-peer n/k OPEN #8; anonymization unproven)"]
+        F1["Proposed one-way projection job\n(HMAC pseudonym, generalization; OPEN #8)"]
+        F2["escalation_norm_mv:\nproposed floors: 50 distinct peers subscriber;\n200 distinct peers public (enforcement OPEN #8)"]
     end
     subgraph OUT["Delivery"]
         G1["Web Dashboard:\nRevenue Trigger Radar + Clause\nCalculation Trace (hash-cited)"]
@@ -103,7 +103,7 @@ flowchart TB
 |---|---|---|
 | `Active — Computed` | All schema fields validated, confidence ≥ 0.93, matching `bfs_index_snapshot` rows exist | CHF adjustment trace + notice window + user-sent draft |
 | `Verify Yourself — Not Computed` | Confidence < 0.93 on **any** required field, **or** clause outside the 4-family whitelist | Raw clause citation (page/line span) + reminder date **only**; explicit banner: "the software cannot interpret this clause — verify with your fiduciary" |
-| `Quarantined — Human Review` | Suspected lease classifier hit (Control #1) or non-contract document | Quarantine notice and human review/appeal; no CHF figure, draft, or ledger contribution. Manual reclassification can release a false positive; confirmed out-of-scope documents follow the proposed refusal path. Raw documents follow the transient rule and only proposed refusal metadata is retained (SCOPE_DECISIONS.md §3) |
+| `Quarantined — Human Review` | Suspected lease classifier hit (Control #1) or non-contract document | Quarantine notice and human review/appeal; no CHF figure, trace, draft, or ledger contribution. Manual reclassification can release a false positive; confirmed out-of-scope documents follow the proposed refusal path. Raw documents follow the transient rule and only proposed refusal metadata is retained (SCOPE_DECISIONS.md §3) |
 
 Headline portfolio figures count **only** `Active — Computed` clauses. `Verify Yourself` items appear in a collapsible section, never in headline CHF totals — the false-positive trust firewall (Flusswächter pattern).
 
@@ -115,12 +115,12 @@ Each family is a JSON-schema-validated field set + one deterministic evaluator. 
 
 | Family | Swiss doctrine name | Required fields | Evaluator semantics |
 |---|---|---|---|
-| 1. `PURE_INDEX` | *Reine Indexklausel* | `index_series` ∈ {`LIK`, `EPI`, `PPI`, `BAUPREISINDEX`}; `base_label` (e.g. "Dec 2020 = 100", "Dec 2015 = 100"); `threshold_pct` (rise below which no adjustment); `cap_pct` / `floor_pct` (collar); `reset_cadence_months`; `anchor_date` (first adjustment / anniversary) | `Δ% = (V_now − V_base_ref) / V_base_ref`; apply threshold, then clamp to `[floor, cap]`; multiply by current contract price; round per clause or CHF 0.05 default. Never extrapolates unpublished values. |
+| 1. `PURE_INDEX` | *Reine Indexklausel* | `index_series` ∈ {`LIK`, `EPI`, `PPI`, `BAUPREISINDEX`}; `base_label` (e.g. "Dec 2020 = 100", "Dec 2015 = 100"); `threshold_pct` (rise below which no adjustment); `cap_pct` / `floor_pct` (collar); `reset_cadence_months`; `anchor_date` (first adjustment / anniversary) | Proposed formula: `Δ% = (V_now − V_base_ref) / V_base_ref`; apply threshold, then clamp to `[floor, cap]`; multiply by current contract price; round per clause or CHF 0.05 default. Would not extrapolate unpublished values. |
 | 2. `COST_BASKET` | *Spannungs-/Kostenelementklausel* | ordered `elements[]` (each: `share_pct`, `index_series` or `fixed_share`), constraint that shares sum to 100 ± rounding, per-family `cap_pct`, `reset_cadence_months`, `anchor_date` | Weighted sum of per-element index movements; fixed share contributes 0 movement; cap applied to the blended result. Example shape: 20% fixed + 80% `BFS LIK`. |
-| 3. `STEP_OR_RESERVATION` | *Staffel-/Preisvorbehalt* / *Gestaltungsrecht* | `schedule[]` of `{effective_date, step_pct_or_amount}` **or** `notice_window` `{notice_days, window_open, window_close}`, `reserved_right_text` | Date-lookup only: the engine reports the dated step due and the notice window; it never opines whether the notice was validly exercised. |
-| 4. `DEFAULT_INTEREST_AND_WINDOW` | *Verzugszins* + notice/renewal deadlines | `rate_source` = `OR_ART_104` (5% p.a. statutory default) or explicit contract rate; `accrual_basis` (`days/360` etc. as written); `overdue_amount_field`; `notice_deadline`, `renewal_deadline` | Proposed day-count arithmetic on **documented, user-confirmed** overdue amounts; publishes accrued interest figure + deadline alerts. No dunning automation or counterparty contact is proposed; SchKG and other regulatory questions remain OPEN for counsel. |
+| 3. `STEP_OR_RESERVATION` | *Staffel-/Preisvorbehalt* / *Gestaltungsrecht* | `schedule[]` of `{effective_date, step_pct_or_amount}` **or** `notice_window` `{notice_days, window_open, window_close}`, `reserved_right_text` | Proposed date-lookup only: the engine would report the dated step due and the notice window; it would not opine whether the notice was validly exercised. |
+| 4. `DEFAULT_INTEREST_AND_WINDOW` | *Verzugszins* + notice/renewal deadlines | `rate_source` = `OR_ART_104` (5% p.a. statutory default) or explicit contract rate; `accrual_basis` (`days/360` etc. as written); `overdue_amount_field`; `notice_deadline`, `renewal_deadline` | Proposed day-count arithmetic on **documented, user-confirmed** overdue amounts; would publish an accrued interest figure + deadline alerts. No dunning automation or counterparty contact is proposed; SchKG and other regulatory questions remain OPEN for counsel. |
 
-Engine governance: every evaluator change ships as a semver bump with golden-fixture regression (§7); every `computation_trace` row pins `engine_version`; historical traces are never silently recomputed (a `BFS` revision triggers a recompute **queue** with tenant-visible changelog, not an overwrite — §6).
+Proposed engine governance: every evaluator change would ship as a semver bump with golden-fixture regression (§7); every proposed `computation_trace` row would pin `engine_version`; historical traces would not be silently recomputed (a `BFS` revision would trigger a recompute **queue** with tenant-visible changelog, not an overwrite — §6). Implementation and enforcement are UNVERIFIED #8/#9.
 
 ---
 
@@ -128,15 +128,15 @@ Engine governance: every evaluator change ships as a semver bump with golden-fix
 
 ### 4.1 Control #1 — `Miet-/Pachtvertrag` classifier (proposed quarantine and review)
 
-- **Position:** first stage of the ingestion pipeline, before any clause extraction. A multimodal classifier scores the document against lease/purchase-of-real-estate signatures (*Mietzins*, *Nebenkosten* per MVWG layout, cantonal form headers, *Pacht*, *Hypothek* references, premises/`Liegenschaft` identifiers).
-- **Quarantine and review, not automatic legal determination:** a suspected lease is quarantined for human review and possible refusal, with an explanatory notice and appeal path (LEGAL_REVIEW.md §3). Official sources verify the five-year/LIK rule (OR Art. 269 b), the 40% cap (VMWG Art. 16), and prescribed-form/nullity rules (OR Art. 269 d and VMWG Art. 19). Retroactivity under BGE 110 II 494 remains OPEN for counsel. A second clause-level pass flags lease vocabulary for quarantine; no automatic legal-validity decision is made.
+- **Position:** proposed first stage of the ingestion pipeline, before any clause extraction. A multimodal classifier would score the document against lease/purchase-of-real-estate signatures (*Mietzins*, *Nebenkosten* per MVWG layout, cantonal form headers, *Pacht*, *Hypothek* references, premises/`Liegenschaft` identifiers).
+- **Quarantine and review, not automatic legal determination:** a suspected lease would be quarantined for human review and possible refusal, with an explanatory notice and appeal path (LEGAL_REVIEW.md §3). Official sources verify the five-year/LIK rule (OR Art. 269 b), the 40% cap (VMWG Art. 16), and prescribed-form/nullity rules (OR Art. 269 d and VMWG Art. 19). Retroactivity under BGE 110 II 494 remains OPEN for counsel. A second clause-level pass would flag lease vocabulary for quarantine; no automatic legal-validity decision is made.
 - **Scope decision, not legal guarantee:** any refusal rule is a proposed product-scope guardrail rather than a tenant setting. Limited OR/VMWG propositions are VERIFIED in REG-063/REG-064; BGE 110 II 494, case-specific application, and classifier thresholds remain OPEN/UNVERIFIED. No docket mandate is claimed from unavailable artifacts.
 
 ### 4.2 Firewall #2 — `Verify Yourself — Not Computed`
 
-- Confidence is computed per **field**, not per clause: one field at < 0.93 demotes the whole clause. Fields carry provenance (`page_span`, quoted text span, `text_sha256`).
+- Confidence would be computed per **field**, not per clause: one field at < 0.93 would demote the whole clause. Fields would carry provenance (`page_span`, quoted text span, `text_sha256`).
 - Demoted clauses would be stored with their **raw citation + reminder date only** for the proposed deadline radar; no calendar-protection guarantee is claimed. They would be excluded from CHF figures, notice drafts, ledger projection, and benchmark contributions.
-- The refusal copy is a proposed fixed macro — support does not answer "was bedeutet meine Klausel denn nun?" individually under the proposed no-interpretation design; whether this boundary is legally sufficient remains OPEN for counsel. Tier-1 support = macro wall + fiduciary-channel referral (§5, Agent 4).
+- The refusal copy is a proposed fixed macro — support would not answer "was bedeutet meine Klausel denn nun?" individually under the proposed no-interpretation design; whether this boundary is legally sufficient remains OPEN for counsel. Tier-1 support would be macro wall + fiduciary-channel referral (§5, Agent 4).
 
 ### 4.3 Proposed assurance-vocabulary linter (build-time)
 
@@ -144,7 +144,9 @@ A proposed CI linter (§11) would fail any PR whose diff contains banned assuran
 
 ---
 
-## 5. The 4 Autonomous Background AI Agents (ops < 2.5–3 hrs/wk `[HYPOTHESIS]`, gated by K4)
+## 5. Four Proposed Background AI Agents (ops < 2.5–3 hrs/wk `[HYPOTHESIS]`, gated by K4)
+
+All autonomy contracts below are proposals, not implemented or enforced controls. Human review, golden regression, snapshot immutability, output restrictions, and agent boundaries remain UNVERIFIED #8/#9.
 
 | # | Agent | Cadence | Autonomy contract | Human touch |
 |---|---|---|---|---|
@@ -153,23 +155,23 @@ A proposed CI linter (§11) would fail any PR whose diff contains banned assuran
 | 3 | **Quadrilingual Notice-Draft & Content Agent** | weekly | Maintains DE/FR/IT/EN adjustment-notice templates and SEO pages (per index family × sector × language region) **from structured `computation_trace` objects only** — never free-generates a CHF figure or a legal claim; every rendered draft embeds the trace's pinned snapshot citations | 20 min/month copy review |
 | 4 | **Trace-Grounded Tier-1 Support Agent (macro wall)** | async | Answers "why is my clause not computed?" only by citing the stored clause text, failed field, and the fixed refusal macros; hard-coded boundary phrases refuse every interpretation, validity, or negotiation question and route to the fiduciary channel; ungroundable tickets → weekly digest | 30–45 min/week digest |
 
-Failure posture: agent outage degrades to *extraction-queue-backoff* mode — the deterministic engine, deadline radar, and `BFS` sync (all non-LLM) keep running; no customer-visible deadline alert is ever delayed by an agent outage.
+Proposed failure posture: agent outage would degrade to *extraction-queue-backoff* mode. Continuity of the deterministic engine, deadline radar, and `BFS` sync, and any customer-visible deadline-alert delay, are UNVERIFIED #8/#9; no no-delay guarantee is claimed.
 
 ---
 
 ## 6. Version-Pinned Primary `BFS` Snapshot Ledger
 
-- **Daily deterministic sync** (`Cloud Run Job`, ~02:00 Europe/Zurich): pulls official `BFS` opendata / STAT-TAB series — `LIK` national consumer price index with all official base references (Dec 2020 = 100, Dec 2015 = 100, …) and **official chaining tables**, plus `EPI`/`PPI` and the `BFS` construction price index (`Baupreisindex`) — following the *Anwendungsempfehlungen zur Indexierung* published by `BFS`. Sync is idempotent per `(series, reference_month, release_date)`; re-runs are no-ops.
-- **Snapshot immutability:** `bfs_index_snapshot` rows are append-only. A `BFS` revision of a historical value inserts a **new row** with a new `release_date` (never an update); the Sentinel agent (§5) drives the recompute queue. Answering "which LIK value did we use on date X?" is a primary-key lookup, forever.
-- **Pinning on every trace:** each `Clause Calculation Trace` stores `pinned_snapshot_ids` → exact series ID, base label, reference month, release date, index value, source URL, and `payload_sha256` of the raw `BFS` payload. Traces are reproducible offline; the product has **no live-API dependency for historical correctness**.
-- **No extrapolation:** the engine never forecasts an unpublished index point. If the clause's adjustment date precedes the next `BFS` release, the radar shows "awaiting official publication" with the expected release window.
+- **Proposed daily deterministic sync** (`Cloud Run Job`, ~02:00 Europe/Zurich target): would pull official `BFS` opendata / STAT-TAB series — `LIK` national consumer price index with all official base references (Dec 2020 = 100, Dec 2015 = 100, …) and **official chaining tables**, plus `EPI`/`PPI` and the `BFS` construction price index (`Baupreisindex`) — following the *Anwendungsempfehlungen zur Indexierung* published by `BFS`. Idempotency per `(series, reference_month, release_date)` and no-op re-runs are proposed and UNVERIFIED #9.
+- **Proposed snapshot immutability:** `bfs_index_snapshot` rows would be append-only. A `BFS` revision of a historical value would insert a **new row** with a new `release_date` (never an update); the Sentinel agent (§5) would drive the recompute queue. "Which LIK value did we use on date X?" would be a primary-key lookup; append-only enforcement and historical behavior are UNVERIFIED #8/#9.
+- **Proposed pinning on every trace:** each proposed `Clause Calculation Trace` would store `pinned_snapshot_ids` → exact series ID, base label, reference month, release date, index value, source URL, and `payload_sha256` of the raw `BFS` payload. Offline reproducibility and any **no-live-API dependency for historical correctness** are UNVERIFIED #8/#9, not guaranteed.
+- **Proposed no extrapolation:** the engine would not forecast an unpublished index point. If the clause's adjustment date precedes the next `BFS` release, the proposed radar would show "awaiting official publication" with the expected release window.
 
 ---
 
-## 7. Core Schemas (Managed PostgreSQL 16, Drizzle migrations, `europe-west6`)
+## 7. Proposed Core Schemas (PostgreSQL 16, Drizzle migrations, `europe-west6` target; implementation/residency UNVERIFIED #8/#9)
 
 ```sql
--- Tenant-scoped (never leaves tenant boundary)
+-- Proposed tenant-scoped records; shared pseudonym projection and tenant-boundary enforcement OPEN #8
 CREATE TABLE contract_raw (
   id uuid PRIMARY KEY,
   tenant_id uuid NOT NULL,
@@ -263,7 +265,7 @@ GROUP BY 1,2,3,4,5;
 
 1. **Proposed aggregation boundary (UNVERIFIED, OPEN #8):** contract text and clause fields would live in tenant-scoped tables. A one-way projection job would emit generalized, pseudonymized clause **parameters** (never text), and norms would be read through an aggregate materialized view. Writer/reader restrictions and any rule that no API, export, or agent prompt can select observations by pseudonym are proposed controls, not enforced guarantees. Row-level pseudonyms versus aggregate-only wording remains an explicit #8 mismatch.
 2. **Proposed quasi-identifier generalization before projection:** exact headcount → 5 bands; 26 cantons → 3 language-region buckets; quarter granularity with ≥ 1 full quarter publishing lag; only clauses in `active` status and with ≥ 1 completed evaluation cycle would project. Effectiveness and re-identification risk remain UNVERIFIED #8.
-3. **Two-tier k-gates (proposed internal suppression floors; UWG application OPEN):**
+3. **Two-tier k-gates (proposed internal suppression floors; grain, distinct-peer `n`, k enforcement, and UWG application OPEN #8/counsel):**
    - **`k ≥ 50` proposed subscriber floor:** Benchmark-Pro subscribers would see a `(family, sector, band, region, quarter)` cell only after distinct-peer `n ≥ 50` is validated, with the exact `n=` displayed on every figure. The current `count(*)` row count does not satisfy that definition. Pooling (band → band+1; region → all-CH; quarter → trailing 4 quarters), enforcement, and suppression behavior remain OPEN #8; no median would be fabricated.
    - **`k ≥ 200` proposed public category floor:** publicly published category-level medians (marketing/SEO surfaces) would require validated distinct-peer `n ≥ 200` per category; anything smaller would stay subscriber-gated or unpublished. Enforcement and released-aggregate treatment remain OPEN #8.
 4. **Proposed comparability and re-identification controls:** methodology page would disclose the generalization scheme, pooling order, and blunting rule; figures would use neutral statistical medians without self-favoring framing or vendor/counterparty naming; counterparties would not be identified; released percentile values would be rounded to 2 significant figures as a proposed re-identification control, not a proven anonymization guarantee. UWG Art. 3(1)(e) is VERIFIED only for its statutory wording; application to a specific benchmark remains OPEN for counsel.
@@ -325,7 +327,7 @@ Use [SCOPE_DECISIONS.md §5](SCOPE_DECISIONS.md) for K1, pilot, K2, K3, K4, and 
 - **Secrets:** proposed KMS-held design (`k_ledger`, DB creds, Paddle webhook secret); no secrets in code or committed env files and webhook signature checks are proposed controls, with implementation UNVERIFIED #8/#9.
 - **Least privilege:** proposed agent runtimes would read `trigger_clause` metadata only. Raw-PDF/full-clause-text restrictions, column- and vault-level grants, and per-job single-purpose IAM roles are UNVERIFIED #8; no enforced “no agent role can read” guarantee is claimed.
 - **Immutability:** `bfs_index_snapshot` and `computation_trace` are proposed append-only records; UPDATE/DELETE revocation at the role level is UNVERIFIED #8. Vault retention and deletion follow [SCOPE_DECISIONS.md §3](SCOPE_DECISIONS.md), including proposed backup tombstones.
-- **Incident ladder:** P1 (data exposure) → disable projection job + rotate `k_ledger`; any privacy-notification duty or deadline remains OPEN for counsel/#8. P2 (`BFS` sync regression) → Sentinel halts the proposed recompute queue and preserves pinned snapshots; P3 (agent drift) → pin model version and replay the last 24h.
+- **Proposed incident ladder:** P1 (data exposure) → would disable projection job + rotate `k_ledger`; any privacy-notification duty or deadline remains OPEN for counsel/#8. P2 (`BFS` sync regression) → Sentinel would halt the proposed recompute queue and preserve pinned snapshots; P3 (agent drift) → would pin model version and replay the last 24h. Response effectiveness is UNVERIFIED #8/#9.
 - **Cost & runaway guards:** proposed extraction spend caps per tenant; idempotency keys on `(tenant, source_sha256, job_kind)` would suppress duplicate Cloud Run Job invocations; scale-to-zero is a cost target. Enforcement and actual idle-month burn are UNVERIFIED.
 - **Change control:** proposed semver coverage for `clause_engine`, extractor prompts, and classifier thresholds; every proposed report would embed `engine_version` + pinned snapshot IDs for reproducibility. Implementation is UNVERIFIED, and the assurance-vocabulary linter would run on every PR only if approved (code, copy, templates, marketing).
 
