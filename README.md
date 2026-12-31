@@ -5,7 +5,7 @@
 
 `kvasir-inc/indexguard` · Web + Mobile PWA · 🇨🇭 Swiss-hosted · revDSG/nFADP-aligned · 100% calculation software (user sends every notice)
 
-> **Evidence status:** the [Evidence Register](EVIDENCE_REGISTER.md) covers all seven dossier documents at bounded claim-group level. External claims not explicitly marked `VERIFIED` there are unverified and must not be used as factual marketing claims. See the [Remediation Log](REMEDIATION_LOG.md) and the canonical [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md) for completed and pending work under #2.
+> **Evidence status:** the [Evidence Register](EVIDENCE_REGISTER.md) covers all seven dossier documents at bounded claim-group level. External claims not explicitly marked `VERIFIED` there are unverified and must not be used as factual marketing claims. See the [Remediation Log](REMEDIATION_LOG.md) and the canonical [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md), [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md), and [FINANCIAL_RECOMPUTATION.md](FINANCIAL_RECOMPUTATION.md) for completed and pending work under #2.
 
 ---
 
@@ -149,7 +149,9 @@ The current dossier hypothesizes that differentiation comes from portfolio inges
 
 Flenio, ContractValor, fynk, Fiscanto, vertragsmanagement.io, ERP vendors, and generic LLM wrappers must not be described as lacking capabilities without that evidence. "Never sell the calculator" remains a positioning rule, not a verified competitor finding.
 
-## Pricing & Unit-Economics Hypotheses `[PRE-LAUNCH HYPOTHESIS — reconciliation pending #4]`
+## Pricing & Unit-Economics Hypotheses
+
+Canonical formulas and results: [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) §2–§4 and [FINANCIAL_RECOMPUTATION.md](FINANCIAL_RECOMPUTATION.md). All values remain planning hypotheses.
 
 | Tier | Price | Includes |
 |---|---|---|
@@ -160,11 +162,13 @@ Flenio, ContractValor, fynk, Fiscanto, vertragsmanagement.io, ERP vendors, and g
 
 | Metric | Value |
 |---|---|
-| Gross margin | **~91–93%** `[PRE-LAUNCH HYPOTHESIS — Paddle fee and cost inputs unverified]` |
-| Blended ARPU | ~CHF 108 → 126/mo (Y1→Y3, Pro mix 15%→35%) `[PRE-LAUNCH HYPOTHESIS]` |
-| Blended CAC | **~CHF 95** `[PRE-LAUNCH HYPOTHESIS]` — SEO ("Teuerungsklausel", "Indexierung Vertrag Muster") + *Treuhand* white-label referrals; LTV:CAC ≈ 4.3× (Y1) → ~7.3× (Y3, LTV ≈ CHF 700) `[PRE-LAUNCH HYPOTHESIS]` |
-| Churn | Y1 ~26%/yr → **~17%** once the Benchmark Pro ledger lands (the asset appreciates; switching cost grows) `[PRE-LAUNCH HYPOTHESIS]` |
-| Y3 P50 solo net | **~CHF 183k** after `BSV` self-employed `AHV/IV/EO` at the 10.0% band (P25 stress ~CHF 63k) `[PRE-LAUNCH HYPOTHESIS — see FINANCIAL_MODEL §6]` |
+| Gross margin | **90% / 91% / 91%** (Y1/Y2/Y3 P&L assumptions) `[PRE-LAUNCH HYPOTHESIS]` |
+| Blended ARPU | **CHF 105 → 114 → 126/mo** (Y1→Y3) `[PRE-LAUNCH HYPOTHESIS]` |
+| Recognized revenue | **CHF 42,117.00 → 145,114.50 → 247,909.50** (Y1→Y3) `[PRE-LAUNCH HYPOTHESIS]` |
+| Exit ARR | **CHF 110,160 → 186,300 → 294,840** (Y1→Y3) `[PRE-LAUNCH HYPOTHESIS]` |
+| Blended CAC | **CHF 95** `[PRE-LAUNCH HYPOTHESIS]`; simple LTV:CAC **45.91× → 65.52× → 85.20×** (Y1→Y3) |
+| Churn | **26% → 20% → 17%** (Y1→Y3 hypotheses; no ledger effect is proven) `[PRE-LAUNCH HYPOTHESIS]` |
+| Y3 P50 solo net | **CHF 189,537.88** before cantonal income tax (P25: CHF 62,892.00) `[PRE-LAUNCH HYPOTHESIS — FINANCIAL_MODEL §3/§7]` |
 | Steady-state founder ops | **Under 3 hrs/wk** `[PRE-LAUNCH HYPOTHESIS — gated on Kill-Gate K4: over 5 hrs/wk for 2 months → cut channel]` |
 
 ## Market Opportunity
@@ -231,7 +235,8 @@ Real-estate leases (*Miet-/Pachtverträge*) follow a special statutory regime (`
 | [`SCOPE_DECISIONS.md`](SCOPE_DECISIONS.md) | Canonical glossary, scope, retention, sibling, timeline, and Mermaid decisions |
 | [`REMEDIATION_LOG.md`](REMEDIATION_LOG.md) | Completed corrections and explicit pending work |
 | [`TECHNICAL_ARCHITECTURE.md`](TECHNICAL_ARCHITECTURE.md) | Ingestion, deterministic engine, snapshot pinning, agent fleet, Swiss hosting |
-| [`FINANCIAL_MODEL.md`](FINANCIAL_MODEL.md) | Pricing, unit economics, 3-year projections, sensitivity |
+| [`FINANCIAL_MODEL.md`](FINANCIAL_MODEL.md) | Canonical assumptions, formulas, P50/P25 scenarios, fees, break-even, and bootstrap |
+| [`FINANCIAL_RECOMPUTATION.md`](FINANCIAL_RECOMPUTATION.md) | Independent formulas, full-precision results, and identity checks |
 | [`WARGAMING_CONSENSUS.md`](WARGAMING_CONSENSUS.md) | Provenance status and retained internal heuristic; dependent claims removed |
 
 **Sibling project:** [`kvasir-inc/flusswaechter`](https://github.com/kvasir-inc/flusswaechter) — the proposed spend-side mirror (outgoing vendor spend vs. this product's incoming customer contract revenue). Both target the same buyer universe. Its repository currently contains documentation and CI automation, but no shared application modules are evidenced, so code reuse, counter-cyclical workload, and keyword/data separation remain unverified.

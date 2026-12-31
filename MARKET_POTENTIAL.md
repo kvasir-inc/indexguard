@@ -5,7 +5,7 @@
 
 ---
 
-> **Evidence status:** External claims in this document are **UNVERIFIED** unless the [Evidence Register](EVIDENCE_REGISTER.md) explicitly marks the exact claim `VERIFIED`. Competitor-absence statements are hypotheses pending a bounded search protocol. Internal artifacts referenced by the original dossier are provenance gaps, not available evidence. See the [Remediation Log](REMEDIATION_LOG.md) and the canonical [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md).
+> **Evidence status:** External claims in this document are **UNVERIFIED** unless the [Evidence Register](EVIDENCE_REGISTER.md) explicitly marks the exact claim `VERIFIED`. Competitor-absence statements are hypotheses pending a bounded search protocol. Internal artifacts referenced by the original dossier are provenance gaps, not available evidence. See the [Remediation Log](REMEDIATION_LOG.md) and the canonical [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md), [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md), and [FINANCIAL_RECOMPUTATION.md](FINANCIAL_RECOMPUTATION.md).
 
 
 ## 0. Upfront honesty statement — read before any number in this document
@@ -40,11 +40,11 @@ Anything outside these four families (or below `0.93` extraction confidence) →
 
 ### 2.1 The buyer pool (grounded exclusively in BFS STATENT 2024)
 - **631,801 total enterprises; 629,975 KMU (1–249 FTE) in 2024** — 99.7% of all Swiss firms `[UNVERIFIED — claim-level source pending]`.
-- The addressable band — firms with **5–100 FTE** — numbers **~122,700 firms** (5–9: 63,988 · 10–19: 33,667 · 20–49: 18,951 · 50–99: 6,143) `[UNVERIFIED — claim-level source pending]`. Sub-5-FTE micro-firms are excluded from the planning band: a 2-person consultancy with 3 contracts has no portfolio problem `[A2]`.
+- The addressable band — firms with **5–99 FTE** — numbers **122,749 firms** (5–9: 63,988 · 10–19: 33,667 · 20–49: 18,951 · 50–99: 6,143) `[UNVERIFIED — claim-level source pending]`. Sub-5-FTE micro-firms are excluded from the planning band: a 2-person consultancy with 3 contracts has no portfolio problem `[A2]`.
 - **12,772 firms** in Buchführung/Wirtschaftsprüfung/Steuerberatung/Treuhand (NOGA 6920, 2024) `[UNVERIFIED — claim-level source pending]`; the association-reachable core is ≈ **5,100 firms** (`TREUHAND|SUISSE` ~4,300 members `[UNVERIFIED — claim-level source pending]`, EXPERTsuisse ~800 `[UNVERIFIED — claim-level source pending]`). Fiduciaries hold their clients' contract archives and are the B2B2B white-label channel (§5.3).
 
 ### 2.2 Vertical segmentation of the band `[A3]`
-No single BFS figure isolates the target sub-basket; the split below is a planning decomposition of the ~122,700-firm 5–100-FTE band into verticals plausibly carrying recurring outgoing customer contracts `[A3: vertical split deferred to FINANCIAL_MODEL.md for pinning]`:
+No single BFS figure isolates the target sub-basket; the split below is a planning decomposition of the 122,749-firm 5–99-FTE band into verticals plausibly carrying recurring outgoing customer contracts `[A3: vertical split deferred to FINANCIAL_MODEL.md for pinning]`:
 
 | Vertical | Why the pain fits | Planning share of band `[A3]` |
 |---|---|---|
@@ -89,14 +89,14 @@ Each proposed series would enter the whitelist engine with base-year ID, release
 | Step | Formula | Result | Status |
 |---|---|---|---|
 | CH SME universe | BFS STATENT 2024 | 631,801 enterprises / 629,975 KMU | `[UNVERIFIED — claim-level source pending]` |
-| Addressable band | 5–100 FTE firms | ~122,700 | `[UNVERIFIED — claim-level source pending]` |
+| Addressable band | 5–99 FTE firms | 122,749 | `[UNVERIFIED — claim-level source pending]` |
 | Contract-portfolio filter | Firms holding ≥5 outgoing B2B customer contracts (non-lease) | ≈ 55k–75k firms | `[A11]` |
 | **Prevalence gate** | Share of those contracts with ≥1 money-trigger clause | **unknown — `[A1]`, tested by Kill-Gate K1 (50-contract pilot, <15% → kill)** | `[A1/K1]` |
 | Realistic WTP | CHF 79–249/mo ladder; blended paid ARPU ≈ CHF 1,250/yr (60% Radar / 25% Pro / 15% Fiduciary mix) | `[PRE-LAUNCH HYPOTHESIS]` | `[A12]` |
-| **TAM (CH, theoretical)** | ~122,700 firms × CHF 1,250 blended | **≈ CHF 150M/yr** | `[A]` |
-| **SAM (CH, self-serve-ready)** | Portfolio-filtered firms whose finance owner would self-serve (≈15–20% of band) | **≈ 18k–22k firms → CHF 22–28M/yr** | `[A13]` |
-| Fiduciary multiplier | ≈12,800 NOGA-6920 firms `[UNVERIFIED — claim-level source pending]` (association-reachable ≈5,100 `[UNVERIFIED — claim-level source pending]`) × 8–15 mandates each `[A]` | up to 40k–190k client relationships one channel away | `[A14]` |
-| **Financial projections** | Scenario values are quarantined for #4; see FINANCIAL_MODEL §6 | No canonical value assigned in #3 |
+| **TAM (CH, theoretical)** | 122,749 firms × CHF 1,250 blended | **CHF 153,436,250/yr (≈ CHF 153.44M)** | `[A]` |
+| **SAM (CH, self-serve-ready)** | Portfolio-filtered firms whose finance owner would self-serve (≈15–20% of band) | **≈ 18k–22k firms → CHF 22.5–27.5M/yr** | `[A13]` |
+| Fiduciary multiplier | 12,772 NOGA-6920 firms `[UNVERIFIED]` × 8–15 mandates `[A]` | **102,176–191,580** full-estimate relationships; association-reachable 5,100 × 8–15 = **40,800–76,500** `[A14]` |
+| **Financial projections** | Canonical hypotheses and formulas: [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) §3–§4; independent checks: [FINANCIAL_RECOMPUTATION.md](FINANCIAL_RECOMPUTATION.md) | All values remain hypotheses |
 
 ### 3.1 The K1 pilot is the sizing instrument, not a formality
 Proposed design of the pre-build pilot `[INTERNAL: BUSINESS_PLAN.md §9]`:
@@ -181,7 +181,7 @@ The fiduciary channel is a proposed shared-channel hypothesis; cross-sell is a *
 ## 7. Canonical alignment & financial hypotheses
 
 - Pricing ladder `[PRE-LAUNCH HYPOTHESIS]`: **Free Clause-Scan CHF 0** (2 contracts, trigger count + windows) · **Revenue Radar CHF 79/mo or CHF 790/yr** (≤50 contracts, monthly BFS sync, 60–90-day radar, Trace Report, drafts, mobile-PWA push) · **Benchmark Pro CHF 149/mo or CHF 1,490/yr** (≤200 contracts + Escalation-Norms Ledger `k≥50`, `n=` shown) · **Fiduciary/Multi-Entity CHF 249/mo or CHF 2,490/yr** (≤15 entities, +CHF 12/mo each, white-label reports) `[INTERNAL: BUSINESS_PLAN.md §4]`. Paddle MoR + 3.5% bank-transfer annual invoicing remains UNVERIFIED.
-- Financial projections are quarantined for #4 in `FINANCIAL_MODEL.md §6`; no year-by-year canonical values are assigned here. Gate thresholds and checkpoints use [SCOPE_DECISIONS.md §5](SCOPE_DECISIONS.md).
+- Canonical financial hypotheses and formulas are in [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) §3–§4, with independent checks in [FINANCIAL_RECOMPUTATION.md](FINANCIAL_RECOMPUTATION.md). Gate thresholds and checkpoints use [SCOPE_DECISIONS.md §5](SCOPE_DECISIONS.md).
 - **No pre-emptive combined-portfolio headlines with Flusswächter** — combined claims require Y1 data from both products.
 - Steady-state passivity: ~3–4.5 hrs/wk Y1 and ~3 hrs/wk at scale are unvalidated operating hypotheses; no liability or workload reduction is claimed from unavailable wargame evidence. The proposed K4 gate would enforce the mission envelope.
 - Anti-collision: leases excluded (§0.3), zero UPL, zero SchKG automation, zero custody, zero fieldwork; a proposed sibling workflow with unverified counter-cyclical timing and reuse percentage — document ingest → confidence-gated extraction → deterministic engine → Paddle MoR → Swiss hosting → fiduciary channel `[UNVERIFIED — claim-level source pending]`.
@@ -233,7 +233,7 @@ Every `[A]` in this document, with owner and challenge path (via `EVIDENCE_REGIS
 |---|---|---|---|
 | A1 | 15–40% of non-real-estate B2B contracts carry ≥1 money-trigger | §0.2 | **K1 (binding)** |
 | A2 | Sub-5-FTE firms excluded from planning band | §2.1 | — |
-| A3 | Vertical split of the 122,700-firm band | §2.2 | K1 corpus design |
+| A3 | Vertical split of the 122,749-firm band | §2.2 | K1 corpus design |
 | A4 | K1 corpus drawn across ≥4 verticals | §2.2 | K1 design |
 | A5 | Missed windows under-price for remaining contract life | §2.3 | Y1 retention data (K2/K3) |
 | A6 | SMEs manage clauses in Excel + memory today | §2.3 | K1 interviews |
@@ -250,7 +250,7 @@ Assumptions are deliberately numbered to be individually challengeable — a cha
 ---
 
 ## 10. Source index (this document)
-- **Statistics:** BFS STATENT 2024 (`bfs.admin.ch` — 631,801 / 629,975 / ~122,700 in 5–100 FTE / 12,772 NOGA-6920) · `treuhandsuisse.ch` (~4,300 members) · `valindex.ch` (EXPERTsuisse ~800).
+- **Statistics:** BFS STATENT 2024 (`bfs.admin.ch` — 631,801 / 629,975 / 122,749 in 5–99 FTE / 12,772 NOGA-6920) · `treuhandsuisse.ch` (~4,300 members) · `valindex.ch` (EXPERTsuisse ~800).
 - **Law:** `fedlex.admin.ch` SR 220 (`OR Art. 104 Abs. 1`; `Art. 269b/269d`), SR 221.213.11 (`VMWG Arts. 16–19`), `BGE 110 II 494`, `BGE 132 III 414`, SR 241 (`UWG Art. 3 Abs. 1 lit. e`).
 - **Competitor sweep (Dec 2026):** `flenio.ch/rechner/preisanpassung-teuerung` · `contractvalor.com` · `fiscanto.com/ch` · `vertragsmanagement.io` · `darion-ai.com` · `fynk.com/pricing` · `contracthero.com/preise` · `top.legal/pricing` · `legartis.ai` (pricing + Swiss Prime Site case study, Sep 2026) · `jurilo.ch/pricing` · `hackceleration.com` CLM comparison · `ooligo.com/de/tools/legartis` · `all4cloudgroup.com` (index4cloud) · `paxly.ai/de/funktionen/preispflege` · `escalake.com` · `yuman.io/de` · `bexio.com` (AGB §15.3, pricing) · `wals.pro/de-ch` ("keine automatische Indexierung") · `viljetech.com`.
 - **Demand-signal leads (unverified):** `law.ch` Preisanpassungsklausel taxonomy · `bfs.admin.ch` Anwendungsempfehlungen zur Indexierung · `accountex.ch` (Jul 2026, 60–90-day calendar playbook).
