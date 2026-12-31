@@ -5,7 +5,7 @@
 
 ---
 
-> **Evidence status:** External claims in this document are **UNVERIFIED** unless the [Evidence Register](EVIDENCE_REGISTER.md) explicitly marks the exact claim `VERIFIED`. Competitor-absence statements are hypotheses pending a bounded search protocol. Internal artifacts referenced by the original dossier are provenance gaps, not available evidence. See the [Remediation Log](REMEDIATION_LOG.md).
+> **Evidence status:** External claims in this document are **UNVERIFIED** unless the [Evidence Register](EVIDENCE_REGISTER.md) explicitly marks the exact claim `VERIFIED`. Competitor-absence statements are hypotheses pending a bounded search protocol. Internal artifacts referenced by the original dossier are provenance gaps, not available evidence. See the [Remediation Log](REMEDIATION_LOG.md) and the canonical [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md).
 
 
 ## ⚠️ 0. MANDATORY HYPOTHESIS STATUS — READ BEFORE ANY NUMBER IN THIS DOCUMENT
@@ -43,8 +43,8 @@ Bootstrap capital requirement: **< CHF 3,800** total pre-revenue (§8). Zero deb
 | Tier | Price | Billing | Scope |
 |---|---|---|---|
 | **Clause-Scan (free)** | CHF 0 | n/a | Scan up to **2 contract PDFs** → detected money-trigger count + window dates. Single-shot: proves the extractor works on *your* contracts, cannot substitute the subscription. |
-| **Revenue Radar** | **CHF 79/mo** · **CHF 790/yr** | Monthly or annual | Up to 50 active customer contracts; monthly version-pinned **BFS LIK/EPI/SLI** sync; 60–90-day pre-notice trigger radar; **Clause Calculation Trace** (clause paragraph + pinned BFS snapshot); user-sent DE/FR/IT/EN adjustment-notice drafts; Mobile PWA deadline push. |
-| **Benchmark Pro** | **CHF 149/mo** · **CHF 1,490/yr** | Monthly or annual | Up to 200 contracts **+ anonymized Swiss B2B Escalation-Norms Benchmark Ledger** (`k ≥ 50` suppression, explicit `n=` displayed, `k ≥ 200` for public category index) + renewal under-pricing scorecard. |
+| **Revenue Radar** | **CHF 79/mo** · **CHF 790/yr** | Monthly or annual | Up to 50 active customer contracts; monthly version-pinned **BFS LIK/EPI/PPI/BAUPREISINDEX** sync; 60–90-day pre-notice trigger radar; **Clause Calculation Trace** (clause paragraph + pinned BFS snapshot); user-sent DE/FR/IT/EN adjustment-notice drafts; Mobile PWA deadline push. |
+| **Benchmark Pro** | **CHF 149/mo** · **CHF 1,490/yr** | Monthly or annual | Up to 200 contracts **+ opt-in pseudonymized Swiss B2B Escalation-Norms Benchmark Ledger (anonymization unproven)** (`k ≥ 50` suppression, explicit `n=` displayed, `k ≥ 200` for public category index) + renewal under-pricing scorecard. |
 | **Fiduciary / Multi-Entity** | **CHF 249/mo** · **CHF 2,490/yr** | Monthly or annual | Up to **15 client entities**; **+ CHF 12/mo per extra entity**; white-label *Treuhänder* client reports; bulk contract ingestion. Channel TAM: **12,772 NOGA-6920 fiduciary firms** `[UNVERIFIED — claim-level source pending]`; association-reachable core ≈ 4,300 TREUHAND\|SUISSE members `[UNVERIFIED — claim-level source pending]`. |
 
 Annual billing = 2 months free (−16.7%). B2B annual prepay can alternatively run over **Paddle Invoicing bank transfer at 3.5%** (§3.1) `[UNVERIFIED — claim-level source pending]`.
@@ -73,9 +73,9 @@ The pricing logic below remains an internal planning hypothesis and must be reco
 
 | Component | Radar (79) | Benchmark Pro (149) | Fiduciary (249 + 12/extra entity) |
 |---|---:|---:|---:|
-| Monthly **BFS LIK/EPI/SLI** series sync + deterministic trigger recomputation (official public series; near-zero marginal compute) | 0.25 | 0.30 | 0.60 |
+| Monthly **BFS LIK/EPI/PPI/BAUPREISINDEX** series sync + deterministic trigger recomputation (official public series; near-zero marginal compute) | 0.25 | 0.30 | 0.60 |
 | LLM: monthly radar narrative + notice-letter drafts (DE/FR/IT/EN) | 1.10 | 1.40 | 3.00 |
-| Benchmark computation (SQL over anonymized ledger) | — | 0.35 | 0.70 |
+| Benchmark computation (SQL over pseudonymized ledger (anonymization unproven)) | — | 0.35 | 0.70 |
 | Swiss-hosted DB + object storage (variable slice) | 0.55 | 0.65 | 1.10 |
 | E-mail/push infrastructure (transactional) | 0.30 | 0.30 | 0.50 |
 | **Subtotal technical COGS** | **2.20** | **3.00** | **5.90** |
@@ -86,7 +86,7 @@ The pricing logic below remains an internal planning hypothesis and must be reco
 **Front-loaded Month-1 cost, called out explicitly `[A]`:** onboarding a new account means multimodal PDF extraction of its initial contract set (~20–50 contracts) — **~CHF 3–8 one-off per account** in batch-LLM cost, front-loaded in Month 1, amortized to ~CHF 0.25–0.67/mo over an assumed ≥12-month average life (already inside the blended ~91% figure above). Steady-state months then run at ~CHF 2.20–5.90 technical COGS (dominated by the cheap deterministic BFS sync), which is what holds **blended gross margin at ~91%**.
 
 - Fixed infrastructure (Swiss VPS/managed Postgres, domain, monitoring) sits in §8 fixed overhead, not per-account COGS.
-- **Deterministic-first architecture is a financial decision:** the closed 4-family clause whitelist + BFS arithmetic run in code; only low-confidence extraction and report narratives touch the LLM. If LLM routing doubled (lazy engineering), blended margin falls to ~86–88% — this is the K4 margin discipline trigger (§9).
+- **Deterministic-first architecture is a financial decision:** the closed 4-family clause whitelist + BFS arithmetic run in code; only low-confidence extraction and report narratives touch the LLM. If LLM routing doubled (lazy engineering), blended margin falls to ~86–88% — this is a separate margin-watch hypothesis pending #4, not K4.
 - Blended margin drifts 90% → 91% → 91% as annual-billing mix rises (~40% → ~60% by Y3; one Paddle transaction per year beats twelve) `[A]`.
 
 ---
@@ -98,56 +98,42 @@ The pricing logic below remains an internal planning hypothesis and must be reco
 | Channel | Mechanics | CAC per *paying account* | Share of Y3 signups |
 |---|---|---:|---:|
 | **Fiduciary white-label (primary B2B2B multiplier)** | 1 Treuhand seat = up to 15 client entities; the fiduciary already holds their clients' contract archives and the trust relationship. Founder cost: 10–20 h pilot/onboarding per fiduciary ≈ CHF 500–800 effective effort, spread over ~12 entities ≈ **CHF 45–70/entity**. | **CHF 45–70** | ~45% |
-| **SEO / programmatic content** | German long-tail cluster: "Indexierung Vertrag Muster", "Wertsicherungsklausel Schweiz", "Teuerungsklausel Dienstvertrag", "Verzugszins berechnen", per-index (LIK/EPI/SLI) explainer pages; quarterly "Swiss escalation-norms" PR asset from ledger aggregates (k ≥ 200 gate respected) | **CHF 75–120** `[A]` | ~35% |
-| **Free Clause-Scan funnel** | 2-contract free scan → in-product upgrade priced against the user's *own detected trigger CHF* ("Your contracts contain 6 escalation windows — Radar is CHF 790/yr") | **CHF 25–55** (highest-converting: value proven on the user's own contracts) | ~20% |
+| **SEO / programmatic content** | German long-tail cluster: "Indexierung Vertrag Muster", "Wertsicherungsklausel Schweiz", "Teuerungsklausel Dienstvertrag", "Verzugszins berechnen", per-index (LIK/EPI/PPI/BAUPREISINDEX) explainer pages; quarterly "Swiss escalation-norms" PR asset from ledger aggregates (k ≥ 200 gate respected) | **CHF 75–120** `[A]` | ~35% |
+| **Free Clause-Scan funnel** | 2-contract free scan → upgrade prompt using trigger count and window dates only (no CHF amounts or drafts) | **CHF 25–55** (conversion hypothesis, not proven value) | ~20% |
 
 **Blended CAC: ~CHF 90–110 `[A]`.** No paid acquisition anywhere in the plan (mission hard constraint).
 
-### 4.2 LTV:CAC trajectory
+### 4.2 LTV:CAC trajectory — formulas and timings pending #4
 
 | Phase | Annual churn | Implied avg lifetime | Margin-adjusted LTV (ARPU ~CHF 105–126) | LTV:CAC (blended CAC ~CHF 100) |
 |---|---:|---:|---:|---:|
 | Y1 (pre-benchmark) | ~26% `[A]` | 3.8 yr | ~CHF 400 | **~4.0–4.3x** |
-| Y2 (ledger unlock, M7+) | ~20% | 5.0 yr | ~CHF 540 | **~5.4–5.9x** |
+| Y2 (illustrative only; unlock timing pending #4/#8) | ~20% | 5.0 yr | ~CHF 540 | **~5.4–5.9x** |
 | Y3 steady-state | ~17% | 5.9 yr | ~CHF 660–700 | **~7.0–7.3x ✅** |
 | P25 stress | ~28–30% | 3.4 yr | ~CHF 380 | ~3.8–4.2x |
 
-The Benchmark Pro ledger is not an upsell line-item — **it is the churn mechanism**: the escalation-norms benchmark appreciates the longer the client feeds contracts in, so switching cost grows every month the client stays. This is the same structural anti-churn asset that anchors Flusswächter — and the reason churn modeling *without* the ledger (P25) is a full 11–13 points worse.
+Benchmark Pro is a **churn-reduction hypothesis**, not a proven churn mechanism. Any appreciation, switching-cost, sibling anti-churn effect, or P25 difference requires customer evidence and formula review in #4.
 
 ---
 
 ## 5. Cold-Start Sequencing Economics
 
-### Phase 0 — Months −2 to 0: **Kill-Gate K1 corpus pilot (pre-build, pre-spend)**
-- Acquire/scan a **50-contract Swiss B2B corpus** (partner-sourced anonymized + synthetic-per-`OR`-schema contracts; data-protection-safe). Cost: ~CHF 400 (inside bootstrap, §8).
-- **Kill rule:** `<15%` of piloted contracts contain any actionable money-trigger (escalation/indexation clause, notice window, un-invoiced entitlement, late-payment-interest basis) → **kill before engineering/marketing spend**. No Swiss prevalence statistic exists today (`[A]` only) — this pilot is the load-bearing validation of the entire model.
+### Phase 0 — M1 / Day 30: **Kill-Gate K1 corpus pilot (pre-build, pre-spend)**
+- Acquire/scan **50 real, authorized Swiss B2B contracts** across at least four verticals. Synthetic fixtures are excluded from prevalence and used only for engine tests. Cost: ~CHF 400 (hypothesis, §8).
+- **Kill rule:** `<15%` of piloted contracts contain any actionable money-trigger (a clause within the four families and actionable-window definition in SCOPE_DECISIONS.md) → **kill before engineering/marketing spend**. No Swiss prevalence statistic was identified in the available dossier sources (`[A]` only) — this pilot is the load-bearing validation of the entire model.
 
-### Phase 1 — Months 1–6: "Revenue Radar" (standalone ROI, no ledger needed)
-- The Radar tier pays for itself **without** the benchmark: escalation-window CHF computation + notice drafts + audit trail are provable from the client's own contracts alone.
+### Phase 1 — M2–M6: "Revenue Radar" (standalone ROI, no ledger needed)
+- The Radar tier is proposed to provide standalone value without the benchmark; actual customer ROI requires validation.
 - Launch gate: **10-fiduciary vouching cohort** — 10 Treuhänder run ≥2 client entities each before public marketing; their false-positive tolerance calibrates the `<0.93` confidence → "Verify Yourself — Not Computed" gate.
-- Unit target by M6: **≥20 paying accounts** (Kill-Gate K2), first fiduciary seat sold, gross margin ≥88%.
+- Unit target by M6: **≥20 paying accounts** (Kill-Gate K2). First fiduciary seat and gross-margin targets are hypotheses, not additional gates.
 
-### Phase 2 — Months 7–12: Benchmark Ledger unlock (`k ≥ 50`)
-- With ~85 accounts × months of contract data, the ledger crosses `k ≥ 50` for the most common Swiss B2B service categories around **M7–M10** `[A]`; Benchmark Pro becomes sellable. Existing Radar accounts get a free 60-day Pro preview computed on their own contracts — the preview *is* the upgrade CTA.
-- Modeled effect: Pro mix 15% → 35% of direct accounts by Y3; annual churn 26% → 17%; upgrade revenue requires zero incremental CAC.
-- Phase 3 (Y2–Y3): fiduciary channel compounding (~45% of new signups); FR/IT localization via the agent fleet (content + UI, not new code paths).
+### Phase 2 — Months 6–15: Benchmark validation
 
-### 5.1 Launch-phase unit checkpoints (gate-to-gate scorecard) `[HYPOTHESIS]`
+Use [SCOPE_DECISIONS.md §5](SCOPE_DECISIONS.md) for K2/K3 and the validation sequence. Ledger unlock depends on evidence and privacy/statistical gates in #8, not a guaranteed M7–M10 date. Adoption below 15% at M15 reverts to Radar-only pricing; any price change is decided in #4.
 
-| Checkpoint | M0 (K1) | M6 (K2) | M12 | M24 | M36 |
-|---|---|---|---|---|---|
-| Paying accounts | 0 | ≥20 | 85 | 135 | 195 |
-| Fiduciary seats live | 0 | 1 | 6–8 | 12–15 | 18–20 |
-| Benchmark Pro share of direct accounts | — | 0% (not yet sellable) | ~15% | ~25% | ~35% |
-| Blended ARPU (CHF/mo) | — | ~100 | ~105 | ~113–115 | ~126 |
-| Annualized churn | — | ~26–30% (young cohort) | ~26% | ~20% | ~17% |
-| Blended gross margin | — | ≥88% | ~90% | ~91% | ~91% |
-| Ledger `k` (top categories) | 0 | <10 | ≥50 ✅ | ≥120 | ≥200 ✅ (public index) |
-| Founder hours/wk | 15–20 (pilot + build) | 8–10 | 6–8 | 4–5 | ~3 |
+### 5.1 Launch-phase checkpoints
 
-Each row is a hypothesis the corresponding kill gate (§9) tests — none is a target dressed as a fact.
-
----
+Use [SCOPE_DECISIONS.md §5](SCOPE_DECISIONS.md) for gate thresholds and M1/M3/M6/M12/M15/M24/M36 checkpoints. The account values below in §6 are financial hypotheses pending #4, not additional kill gates.
 
 ## 6. 36-Month P50 Base Case & P25 Stress-Test
 
@@ -160,7 +146,7 @@ Each row is a hypothesis the corresponding kill gate (§9) tests — none is a t
 | **Y3** | 140 | 170 | 188 | 195 | ~CHF 24,600 |
 
 - Mix shift: Y1 ≈ 80% Radar / 12% Pro / 8% Fiduciary → Y3 ≈ 55% / 35% / 10%. Blended ARPU: Y1 ~CHF 105 → Y2 ~CHF 113–115 → Y3 ~CHF 126 `[A]`.
-- Growth mechanics: Y1 = funnel + first fiduciary cohort (gated on K1/K2); Y2 = ledger unlock + fiduciary compounding (net adds deliberately slowed to protect solo ops capacity); Y3 = FR/IT expansion + benchmark-led renewals.
+- Growth mechanics: Y1 = proposed funnel + first fiduciary cohort (gated on K1/K2); Y2 = proposed benchmark validation + fiduciary development; Y3 = proposed FR/IT localization + benchmark-led renewal hypotheses. No unlock date is guaranteed.
 - Revenue recognized = Σ quarterly average actives × blended ARPU × 3, rounded to the nearest CHF 5,000.
 
 #### 6.1.1 Quarterly revenue build detail (CHF) `[HYPOTHESIS]`
@@ -245,7 +231,7 @@ The P25 case is a modeling hypothesis, not a living-cost guarantee. If K1 *fails
 | Legal consult (UWG Art. 3 wording review, ToS, no-legal-assurance disclaimer review, revDSG) | 900 |
 | Accounting setup + first-year software (Banana CHF 89 `[E; vendor pricing]`) | 250 |
 | LLM API development credits (build phase) | 1,200 |
-| **K1 corpus pilot costs** (partner-sourced anonymized + synthetic contracts, scanning) | 400 |
+| **K1 corpus pilot costs** (partner-sourced de-identified real contracts; synthetic fixtures excluded from prevalence) | 400 |
 | Contingency | 650 |
 | **Total bootstrap** | **~3,795 ✅ < CHF 3,800** |
 
@@ -263,9 +249,9 @@ The P25 case is a modeling hypothesis, not a living-cost guarantee. If K1 *fails
 | Gate | Threshold | Consequence |
 |---|---|---|
 | **K1 — Clause prevalence (pre-build, blocking)** | 50-contract Swiss B2B corpus pilot: **<15%** of contracts contain any actionable money-trigger | **KILL before any engineering/marketing spend.** No pivot-with-sunk-costs; the demand premise is falsified |
-| **K2 — Early demand** | <20 paying accounts by M6 | Stop; re-position wedge or fold the extraction engine into a partner product — do not burn Y2 on a dead funnel |
-| **K3 — Benchmark thesis** | Benchmark Pro adoption <15% of direct accounts by M15 | Ledger thesis falsified → revert to pure Radar pricing (CHF 59–69/mo) and accept the lower ceiling; kill if churn >28% persists |
-| **K4 — Time & margin discipline** | Steady-state >5 hrs/wk for 2 consecutive months **or** blended gross margin <85% for 2 quarters | Cut the offending channel / re-engineer LLM routing toward the deterministic engine; if unreachable, kill (the 7x LTV:CAC collapses below ~84% margin) |
+| **K2 — Early demand** | <20 paying accounts by M6 | **KILL** — current GTM thesis fails (SCOPE_DECISIONS.md §5) |
+| **K3 — Benchmark thesis** | Benchmark Pro adoption <15% of direct accounts by M15 | Revert to Radar-only pricing; any price change is decided in #4 (SCOPE_DECISIONS.md §5) |
+| **K4 — Time discipline** | Steady-state >5 hrs/wk for 2 consecutive months | Cut the offending channel (SCOPE_DECISIONS.md §5); margin monitoring is separate and is not silently added to K4 |
 | **K5 — UWG overclaim incident** | Any "legal-assurance" vocabulary incident ("rechtssicher", seals, "guaranteed claim") in product or marketing | Immediate messaging freeze + full copy rewrite; proposed incident response |
 
 ---
@@ -274,7 +260,7 @@ The P25 case is a modeling hypothesis, not a living-cost guarantee. If K1 *fails
 
 > **`[CONDITIONAL HYPOTHESIS — subject to both ventures clearing Y1 validation]`**
 
-`IndexGuard` may pair with **[`kvasir-inc/flusswaechter`](https://github.com/kvasir-inc/flusswaechter)** on proposed ingestion, deterministic-engine, reporting, and billing patterns. Both target the same buyer universe. The sibling repository currently contains documentation only, so code reuse, counter-cyclical workload, and zero buyer overlap are not claimed. Combined financial outcomes are conditional hypotheses on top of two unvalidated models, not forecasts.
+`IndexGuard` may pair with **[`kvasir-inc/flusswaechter`](https://github.com/kvasir-inc/flusswaechter)** on proposed ingestion, deterministic-engine, reporting, and billing patterns. Both target the same buyer universe. The sibling repository currently contains documentation and CI automation, but no shared application modules are evidenced, so code reuse, counter-cyclical workload, and zero buyer overlap are not claimed. Combined financial outcomes are conditional hypotheses on top of two unvalidated models, not forecasts.
 
 ---
 
@@ -297,14 +283,14 @@ The P25 case is a modeling hypothesis, not a living-cost guarantee. If K1 *fails
 | A-2 | 50-contract pilot costs ~CHF 400 and completes in ≤6 weeks | `[A]` | Phase-0 execution |
 | A-3 | Subscriber build 8→85→135→195 accounts; quarterly shape §6.1 | `[HYPOTHESIS]` | K2 (M6), K3 (M15), quarterly review |
 | A-4 | Blended ARPU 105 → 113 → 126; Pro mix 12% → 35% | `[A]` | K3; pricing A/B at launch |
-| A-5 | Annual churn 26% → 17% once the ledger appreciates | `[A]` | K3/K4; cohort accounting from M1 |
+| A-5 | Annual churn 26% → 17% once the ledger appreciates | `[A]` | K3; cohort accounting from M1 (K4 time monitoring separate) |
 | A-6 | Fiduciary channel: CAC CHF 45–70/entity; 1 seat ≈ 10–15 active entities; ~45% of Y3 signups | `[A]` | Phase-1 vouching cohort (10 Treuhänder) |
 | A-7 | Free Clause-Scan → paid conversion justifies CAC CHF 25–55 | `[HYPOTHESIS]` | M1–M6 funnel telemetry |
-| A-8 | Month-1 PDF extraction CHF 3–8/account; steady-state technical COGS CHF 2.20–5.90 | `[A]` | K4 margin tripwire (85% floor) |
+| A-8 | Month-1 PDF extraction CHF 3–8/account; steady-state technical COGS CHF 2.20–5.90 | `[A]` | Separate margin-watch hypothesis pending #4 (not K4) |
 | A-9 | Annual-billing mix 40% → 60%; 3.5% Paddle Invoicing option usable for ≥30% of annual prepay | `[A]` | M12 billing-mix review |
-| A-10 | Gross margin ~90–91% blended | `[A]` | K4 (2-quarter rule) |
+| A-10 | Gross margin ~90–91% blended | `[A]` | Separate margin-watch hypothesis pending #4 (not K4) |
 | A-11 | Founder net Y3 P50 ~CHF 183k after 10.0% AHV/IV/EO; P25 ~CHF 63k | `[HYPOTHESIS]` | §6.2/§6.3; BSV scale is `[UNVERIFIED — claim-level source pending]`, the profit line is not |
-| A-12 | Ledger crosses k ≥ 50 at ~M7–M10 (P50) / ~M15 (P25) | `[A]` | K3 |
+| A-12 | Ledger readiness timing is unvalidated; K3 is evaluated at M15 and privacy/statistical gates remain #8 | `[A]` | K3 / #8 |
 | A-13 | Zero UWG/FINMA/UPL incidents under the guardrail set (closed whitelist, no legal-assurance vocabulary, user sends every notice) | `[A]` | K5 live tripwire |
 | A-14 | Portfolio pairing with `flusswaechter` (~CHF 355–370k combined Y3 P50) | `[CONDITIONAL HYPOTHESIS]` | Both ventures' Y1 kill gates |
 | A-15 | Fixed overhead CHF 12k → 15k; bootstrap < CHF 3,800 | `[A]` | §8 ledger |
@@ -312,4 +298,4 @@ The P25 case is a modeling hypothesis, not a living-cost guarantee. If K1 *fails
 **Hygiene rule:** any assumption promoted from this register into marketing copy without passing its gate is a K5-class incident.
 
 ## Source Index
-`[UNVERIFIED — claim-level source pending]` BSV / ahv-iv.ch Merkblatt 2.02 (Stand 1.1.2026: AHV 8.1% + IV 1.4% + EO 0.5% = 10.0% max; sinkende Skala 5.371–9.321% below ~CHF 60,500/61,500; min. CHF 530) · paddle.com MSA §3.2 (5% + USD 0.50 Checkout; 3.5% bank-transfer invoicing) · BFS STATENT 2024 (12,772 NOGA-6920 firms) · bfs.admin.ch LIK/EPI/SLI Anwendungsempfehlungen · fedlex OR Art. 104 (5% statutory default interest) · treuhandsuisse.ch (~4,300 members) · `[UNVERIFIED — claim-level source pending]` flenio.ch (CHF 0) · fiscanto.com (€3/mo) · fynk.com (free/€19/user) · vertragsmanagement.io (€49/mo) · contractvalor.com (CH reminders) · contracthero.com (€129/mo) · top.legal (€199/mo) · legartis.ai (CHF 50–300/seat) · handyman.onegsgroup.com / all4cloudgroup.com index4cloud / paxly.ai / escalake.com (ERP-embedded, quote-only) · `[A]`/`[HYPOTHESIS]` all subscriber builds, ARPU mixes, churn rates, CAC, conversion rates, and the clause-prevalence premise (gated on Kill-Gate K1 — no Swiss primary statistic was identified in the available dossier sources).
+`[UNVERIFIED — claim-level source pending]` BSV / ahv-iv.ch Merkblatt 2.02 (Stand 1.1.2026: AHV 8.1% + IV 1.4% + EO 0.5% = 10.0% max; sinkende Skala 5.371–9.321% below ~CHF 60,500/61,500; min. CHF 530) · paddle.com MSA §3.2 (5% + USD 0.50 Checkout; 3.5% bank-transfer invoicing) · BFS STATENT 2024 (12,772 NOGA-6920 firms) · bfs.admin.ch LIK/EPI/PPI/BAUPREISINDEX Anwendungsempfehlungen · fedlex OR Art. 104 (5% statutory default interest) · treuhandsuisse.ch (~4,300 members) · `[UNVERIFIED — claim-level source pending]` flenio.ch (CHF 0) · fiscanto.com (€3/mo) · fynk.com (free/€19/user) · vertragsmanagement.io (€49/mo) · contractvalor.com (CH reminders) · contracthero.com (€129/mo) · top.legal (€199/mo) · legartis.ai (CHF 50–300/seat) · handyman.onegsgroup.com / all4cloudgroup.com index4cloud / paxly.ai / escalake.com (ERP-embedded, quote-only) · `[A]`/`[HYPOTHESIS]` all subscriber builds, ARPU mixes, churn rates, CAC, conversion rates, and the clause-prevalence premise (gated on Kill-Gate K1 — no Swiss primary statistic was identified in the available dossier sources).

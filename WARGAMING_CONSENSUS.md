@@ -5,6 +5,8 @@
 
 > **Evidence status:** the original consensus, round, charter, and docket artifacts are unavailable. Dependent process, kill, competitor, legal, and statistical claims have been removed rather than relabeled as evidence. See the [Evidence Register](EVIDENCE_REGISTER.md) and the original filename-to-disposition mapping in the [Remediation Log](REMEDIATION_LOG.md).
 
+Canonical product-scope reference: [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md).
+
 ## Retained internal heuristic only
 
 The original document's specialist scores and arithmetic mean are retained solely as an **unverified internal heuristic**:

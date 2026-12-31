@@ -5,7 +5,7 @@
 
 `kvasir-inc/indexguard` · Web + Mobile PWA · 🇨🇭 Swiss-hosted · revDSG/nFADP-aligned · 100% calculation software (user sends every notice)
 
-> **Evidence status:** the [Evidence Register](EVIDENCE_REGISTER.md) covers all seven dossier documents at bounded claim-group level. External claims not explicitly marked `VERIFIED` there are unverified and must not be used as factual marketing claims. See the [Remediation Log](REMEDIATION_LOG.md) for completed and pending work under #2.
+> **Evidence status:** the [Evidence Register](EVIDENCE_REGISTER.md) covers all seven dossier documents at bounded claim-group level. External claims not explicitly marked `VERIFIED` there are unverified and must not be used as factual marketing claims. See the [Remediation Log](REMEDIATION_LOG.md) and the canonical [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md) for completed and pending work under #2.
 
 ---
 
@@ -27,7 +27,7 @@ The revenue-side mirror of spend leakage: outgoing customer contracts (facility 
 
 - **Indexation/escalation clauses** must be computed per the clause *and formally notified within contractual notice windows* — a missed window permanently under-prices the contract for its remaining life. The loss compounds every year the contract runs; the pain grows if unaddressed.
 - **Notice/renewal asymmetries** — action dates may live in contract PDFs that are not reread.
-- **Un-invoiced entitlements** — volume-bonus tiers, minimum-offtake make-whole payments, standby/mobilization fees.
+- **Out of current scope:** volume-bonus tiers, minimum-offtake make-whole payments, standby/mobilization fees, and other bespoke entitlements (no CHF figure or draft).
 - **Late-payment interest** — statutory default interest per `OR Art. 104 Abs. 1` (5% p.a.) accrues as a documented, claimable asset, but is almost never computed and asserted.
 
 Meanwhile the supply side is a **competitive hypothesis**, not a verified absence claim `[UNVERIFIED — bounded competitor-search protocol pending]`. `BFS` publishes general [*Anwendungsempfehlungen zur Indexierung*](https://statistik.admin.ch/de/daten-statistiken-verstehen/erhebungen/lik/anwendungsempfehlungen); it does not approve contract clauses or prescribe this product's schema. BFS accepts no responsibility for application, and the contracting parties choose the index and indexation method `[VERIFIED: official BFS guidance, accessed 2026-12-31]`.
@@ -37,9 +37,9 @@ Meanwhile the supply side is a **competitive hypothesis**, not a verified absenc
 | Pillar | What it does | Why it's defensible |
 |---|---|---|
 | **1. One-Time Contract Ingestion, Confidence-Gated** | Upload outgoing contract PDFs once. Multimodal extraction maps clauses into the closed 4-family whitelist with an explicit confidence gate; ambiguous or out-of-whitelist clauses grade `Verify Yourself — Not Computed`. | Extraction is front-loaded by design; the whitelist + refusal design is a proposed guardrail whose support and liability effects remain unvalidated. |
-| **2. Deterministic `BFS`-Pinned Indexation Engine** | Syncs version-pinned official `BFS LIK / EPI / SLI` series (and cantonal/sector series) and computes the CHF adjustment **per the clause text as written**, citing the contract paragraph and the exact pinned snapshot (series ID, release date, index value). | The arithmetic is deterministic and audit-safe; every `Clause Calculation Trace` is reproducible years later. Never sells "the calculator" (that is CHF 0 at `Flenio.ch`) — sells the portfolio radar and the trace. |
+| **2. Deterministic `BFS`-Pinned Indexation Engine** | Syncs version-pinned official `BFS LIK / EPI / PPI / BAUPREISINDEX` series (and cantonal/sector series) and computes the CHF adjustment **per the clause text as written**, citing the contract paragraph and the exact pinned snapshot (series ID, release date, index value). | The arithmetic is deterministic and audit-safe; every `Clause Calculation Trace` is reproducible years later. Never sells "the calculator" (that is CHF 0 at `Flenio.ch`) — sells the portfolio radar and the trace. |
 | **3. Rolling 60–90-Day Revenue Trigger Radar (Web + Mobile PWA)** | Every trigger due in the next 60–90 days, the computed CHF amount, a user-sent adjustment-notice draft (DE/FR/IT/EN), and push alerts on the Mobile PWA. Late-payment interest is reported as arithmetic on documented overdue amounts per `OR Art. 104`, as applicable to the documented facts. | Monthly `BFS` releases + rolling contractual windows = genuine monthly engagement; the retention anchor compounds because under-pricing grows when ignored. |
-| **4. Anonymized Swiss Escalation-Norms Ledger + *Treuhänder* White-Label** | *"Your contracts escalate at LIK with a 12-month window; peer median across n=85 Swiss facility-services SMEs is LIK with a ±2% collar, annual."* `[ILLUSTRATIVE EXAMPLE — n=85 is a placeholder; no corpus exists pre-launch]` Subscriber benchmarks gate at **k ≥ 50**; public category index gates at **k ≥ 200**. Fiduciaries run up to 15 client entities under their own brand. | **Proposed data asset:** competitor copying, corpus compounding, and any effect on under-negotiated contracts or churn are unverified hypotheses, not established market facts. |
+| **4. Opt-in pseudonymized Swiss Escalation-Norms Ledger + *Treuhänder* White-Label** | *"Your contracts escalate at LIK with a 12-month window; peer median across n=85 Swiss facility-services SMEs is LIK with a ±2% collar, annual."* `[ILLUSTRATIVE EXAMPLE — n=85 is a placeholder; no corpus exists pre-launch]` Subscriber benchmarks gate at **k ≥ 50**; public category index gates at **k ≥ 200**. Fiduciaries run up to 15 client entities under their own brand. | **Proposed data asset:** competitor copying, corpus compounding, and any effect on under-negotiated contracts or churn are unverified hypotheses, not established market facts. |
 
 ## System & Business Schemas
 
@@ -61,7 +61,7 @@ flowchart TB
         Ingest["Ingestion Queue with Lease and Pacht Auto-Decline Classifier"]
         Extract["Confidence-Gated Multimodal Clause Extraction (Closed 4-Family Whitelist)"]
         Engine["Deterministic Indexation Engine (Compute As Written)"]
-        SeriesSync["BFS LIK, EPI, SLI Sync (Version-Pinned Snapshots)"]
+        SeriesSync["BFS LIK/EPI/PPI/BAUPREISINDEX Sync (Version-Pinned Snapshots)"]
         BenchEngine["Escalation-Norms Benchmark Query (Min 50 Subscriber Floor, Min 200 Public Floor)"]
         AgentFleet["Background Agents (Extraction QA, Series Watch, Tier-1 Macro Support)"]
     end
@@ -70,7 +70,7 @@ flowchart TB
         Vault[("Encrypted Contract Vault (CH Object Storage)")]
         TenantDB[("Tenant Trigger and Trace DB (Row-Level Isolated Postgres)")]
         SnapshotStore[("Version-Pinned Official Index Snapshot Store")]
-        BenchDB[("Anonymized Escalation-Norms Ledger (Normalized Aggregates Only)")]
+        BenchDB[("Opt-in pseudonymized escalation-norms ledger (normalized aggregates only)")]
     end
 
     subgraph ExtServices["Stateless External Services"]
@@ -84,17 +84,19 @@ flowchart TB
     FidPortal -->|HTTPS| Gateway
     Paddle -->|Billing Webhooks| Gateway
     Gateway --> Ingest
-    Ingest -->|"Lease or Pacht Detected: Declined With Explanatory Notice"| Gateway
-    Ingest --> Vault
-    Ingest -->|"OCR and Clause Text"| ZDRLLM
+    Ingest --> LeaseGate{"Lease or Pacht detected?"}
+    LeaseGate -->|Yes| Decline["Decline with explanatory notice"]
+    Decline --> Gateway
+    LeaseGate -->|"No: OCR and clause text"| ZDRLLM
+    LeaseGate -->|"No + raw-vault opt-in"| Vault
     ZDRLLM -->|"Structured Clause JSON"| Extract
     Extract -->|"Confidence 93%+ and Clause In Whitelist"| Engine
     Extract -->|"Below Gate or Bespoke: Verify Yourself"| Gateway
     BFS -->|"Monthly Series Releases"| SeriesSync
     SeriesSync --> SnapshotStore
-    Engine -->|"Read Pinned Snapshot"| SnapshotStore
+    SnapshotStore -->|"Pinned snapshot"| Engine
     Engine -->|"Clause Calculation Trace"| TenantDB
-    TenantDB -->|"Opt-In Normalized Rows"| BenchEngine
+    TenantDB -->|"Explicit opt-in + completed evaluation; normalized rows"| BenchEngine
     BenchEngine --> BenchDB
     BenchDB -->|"Peer Medians With n Shown"| BenchEngine
     BenchEngine -->|"Radar, Trace and Benchmark Output"| Gateway
@@ -133,7 +135,7 @@ flowchart LR
         Radar -->|"Push Alert Max 90 Days Ahead"| Draft["Adjustment Notice Draft (DE / FR / IT / EN)"]
         Grade --> Trace["Clause Calculation Trace Report"]
         Draft --> Send["User Sends the Notice (0 UPL, 0 FINMA, 0 SchKG Dunning)"]
-        Send --> Ledger["Opt-In Anonymized Escalation-Norms Ledger Entry"]
+        Grade -->|Separate explicit opt-in + completed evaluation| Ledger["Opt-in pseudonymized escalation-norms ledger entry"]
         Ledger --> Bench["Peer Norm Refresh With n Shown (Min 50 Peers)"]
         Bench --> Retain(["Next BFS Release and Next Contract Window"])
     end
@@ -147,12 +149,12 @@ The current dossier hypothesizes that differentiation comes from portfolio inges
 
 Flenio, ContractValor, fynk, Fiscanto, vertragsmanagement.io, ERP vendors, and generic LLM wrappers must not be described as lacking capabilities without that evidence. "Never sell the calculator" remains a positioning rule, not a verified competitor finding.
 
-## Canonical Pricing & Unit Economics `[PRE-LAUNCH HYPOTHESIS]`
+## Pricing & Unit-Economics Hypotheses `[PRE-LAUNCH HYPOTHESIS — reconciliation pending #4]`
 
 | Tier | Price | Includes |
 |---|---|---|
 | **Free Clause-Scan** | **CHF 0** | Scan up to 2 contracts → detected trigger count & window dates only (no CHF amounts, no drafts) |
-| **Revenue Radar** | **CHF 79/mo** · **CHF 790/yr** | Up to 50 active customer contracts, monthly `BFS LIK/EPI/SLI` sync, 60–90-day pre-notice alerts, `Clause Calculation Trace` report, user-sent notice drafts, Mobile PWA deadline push |
+| **Revenue Radar** | **CHF 79/mo** · **CHF 790/yr** | Up to 50 active customer contracts, monthly `BFS LIK/EPI/PPI/BAUPREISINDEX` sync, 60–90-day pre-notice alerts, `Clause Calculation Trace` report, user-sent notice drafts, Mobile PWA deadline push |
 | **Benchmark Pro** | **CHF 149/mo** · **CHF 1,490/yr** | Up to 200 contracts + **Swiss B2B Escalation-Norms Benchmark Ledger** (`k ≥ 50`, `n=` shown) + renewal under-pricing scorecard |
 | **Fiduciary / Multi-Entity** | **CHF 249/mo** · **CHF 2,490/yr** | Up to 15 client entities (+ CHF 12/mo per extra), white-label *Treuhänder* client reports |
 
@@ -193,7 +195,7 @@ Hard guardrails baked into the product: **zero interpretation** (compute as writ
 
 Not a dashboard — an auditable computation record:
 
-- **The clause and the pinned series:** the exact contract paragraph, quoted, with its clause family and extraction confidence — plus the official `BFS LIK / EPI / SLI` series ID, base year, release date, and the exact index values used (start index, end index).
+- **The clause and the pinned series:** the exact contract paragraph, quoted, with its clause family and extraction confidence — plus the official `BFS LIK / EPI / PPI / BAUPREISINDEX` series ID, base year, release date, and the exact index values used (start index, end index).
 - **The arithmetic, as written:** base amount → index delta → contractual participation/caps/thresholds → resulting CHF adjustment — reproducible line by line by the customer's own fiduciary — plus the contractual notice deadline and the computed notification date inside the 60–90-day radar.
 - **The draft:** a user-sent adjustment-notice draft (DE/FR/IT/EN) that states facts and figures only. **You send it; we never do.**
 - **The grade:** `Computed` or `Verify Yourself — Not Computed`. The second grade carries no CHF figure and no draft — by design.
@@ -226,11 +228,12 @@ Real-estate leases (*Miet-/Pachtverträge*) follow a special statutory regime (`
 | [`VALUE_PROPOSITION.md`](VALUE_PROPOSITION.md) | Dual Value Proposition Canvas (SME + *Treuhänder*), Web + Mobile PWA deadline UX, competitive hypotheses |
 | [`MARKET_POTENTIAL.md`](MARKET_POTENTIAL.md) | TAM/SAM/SOM hypotheses and competitive claims pending source verification |
 | [`EVIDENCE_REGISTER.md`](EVIDENCE_REGISTER.md) | Bounded claim-group evidence status across all seven dossier documents |
+| [`SCOPE_DECISIONS.md`](SCOPE_DECISIONS.md) | Canonical glossary, scope, retention, sibling, timeline, and Mermaid decisions |
 | [`REMEDIATION_LOG.md`](REMEDIATION_LOG.md) | Completed corrections and explicit pending work |
 | [`TECHNICAL_ARCHITECTURE.md`](TECHNICAL_ARCHITECTURE.md) | Ingestion, deterministic engine, snapshot pinning, agent fleet, Swiss hosting |
 | [`FINANCIAL_MODEL.md`](FINANCIAL_MODEL.md) | Pricing, unit economics, 3-year projections, sensitivity |
 | [`WARGAMING_CONSENSUS.md`](WARGAMING_CONSENSUS.md) | Provenance status and retained internal heuristic; dependent claims removed |
 
-**Sibling project:** [`kvasir-inc/flusswaechter`](https://github.com/kvasir-inc/flusswaechter) — the proposed spend-side mirror (outgoing vendor spend vs. this product's incoming customer contract revenue). Both target the same buyer universe. Its repository currently contains documentation only, so code reuse, counter-cyclical workload, and keyword/data separation remain unverified.
+**Sibling project:** [`kvasir-inc/flusswaechter`](https://github.com/kvasir-inc/flusswaechter) — the proposed spend-side mirror (outgoing vendor spend vs. this product's incoming customer contract revenue). Both target the same buyer universe. Its repository currently contains documentation and CI automation, but no shared application modules are evidenced, so code reuse, counter-cyclical workload, and keyword/data separation remain unverified.
 
 *IndexGuard · kvasir-inc · Zurich, Switzerland · contact: see repo maintainer*

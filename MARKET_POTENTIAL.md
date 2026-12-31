@@ -5,7 +5,7 @@
 
 ---
 
-> **Evidence status:** External claims in this document are **UNVERIFIED** unless the [Evidence Register](EVIDENCE_REGISTER.md) explicitly marks the exact claim `VERIFIED`. Competitor-absence statements are hypotheses pending a bounded search protocol. Internal artifacts referenced by the original dossier are provenance gaps, not available evidence. See the [Remediation Log](REMEDIATION_LOG.md).
+> **Evidence status:** External claims in this document are **UNVERIFIED** unless the [Evidence Register](EVIDENCE_REGISTER.md) explicitly marks the exact claim `VERIFIED`. Competitor-absence statements are hypotheses pending a bounded search protocol. Internal artifacts referenced by the original dossier are provenance gaps, not available evidence. See the [Remediation Log](REMEDIATION_LOG.md) and the canonical [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md).
 
 
 ## 0. Upfront honesty statement — read before any number in this document
@@ -14,13 +14,13 @@
 2. **The available dossier sources did not identify an official Swiss federal statistic measuring the share of non-real-estate B2B contracts containing indexation/escalation clauses; this is a bounded finding, not proof of absence.** The original search queries, dates, and coverage are unavailable, so no broader absence claim is made `[PROVENANCE-MISSING]`. The entire market sizing therefore rests on **`[A1]`: a material minority (working planning range 15–40%) of Swiss non-real-estate B2B service/supply contracts carry at least one actionable money-trigger clause** (reine Indexklausel, Kostenelement-/Spannungsklausel, Preisvorbehalt, Verzugszins/Fristen). This assumption is not defended further — it is **proposed for pre-build validation through Kill-Gate K1: a 50-contract Swiss B2B corpus pilot before engineering or marketing spend; if `<15%` contain ≥1 actionable money-trigger, the proposed rule is to kill the project** `[INTERNAL: BUSINESS_PLAN.md §9]`. Corroborating-but-non-proving signals (BFS's own indexation guidance, bexio's AGB §15.3, the Legartis/SPS enterprise campaign) are cited in §2.3–2.4; they justify *running* K1, not skipping it.
 3. **Real-estate leases are excluded as a proposed product-scope decision.** The original legal rationale cites `OR Art. 269b/269d`, `VMWG Arts. 16–19`, and `BGE 110 II 494`, but those propositions remain UNVERIFIED pending primary-law review. Lease refusal at upload is a proposed control, not an implemented capability.
 4. **Legal-assurance vocabulary is banned product-wide** ("rechtssicher", "Seal", claim-enforcement promises). The product computes arithmetic *as written*, cites the clause paragraph and the pinned BFS snapshot, and the **user sends every notice** — zero UPL, zero SchKG-adjacent automation, `OR Art. 104` default interest as arithmetic only `[INTERNAL: proposed guardrail; legal conclusions UNVERIFIED]`.
-5. **Anonymized benchmark data is opt-in and firewalled.** Ledger participation requires explicit revDSG/nFADP aggregation opt-in, Swiss-hosted storage, no resale of client data, and a documented legal review before the benchmark tier ships — a proposed privacy guardrail; no sibling hardening or legal compliance is claimed.
+5. **Benchmark data is separate opt-in and pseudonymized, not called anonymous.** Participation, hosting, retention, deletion, and any legal review follow [SCOPE_DECISIONS.md §3](SCOPE_DECISIONS.md) and remain subject to #8; no compliance is claimed.
 
 ---
 
 ## 1. Product thesis in one paragraph
 
-Swiss B2B service, maintenance, IT/MSP, cleaning/security, engineering and industrial-supply SMEs upload their **outgoing customer contract PDFs once** — zero ERP migration, zero bank credentials, zero workflow change — and a confidence-gated multimodal extractor maps price-relevant clauses into a **closed 4-family Swiss clause whitelist** (`reine Indexklausel`, `Kostenelement-/Spannungsklausel`, `Preisvorbehalt`, `Verzugszins/Fristen`; taxonomy per `law.ch` and the BFS `Anwendungsempfehlungen zur Indexierung` `[UNVERIFIED — claim-level source pending]`). A deterministic engine then syncs **version-pinned official `BFS LIK / EPI / SLI` series** and `OR Art. 104 Abs. 1` (5% statutory default interest) `[UNVERIFIED — claim-level source pending]`, computes the exact CHF adjustment the clause *as written* produces, and delivers a rolling **60–90-Day Revenue Trigger Radar**, a `Calculation Trace Report` citing contract paragraph + pinned BFS snapshot, **user-sent adjustment-notice drafts** (DE/FR/IT/EN — the user dispatches every letter; the product never sends anything), and an **Anonymized Cross-SME Swiss Escalation-Norms Benchmark Ledger** (`k ≥ 50` subscriber-gated, `k ≥ 200` public category index, `n=` on every figure per `UWG Art. 3 Abs. 1 lit. e`). Anything outside the whitelist or below extraction confidence (`<0.93`) outputs **`Verify Yourself — Not Computed`**: zero CHF figure, zero draft letter, templated macro support wall. No legal advice, no assurance vocabulary, no dispatch, no custody.
+Swiss B2B service, maintenance, IT/MSP, cleaning/security, engineering and industrial-supply SMEs upload their **outgoing customer contract PDFs once** — zero ERP migration, zero bank credentials, zero workflow change — and a confidence-gated multimodal extractor maps price-relevant clauses into a **closed 4-family Swiss clause whitelist** (`reine Indexklausel`, `Kostenelement-/Spannungsklausel`, `Preisvorbehalt`, `Verzugszins/Fristen`; taxonomy per `law.ch` and the BFS `Anwendungsempfehlungen zur Indexierung` `[UNVERIFIED — claim-level source pending]`). A deterministic engine then syncs **version-pinned official `BFS LIK / EPI / PPI / BAUPREISINDEX` series** and `OR Art. 104 Abs. 1` (5% statutory default interest) `[UNVERIFIED — claim-level source pending]`, computes the exact CHF adjustment the clause *as written* produces, and delivers a rolling **60–90-Day Revenue Trigger Radar**, a `Calculation Trace Report` citing contract paragraph + pinned BFS snapshot, **user-sent adjustment-notice drafts** (DE/FR/IT/EN — the user dispatches every letter; the product never sends anything), and an **Opt-in pseudonymized Cross-SME Swiss Escalation-Norms Benchmark Ledger** (`k ≥ 50` subscriber-gated, `k ≥ 200` public category index, `n=` on every figure per `UWG Art. 3 Abs. 1 lit. e`). Anything outside the whitelist or below extraction confidence (`<0.93`) outputs **`Verify Yourself — Not Computed`**: zero CHF figure, zero draft letter, templated macro support wall. No legal advice, no assurance vocabulary, no dispatch, no custody.
 
 ### 1.1 Clause family → product surface (why the whitelist is the product)
 The 4-family whitelist is not a filter for its own sake — each family has a different deterministic computation surface, which is what the `Calculation Trace Report` must reproduce exactly `[UNVERIFIED — claim-level source pending]`:
@@ -77,7 +77,8 @@ The K1 pilot corpus must be drawn across at least 4 of these verticals, not one 
 The product's proposed trigger calendar depends on official series whose existence and publication cadence remain UNVERIFIED except for the limited SLI definition below. Snapshot pinning is a proposed design, not an implemented capability:
 - **LIK** (Landesindex der Konsumentenpreise) — monthly national consumer index; the standard reference for reine Indexklauseln and the only valid lease index (irrelevant here, but a positioning boundary) `[UNVERIFIED — claim-level source pending]`.
 - **EPI / PPI** (Erzeugerpreisindex) — producer-side prices, suited to input-cost Spannungsklauseln `[UNVERIFIED — claim-level source pending]`.
-- **SLI** (Schweizerischer Lohnindex / Swiss Wage Index) — measures the development of nominal and real wages in Switzerland, not wholesale/special-trade prices `[VERIFIED: official BFS SLI page, accessed 2026-12-31]` ([source](https://statistik.admin.ch/de/themen/arbeit-erwerb/schweizerischer-lohnindex)). Its suitability for any contract clause must be assessed separately.
+- **BAUPREISINDEX** (construction price index) — proposed for construction-related clauses; official metadata and publication cadence are UNVERIFIED `[UNVERIFIED]`.
+- **SLI** (Schweizerischer Lohnindex / Swiss Wage Index) — measures the development of nominal and real wages in Switzerland, not wholesale/special-trade prices `[VERIFIED: official BFS SLI page, accessed 2026-12-31]` ([source](https://statistik.admin.ch/de/themen/arbeit-erwerb/schweizerischer-lohnindex)). It is documented but **not enabled** in the initial evaluator set; metadata and clause demand must be assessed separately (SCOPE_DECISIONS.md).
 - Sector/energy indices referenced by bespoke clause baskets `[A29: coverage per contract; the extractor must record which named index the clause cites, not guess]`.
 Each proposed series would enter the whitelist engine with base-year ID, release date and value for the `Trace Report`. Comparative coverage by Flenio or ERP tools is UNVERIFIED and must not be inferred from this design.
 
@@ -95,14 +96,12 @@ Each proposed series would enter the whitelist engine with base-year ID, release
 | **TAM (CH, theoretical)** | ~122,700 firms × CHF 1,250 blended | **≈ CHF 150M/yr** | `[A]` |
 | **SAM (CH, self-serve-ready)** | Portfolio-filtered firms whose finance owner would self-serve (≈15–20% of band) | **≈ 18k–22k firms → CHF 22–28M/yr** | `[A13]` |
 | Fiduciary multiplier | ≈12,800 NOGA-6920 firms `[UNVERIFIED — claim-level source pending]` (association-reachable ≈5,100 `[UNVERIFIED — claim-level source pending]`) × 8–15 mandates each `[A]` | up to 40k–190k client relationships one channel away | `[A14]` |
-| **Y3 SOM — base case (P50)** | ~160 direct SMEs × CHF 105 blended/mo + ~20 fiduciary mandates × CHF 249/mo | **≈ CHF 260k ARR** → ~CHF 205k solo founder net at BSV `AHV/IV/EO` 5.371–10.0% (10.0% at P50) | `[PRE-LAUNCH HYPOTHESIS]` `[A15]` |
-| **Y3 SOM — upside** | 300–450 direct SMEs + 45–70 fiduciary mandates + anonymized escalation-norm data products (category reports CHF 290–590 one-off) | CHF 480k–820k ARR | `[PRE-LAUNCH HYPOTHESIS]` `[A16]` |
-| **P25 downside** | K1 passes at the 15–20% floor; trust-gate slows conversion; 80–100 direct + 8 fiduciary | CHF 110k–145k ARR | `[PRE-LAUNCH HYPOTHESIS]` `[A]` |
+| **Financial projections** | Scenario values are quarantined for #4; see FINANCIAL_MODEL §6 | No canonical value assigned in #3 |
 
 ### 3.1 The K1 pilot is the sizing instrument, not a formality
 Proposed design of the pre-build pilot `[INTERNAL: BUSINESS_PLAN.md §9]`:
-- **Corpus:** 50 real Swiss B2B customer contracts (non-lease), sourced via 3–5 friendly SMEs/fiduciaries across ≥4 verticals, anonymized before analysis.
-- **Counted trigger:** ≥1 clause from the closed 4-family whitelist with an identifiable adjustment mechanism, index reference, or notice window.
+- **Corpus:** 50 real Swiss B2B customer contracts (non-lease), sourced via 3–5 friendly SMEs/fiduciaries across ≥4 verticals, de-identified before analysis.
+- **Counted trigger:** ≥1 clause meeting the four-family and actionable-window definition in [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md); other entitlements are excluded.
 - **Kill line:** `<15%` of the 50 contracts (i.e., ≤7) contain any money-trigger → **KILL, no build investment**.
 - **Pass band:** 15–40% → proceed with conservative P25 sizing; >40% → treat as upside, still launch on P25 assumptions `[A17]`.
 - **Proposed honesty rule:** record the pilot result in the remediation log; a failed K1 is a proposed kill gate, not a completed project kill.
@@ -136,23 +135,16 @@ No pricing, capability, market-coverage, fast-follower, or absence claim is appr
 The positioning hypothesis is to sell the **portfolio radar + deterministic official-series CHF math + the appreciating escalation-norms corpus**, not only a calculator or reminder. Competitor prices and threat rankings are UNVERIFIED; ContractValor, Legartis, fynk, and Fiscanto remain leads for a quarterly bounded re-sweep.
 
 ### 5.3 Fiduciary multiplier dynamics
-- Channel math: CHF 249/mo white-label across ≤15 client entities (+ CHF 12/mo each) ≈ CHF 16.60/mandate/mo — a fiduciary can resell contract-economics review far below any manual alternative and keep the margin `[A23]`. Each onboarded fiduciary (a) imports contract-corpus volume that grows the escalation-norms ledger, (b) vouches for calculation discipline, (c) absorbs the `Verify Yourself` macro-wall referrals — the UPL-safe answer to "was bedeutet meine Klausel?" that must never be answered individually by the founder `[UNVERIFIED — claim-level source pending]`.
+- Channel math: CHF 249/mo white-label across ≤15 client entities (+ CHF 12/mo each) ≈ CHF 16.60/mandate/mo is a pricing hypothesis `[A23]`; resale margin and manual-alternative savings are unvalidated. Each onboarded fiduciary may (a) contribute corpus volume, (b) review calculation discipline, and (c) receive proposed macro-wall referrals; legal effect is UNVERIFIED.
 - **12,772 NOGA-6920 firms** `[UNVERIFIED — claim-level source pending]`, ≈5,100 association-reachable `[UNVERIFIED — claim-level source pending]` — a proposed distribution hypothesis; fiduciary conversion and cross-product reuse are unvalidated.
 
-### 5.4 GTM sequencing `[PRE-LAUNCH HYPOTHESIS]`
+### 5.4 GTM sequencing
 
-| Phase | Window | Action | Gate |
-|---|---|---|---|
-| 0 — Prevalence pilot | Weeks 0–4 (pre-build) | K1: 50-contract corpus audit across ≥4 verticals | `<15%` → kill; else build |
-| 1 — Content spine | Build weeks 1–12 | DE programmatic pages per clause family + BFS series explainer; FR/IT mirrors | Organic baseline `[A21]` |
-| 2 — Free-tier launch | Week 12 | Free Clause-Scan live; Flenio-class comparison page published *with honest citation of Flenio as free* | Sign-up rate `[A24]` |
-| 3 — Paid ladder | M3–M6 | Radar CHF 79/mo conversion; annual-invoice option for Treuhand buying habits | **K2: <20 paying accounts by M6 → KILL** `[UNVERIFIED — claim-level source pending]` |
-| 4 — Ledger maturity | M6–M15 | Benchmark Pro unlocks when `k ≥ 50` per category; public category index at `k ≥ 200` | **K3: <15% Pro adoption by M15 → revert to Radar-only pricing** |
-| 5 — Fiduciary white-label | M9+ | 10-fiduciary vouching cohort; white-label client reports | **K4: >5 hrs/wk steady-state for 2 months → cut a channel** |
-| Ongoing | Quarterly | Adjacent-threat re-sweep (ContractValor, Legartis, fynk, Fiscanto) + UWG hygiene review | **K5: any UWG overclaim incident → messaging freeze + legal rewrite** |
+Use [SCOPE_DECISIONS.md §5](SCOPE_DECISIONS.md) for the canonical K1 → pilot → K2 → K3 → scale sequence. Channel conversion rates and launch dates remain hypotheses; no engineering or marketing spend precedes K1.
 
-### 5.5 The quarterly PR engine (unique to a data-moat product)
-- **"Swiss B2B Escalation-Norms Index"** — a quarterly, anonymized, n-disclosed report (e.g., "median facility-management contract in the corpus passes through X% of LIK movement above a Y% threshold; 25th percentile Z%") is inherently press-quotable and **only publishable by whoever holds the corpus** — i.e., us `[A25]`. Each issue is both PR and Benchmark-Pro lead gen. All figures suppressed below `k ≥ 200` for public categories; neutral phrasing only; no self-favoring, no vendor naming ("anlehnend" bans) `[UNVERIFIED — claim-level source pending]`.
+### 5.5 Quarterly PR engine — hypothesis
+
+A quarterly pseudonymized, `n=`-disclosed report may support PR/SEO only after privacy, statistics, and legal review in #8 and only for cells meeting the proposed `k ≥ 200` public floor. No publication, press, lead, or moat outcome is guaranteed.
 
 ### 5.6 Fiduciary unit economics `[PRE-LAUNCH HYPOTHESIS]`
 
@@ -189,14 +181,7 @@ The fiduciary channel is a proposed shared-channel hypothesis; cross-sell is a *
 ## 7. Canonical alignment & financial hypotheses
 
 - Pricing ladder `[PRE-LAUNCH HYPOTHESIS]`: **Free Clause-Scan CHF 0** (2 contracts, trigger count + windows) · **Revenue Radar CHF 79/mo or CHF 790/yr** (≤50 contracts, monthly BFS sync, 60–90-day radar, Trace Report, drafts, mobile-PWA push) · **Benchmark Pro CHF 149/mo or CHF 1,490/yr** (≤200 contracts + Escalation-Norms Ledger `k≥50`, `n=` shown) · **Fiduciary/Multi-Entity CHF 249/mo or CHF 2,490/yr** (≤15 entities, +CHF 12/mo each, white-label reports) `[INTERNAL: BUSINESS_PLAN.md §4]`. Paddle MoR + 3.5% bank-transfer annual invoicing remains UNVERIFIED.
-- Year-by-year hypothesis frame `[PRE-LAUNCH HYPOTHESIS]`:
-
-| Year | Accounts (direct + fiduciary) | ARR (P50) | Solo net after BSV 5.371–10.0% | Status |
-|---|---|---|---|---|
-| Y1 | 20–40 direct, 0–5 fiduciary | CHF 30–60k | CHF 20–45k | `[PRE-LAUNCH HYPOTHESIS]` `[A28]` |
-| Y2 | 80–120 direct, 8–15 fiduciary | CHF 130–190k | CHF 85–130k | `[PRE-LAUNCH HYPOTHESIS]` `[A28]` |
-| Y3 | 160 direct, 20 fiduciary | ≈ CHF 260k | ≈ CHF 205k (P50); ≈ CHF 63k–70k at P25 | `[PRE-LAUNCH HYPOTHESIS]` `[A15]` |
-
+- Financial projections are quarantined for #4 in `FINANCIAL_MODEL.md §6`; no year-by-year canonical values are assigned here. Gate thresholds and checkpoints use [SCOPE_DECISIONS.md §5](SCOPE_DECISIONS.md).
 - **No pre-emptive combined-portfolio headlines with Flusswächter** — combined claims require Y1 data from both products.
 - Steady-state passivity: ~3–4.5 hrs/wk Y1 and ~3 hrs/wk at scale are unvalidated operating hypotheses; no liability or workload reduction is claimed from unavailable wargame evidence. The proposed K4 gate would enforce the mission envelope.
 - Anti-collision: leases excluded (§0.3), zero UPL, zero SchKG automation, zero custody, zero fieldwork; a proposed sibling workflow with unverified counter-cyclical timing and reuse percentage — document ingest → confidence-gated extraction → deterministic engine → Paddle MoR → Swiss hosting → fiduciary channel `[UNVERIFIED — claim-level source pending]`.
@@ -232,7 +217,7 @@ Full dossier at [`github.com/kvasir-inc/indexguard`](https://github.com/kvasir-i
 | Money direction | Outgoing spend (AP leak audit) | Incoming contract revenue (indexation radar) |
 | Primary input | `camt.053/054` bank XML + AP invoices | Customer contract PDFs |
 | Recurring rhythm | Monthly (invoice cycles) | Annual/semi-annual (notice windows) + monthly LIK sync |
-| Data moat | Anonymized Swiss vendor-price ledger | Anonymized escalation-norms ledger |
+| Data moat | Proposed pseudonymized Swiss vendor-price ledger (anonymization unproven) | Proposed pseudonymized escalation-norms ledger (anonymization unproven) |
 | Shared channel | Fiduciary white-label | Fiduciary white-label (same firms) |
 | Shared rails | ~40% is an unverified estimate (ingest → gated extraction → deterministic engine → Paddle → Swiss hosting) | same unverified estimate |
 | Original internal heuristic (unverified) | 91.7/135.0 | 90.5/135.0 |
