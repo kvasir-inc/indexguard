@@ -12,6 +12,7 @@
 - **CONTRADICTED:** a reviewed source conflicts with the dossier wording; correction is required.
 - **INTERNAL:** a product decision, design proposal, or planning assumption—not external evidence.
 - **PROVENANCE-MISSING:** an internal artifact or search record needed to support the claim is unavailable.
+- **INTERNAL / UNVERIFIED:** the row contains both product assumptions and external claims; the design portion is internal, while the external portion remains unverified.
 
 Every external claim needs a claim-level source, deep URL, publication/effective date where available, access date, and section/page/table locator before it can be marked VERIFIED. Absence claims additionally need a bounded search protocol listing sources, queries, dates, and coverage.
 
@@ -80,6 +81,16 @@ Every external claim needs a claim-level source, deep URL, publication/effective
 | REG-052 | WARGAMING_CONSENSUS §4–5: Round-5A family kills and ThermoLedger/SchemeSignal evidence | Official primary / bounded search | Named authorities and vendors | Not established | Claimed Dec 2026 | 2026-12-31 | Search protocol and claim-level sources missing | PROVENANCE-MISSING | Labels downgraded; do not present kill evidence as independently reproduced. |
 | REG-053 | WARGAMING_CONSENSUS §5–10: IndexGuard competitor, lease, UPL, prevalence, guardrail, and dispute statements | Mixed external / internal decision | IndexGuard dossier and named external sources | Not established | Pre-launch | 2026-12-31 | §5–§10 | UNVERIFIED / INTERNAL | Substantive corrections remain #3–#8; consensus is not customer validation. |
 | REG-054 | WARGAMING_CONSENSUS §11 and cross-document process references: consensus decision, round files, charter, and final docket | Internal provenance | Original wargame working folder unavailable | Not established | Claimed 2026-12-31 | 2026-12-31 | Files not present in repository; references replaced with artifact-unavailable labels | PROVENANCE-MISSING | Add provenance-backed artifacts under #9 or leave explicitly unavailable; no dead file links remain. |
+
+## Document coverage
+
+- `README.md`: REG-001–REG-021.
+- `BUSINESS_PLAN.md`: REG-024–REG-028.
+- `FINANCIAL_MODEL.md`: REG-029–REG-033.
+- `MARKET_POTENTIAL.md`: REG-022–REG-023 and REG-034–REG-039.
+- `TECHNICAL_ARCHITECTURE.md`: REG-020 and REG-040–REG-044.
+- `VALUE_PROPOSITION.md`: REG-045–REG-049.
+- `WARGAMING_CONSENSUS.md`: REG-013 and REG-050–REG-054.
 
 ## Coverage and verification status
 

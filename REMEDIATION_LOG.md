@@ -23,6 +23,7 @@
 - Code-fence markers checked: **10**, balanced.
 - Legacy evidence-label lines remaining after this log update: **0**.
 - Dead internal-file references matching the original filenames: **0**.
+- Evidence-register structure: **54 unique IDs**, no gaps, expected table column counts, and explicit coverage for all seven documents.
 - Official BFS guidance and SLI URLs: HTTP 200; relevant text read on 2026-12-31.
 - Minimal documentation CI passed on earlier head `f9204a6`: https://github.com/kvasir-inc/indexguard/actions/runs/52977610538 . The current head must pass again before review/merge.
 - External URL/content verification and semantic Mermaid review remain pending under #10; the minimal CI checks links, whitespace, and fence balance only.
