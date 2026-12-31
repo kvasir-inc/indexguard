@@ -11,7 +11,7 @@ Owner: IT Architect · Status: Draft — evidence remediation in progress (inter
 
 ## 1. Architectural Philosophy
 
-1. **Determinism-first core, closed by construction.** Indexation math, threshold/collar arithmetic, step schedules, `OR Art. 104 Abs. 1` default-interest accrual (5% p.a., arithmetic only) and deadline math are pure, semver-versioned functions (`clause_engine@x.y.z`) over validated schema objects. Same contract + same `BFS` snapshot ⇒ byte-identical `Clause Calculation Trace`. The engine **computes what the clause text says — it never interprets** what the parties "probably meant." Interpretation questions are structurally impossible to answer in-product (§4.3 macro wall), which is simultaneously the UPL boundary and the ops-passivity guarantee (Business Analyst internal round [artifact unavailable] §1.1: without the whitelist gate this product is a "10+ h/wk liability factory"; with it, ~3–4.5 h/wk Y1 `[HYPOTHESIS]`).
+1. **Determinism-first core, closed by construction.** Indexation math, threshold/collar arithmetic, step schedules, `OR Art. 104 Abs. 1` default-interest accrual (5% p.a., arithmetic only) and deadline math are pure, semver-versioned functions (`clause_engine@x.y.z`) over validated schema objects. Same contract + same `BFS` snapshot ⇒ byte-identical `Clause Calculation Trace`. The engine **computes what the clause text says — it never interprets** what the parties "probably meant." Interpretation questions are routed to the proposed macro wall (§4.3); no operating-time or liability reduction is claimed from unavailable wargame evidence.
 2. **Closed 4-family clause whitelist (zero bespoke interpretation).** Swiss B2B escalation clauses resolve into exactly four schema families (§3): `PURE_INDEX` (*reine Indexklausel*), `COST_BASKET` (*Spannungs-/Kostenelementklausel*), `STEP_OR_RESERVATION` (*Staffel-/Preisvorbehalt*), `DEFAULT_INTEREST_AND_WINDOW` (*Verzugszins + Fristen*). Anything outside the whitelist is not "handled worse" — it is **refused by schema**. There is no free-form formula interpreter, no regex clause-grammar growth path, no "compute as written" fallback.
 3. **Two hard intake firewalls (product-enforced, not policy-enforced).** Firewall #1 auto-detects and declines residential/commercial real-estate leases (`Miet-/Pachtvertrag`): under `OR Art. 269b/269d` + `VMWG Arts. 16–19` an index clause is valid only if the lease runs ≥ 5 years **and** the index is exactly the LIK; non-index *Teuerungsausgleich* is capped at 40% of the LIK increase; every rent adjustment must use the cantonally approved official form or it is **void (nichtig)**; missed adjustments are not recoverable retroactively (`BGE 110 II 494`). "Arithmetic as written" is actively **legally false** in this domain — so leases never reach the engine. Firewall #2 is the confidence gate (§4.2).
 4. **The moat is the pinned snapshot ledger + the escalation-norms corpus, not the parser.** PDF ingestion and LIK arithmetic are commoditized (Flenio free calculator, ContractValor reminders, Fiscanto €3/mo pilot). The defensible assets are (a) the **version-pinned `BFS` snapshot ledger** — every computation is reproducible against the exact series ID, base year, release date and index value used, with no live-API dependency for historical correctness — and (b) the **cross-SME anonymized Swiss escalation-norms ledger** (`k ≥ 50` subscriber gate, `k ≥ 200` public category gate), which compounds with every onboarded contract portfolio.
@@ -125,7 +125,7 @@ Engine governance: every evaluator change ships as a semver bump with golden-fix
 
 - **Position:** first stage of the ingestion pipeline, before any clause extraction. A multimodal classifier scores the document against lease/purchase-of-real-estate signatures (*Mietzins*, *Nebenkosten* per MVWG layout, cantonal form headers, *Pacht*, *Hypothek* references, premises/`Liegenschaft` identifiers).
 - **Refusal, not routing:** a detected lease is **declined at upload** with a fixed explanatory notice (DE/FR/IT/EN) citing the regime that makes generic computation unlawful: `OR Art. 269b` (index clause valid only for ≥ 5-year terms with exactly the LIK), `VMWG Art. 16` (40% *Teuerungsausgleich* cap), `VMWG Art. 19 Abs. 2` + `OR Art. 269d` (mandatory cantonal official form; non-compliant notification is void), `BGE 110 II 494` (no retroactive recovery). Classifier false-negative safety net: a second classifier pass at clause level flags lease vocabulary inside accepted documents and quarantines them for the same refusal path.
-- **Why hard-coded, not configurable:** the landlord-law collision is a nullity trap — a generated "adjustment notice" that is not the official cantonal form is void, i.e. the tool would manufacture legal nullities. This is the docket-mandated mandatory guardrail (Business Analyst internal round [artifact unavailable] §1.3), implemented as an intake constant, not a tenant setting.
+- **Why hard-coded, not configurable:** lease refusal is a proposed product-scope guardrail, implemented as an intake constant rather than a tenant setting. Its legal rationale remains UNVERIFIED pending primary-law review under #5; no docket mandate is claimed from unavailable artifacts.
 
 ### 4.2 Firewall #2 — `Verify Yourself — Not Computed`
 
@@ -293,7 +293,7 @@ kvasir-monorepo/
   apps/
     indexguard-web/    # Cloud Run service (dashboard + API)
     indexguard-jobs/   # Cloud Run Jobs entrypoints (sync, recompute, projection)
-    flusswaechter-web/ # Winner #1 deployable (untouched by this spec)
+    flusswaechter-web/ # sibling proposal; no shared implementation exists
 ```
 
 ---
@@ -305,7 +305,7 @@ kvasir-monorepo/
 | Free Clause-Scan (CHF 0) | Ingest → Firewall #1 → extraction → family detection; outputs **trigger count + window dates only** | Max 2 contracts/tenant; no `computation_trace` rows; no ledger projection; no drafts |
 | Revenue Radar (CHF 79/790) | Full engine: 4-family evaluators, pinned `BFS` traces, 60–90-day radar, PWA push, user-sent drafts, monthly series sync | ≤ 50 active contracts; benchmark views excluded |
 | Benchmark Pro (CHF 149/1,490) | + `escalation_norm_mv` subscriber reads at `n ≥ 50`, renewal under-pricing scorecard (deterministic delta vs. category `cap_p50`/`cadence_p50`) | ≤ 200 contracts; every figure displays `n=`; K3 gate: < 15% tier adoption by M15 → revert to Radar-only pricing |
-| Fiduciary / Multi-Entity (CHF 249/2,490) | + white-label portal (15 client entities, + CHF 12/mo each), branded Trace Reports, per-mandate data isolation | Same tenant-scoping as Winner #1's fiduciary portal |
+| Fiduciary / Multi-Entity (CHF 249/2,490) | + white-label portal (15 client entities, + CHF 12/mo each), branded Trace Reports, per-mandate data isolation | Proposed tenant-scoping pattern; no sibling implementation exists |
 
 ---
 

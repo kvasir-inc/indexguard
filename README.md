@@ -26,7 +26,7 @@ Equally binding: bespoke clauses outside the **closed 4-family Swiss clause whit
 The revenue-side mirror of spend leakage: outgoing customer contracts (facility services, cleaning/security, IT/MSP, maintenance, engineering, industrial supply, logistics, SaaS retainers) contain contractual money-triggers that are **computed late, notified late, or never executed**:
 
 - **Indexation/escalation clauses** must be computed per the clause *and formally notified within contractual notice windows* — a missed window permanently under-prices the contract for its remaining life. The loss compounds every year the contract runs; the pain grows if unaddressed.
-- **Notice/renewal asymmetries** — action dates live in contract PDFs nobody rereads.
+- **Notice/renewal asymmetries** — action dates may live in contract PDFs that are not reread.
 - **Un-invoiced entitlements** — volume-bonus tiers, minimum-offtake make-whole payments, standby/mobilization fees.
 - **Late-payment interest** — statutory default interest per `OR Art. 104 Abs. 1` (5% p.a.) accrues as a documented, claimable asset, but is almost never computed and asserted.
 
@@ -36,10 +36,10 @@ Meanwhile the supply side is a **competitive hypothesis**, not a verified absenc
 
 | Pillar | What it does | Why it's defensible |
 |---|---|---|
-| **1. One-Time Contract Ingestion, Confidence-Gated** | Upload outgoing contract PDFs once. Multimodal extraction maps clauses into the closed 4-family whitelist with an explicit confidence gate; ambiguous or out-of-whitelist clauses grade `Verify Yourself — Not Computed`. | Extraction is front-loaded and cheap; the whitelist + refusal design keeps support and liability bounded (the difference between a product and a liability factory — see WARGAMING_CONSENSUS §Business Analyst). |
+| **1. One-Time Contract Ingestion, Confidence-Gated** | Upload outgoing contract PDFs once. Multimodal extraction maps clauses into the closed 4-family whitelist with an explicit confidence gate; ambiguous or out-of-whitelist clauses grade `Verify Yourself — Not Computed`. | Extraction is front-loaded by design; the whitelist + refusal design is a proposed guardrail whose support and liability effects remain unvalidated. |
 | **2. Deterministic `BFS`-Pinned Indexation Engine** | Syncs version-pinned official `BFS LIK / EPI / SLI` series (and cantonal/sector series) and computes the CHF adjustment **per the clause text as written**, citing the contract paragraph and the exact pinned snapshot (series ID, release date, index value). | The arithmetic is deterministic and audit-safe; every `Clause Calculation Trace` is reproducible years later. Never sells "the calculator" (that is CHF 0 at `Flenio.ch`) — sells the portfolio radar and the trace. |
 | **3. Rolling 60–90-Day Revenue Trigger Radar (Web + Mobile PWA)** | Every trigger due in the next 60–90 days, the computed CHF amount, a user-sent adjustment-notice draft (DE/FR/IT/EN), and push alerts on the Mobile PWA. Late-payment interest is reported as arithmetic on documented overdue amounts per `OR Art. 104`, as applicable to the documented facts. | Monthly `BFS` releases + rolling contractual windows = genuine monthly engagement; the retention anchor compounds because under-pricing grows when ignored. |
-| **4. Anonymized Swiss Escalation-Norms Ledger + *Treuhänder* White-Label** | *"Your contracts escalate at LIK with a 12-month window; peer median across n=85 Swiss facility-services SMEs is LIK with a ±2% collar, annual."* `[ILLUSTRATIVE EXAMPLE — n=85 is a placeholder; no corpus exists pre-launch]` Subscriber benchmarks gate at **k ≥ 50**; public category index gates at **k ≥ 200**. Fiduciaries run up to 15 client entities under their own brand. | **The data asset nobody can copy.** No incumbent, ERP vendor, or CLM tool holds a cross-SME Swiss escalation-norms corpus; it compounds per client-month and quantifies under-negotiated contracts (the upsell hook *and* the churn medicine). |
+| **4. Anonymized Swiss Escalation-Norms Ledger + *Treuhänder* White-Label** | *"Your contracts escalate at LIK with a 12-month window; peer median across n=85 Swiss facility-services SMEs is LIK with a ±2% collar, annual."* `[ILLUSTRATIVE EXAMPLE — n=85 is a placeholder; no corpus exists pre-launch]` Subscriber benchmarks gate at **k ≥ 50**; public category index gates at **k ≥ 200**. Fiduciaries run up to 15 client entities under their own brand. | **Proposed data asset:** competitor copying, corpus compounding, and any effect on under-negotiated contracts or churn are unverified hypotheses, not established market facts. |
 
 ## System & Business Schemas
 
@@ -171,18 +171,11 @@ Flenio, ContractValor, fynk, Fiscanto, vertragsmanagement.io, ERP vendors, and g
 - **Value equation:** one 2% escalation on a single CHF 500k/yr contract = **CHF 10,000/yr — compounding annually** `[ILLUSTRATIVE EXAMPLE]`. Pay CHF 79/mo → recover/protect CHF 800–15,000/yr `[ILLUSTRATIVE EXAMPLE — per-contract outcomes are computed from the customer's own clauses, not guaranteed]`. Demand corroboration: the Accountex guide "Preisindexierung in B2B-Verträgen" (Jul 2026) and PBL Partners "Index alarm" (Dec 2026) are **unverified pending article-level sources** `[UNVERIFIED]`.
 - Full analysis: [`MARKET_POTENTIAL.md`](MARKET_POTENTIAL.md) · Unit math: [`FINANCIAL_MODEL.md`](FINANCIAL_MODEL.md)
 
-## 5-Specialist Consensus Scorecard (Wargame, Rounds 1–5B, 45+ candidates → 2)
+## Internal Wargame Heuristic — Not Validation
 
-| Specialist | Score /135 | Note |
-|---|---:|---|
-| **Innovator** | **94.8** | Compounding pain + ledger moat; conceded own candidate (Kill #15) on primary evidence |
-| Market Analyst | 93.0 | Competitive-whitespace hypothesis; competitor evidence remains unverified |
-| IT Architect | 92.5 | Proposed deterministic core; sibling code reuse remains unverified |
-| Business Analyst | 89.75 | Lease hard-stop + macro-wall support design mandated |
-| Finance Expert | 82.5 | K1 prevalence gate priced as the dominant risk |
-| **Consensus Mean** | **90.5 / 135.0 (67.0%)** | **5/5 unanimous — an internal rubric score, not customer validation** |
+The original self-reported scores are retained only as an unverified internal heuristic: IT Architect 92.5, Business Analyst 89.75, Innovator 94.8, Market Analyst 93.0, Finance Expert 82.5; arithmetic mean **90.51** (reported as 90.5/135.0).
 
-**Read this number honestly:** `90.5 / 135.0 (67.0%)` is a pre-validation heuristic from five adversarial specialists. It measures wargame survivability, not market demand. The only validation that counts is Kill-Gate K1: a 50-contract Swiss B2B corpus pilot **before** any engineering or marketing spend — if fewer than 15% of piloted contracts contain an actionable money-trigger, the project dies immediately.
+The underlying charter and round artifacts are unavailable, and dependent claims were removed under the PO decision. These numbers are not independent review, customer validation, proof of demand, or an approved basis for implementation. K1 is the proposed next validation gate. See [WARGAMING_CONSENSUS.md](WARGAMING_CONSENSUS.md).
 
 ## Solo-Dev + AI Agents Operating Footprint
 
@@ -236,7 +229,7 @@ Real-estate leases (*Miet-/Pachtverträge*) follow a special statutory regime (`
 | [`REMEDIATION_LOG.md`](REMEDIATION_LOG.md) | Completed corrections and explicit pending work |
 | [`TECHNICAL_ARCHITECTURE.md`](TECHNICAL_ARCHITECTURE.md) | Ingestion, deterministic engine, snapshot pinning, agent fleet, Swiss hosting |
 | [`FINANCIAL_MODEL.md`](FINANCIAL_MODEL.md) | Pricing, unit economics, 3-year projections, sensitivity |
-| [`WARGAMING_CONSENSUS.md`](WARGAMING_CONSENSUS.md) | The 5-round adversarial record, the 15 kills, and the 5/5 consensus decision |
+| [`WARGAMING_CONSENSUS.md`](WARGAMING_CONSENSUS.md) | Provenance status and retained internal heuristic; dependent claims removed |
 
 **Sibling project:** [`kvasir-inc/flusswaechter`](https://github.com/kvasir-inc/flusswaechter) — the proposed spend-side mirror (outgoing vendor spend vs. this product's incoming customer contract revenue). Both target the same buyer universe. Its repository currently contains documentation only, so code reuse, counter-cyclical workload, and keyword/data separation remain unverified.
 

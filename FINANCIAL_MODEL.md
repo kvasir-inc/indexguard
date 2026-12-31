@@ -12,7 +12,7 @@
 
 > **EVERY financial projection, conversion rate, churn rate, and subscriber count in this document is a `[PRE-LAUNCH HYPOTHESIS]`.**
 > As of publication: **0 live customers, 0 paying accounts, 0 audited contracts, 0 benchmark-ledger entries.**
-> The entire model is **gated on pre-build Kill-Gate K1: a 50-contract Swiss B2B corpus pilot** (`§9`). **No primary Swiss statistic was identified in the available dossier sources for the prevalence of indexation/escalation clauses in Swiss B2B service contracts** — that number is a modeled assumption (`[A]`), and if K1 returns `<15%` of piloted contracts containing any actionable money-trigger, **this model, this product, and this repo are killed before a single line of production code or franc of marketing spend**. Nothing in this document is traction, revenue, or a customer count. It is a falsifiable plan.
+> The entire model is **gated on pre-build Kill-Gate K1: a 50-contract Swiss B2B corpus pilot** (`§9`). **No primary Swiss statistic was identified in the available dossier sources for the prevalence of indexation/escalation clauses in Swiss B2B service contracts** — that number is a modeled assumption (`[A]`), and if K1 returns `<15%` of piloted contracts containing any actionable money-trigger, **the proposed rule is to kill the model and product before production code or marketing spend**. Nothing in this document is traction, revenue, or a customer count. It is a falsifiable plan.
 
 ---
 
@@ -38,7 +38,7 @@ Bootstrap capital requirement: **< CHF 3,800** total pre-revenue (§8). Zero deb
 
 ## 2. Pricing Architecture & Competitive Anchoring
 
-### 2.1 Tiers (locked per `WARGAMING_CONSENSUS.md`; all prices `[PRE-LAUNCH HYPOTHESIS]`)
+### 2.1 Proposed tiers (internal scope decision; all prices `[PRE-LAUNCH HYPOTHESIS]`)
 
 | Tier | Price | Billing | Scope |
 |---|---|---|---|
@@ -49,21 +49,11 @@ Bootstrap capital requirement: **< CHF 3,800** total pre-revenue (§8). Zero deb
 
 Annual billing = 2 months free (−16.7%). B2B annual prepay can alternatively run over **Paddle Invoicing bank transfer at 3.5%** (§3.1) `[UNVERIFIED — claim-level source pending]`.
 
-### 2.2 Competitive anchoring `[UNVERIFIED — claim-level source pending]` — honest positioning against verified live prices
+### 2.2 Competitive anchoring — unverified hypotheses
 
-| Competitor | Verified price | What they are | IndexGuard's honest wedge |
-|---|---|---|---|
-| **Flenio.ch** (CH) | **CHF 0** single-clause calculator | Free indexation-clause calculator — the price floor on the *single-clause math* | Sets the arithmetic itself at CHF 0. We do not sell "calculate a clause"; we sell **portfolio-scale enforcement** (50–200 contracts, windows, notices, audit trail). |
-| **Fiscanto** | €3/mo pilot reminder | Consumer/landlord utility-price reminder | Different buyer, different contract class; validates reminder willingness-to-pay at trivial price points only. |
-| **fynk** (AT) | **Free (1 user) / €19/user/mo** | Self-serve DACH CLM: drafting, signing, AI analysis, **deadline tracking**, MCP server | The deadline-tracker floor — IndexGuard must never sell "contract deadlines" (fynk owns that at €19). We sell deterministic **index arithmetic + escalation windows**, which fynk does not ship. |
-| **vertragsmanagement.io** | **€49/mo** | German contract-management SaaS | Repository/renewal workflow; no official index-series sync, no CHF computation, no Swiss benchmark. |
-| **ContractValor** (CH) | CH deadline reminders | Swiss contract deadline reminder tool | Reminders without computation: it tells you a window opens, not **what CHF amount the clause entitles you to**. |
-| **ContractHero** (DE) | **€129/mo** (3 users/80 contracts) | Contract repository + deadlines | Mid-market CLM anchor; no index math, no benchmark ledger. |
-| **top.legal** (DE) | min **€199/mo** | Negotiation/drafting AI | Drafting ≠ enforcement arithmetic; price anchor legitimizes CHF 149–249 tiers. |
-| **Legartis** (CH) | **CHF 50–300/seat** enterprise | AI contract *review* (incoming, procurement/legal) | Review of incoming contracts ≠ outgoing revenue-trigger enforcement; sales-led enterprise ≠ self-serve SME. |
-| **Handyman / index4cloud / PAXLY / Escalake** | ERP-embedded / quote-only `[UNVERIFIED — claim-level source pending]` | Index-based adjustments inside service-ERP or SAP add-ons | Require the ERP (lock-in ≠ wedge); none serves the vendor-neutral Swiss SMB standalone; none has a cross-SME Swiss escalation benchmark. |
+The original price and feature comparisons are a lead list only (REG-031), not verified live prices or capability-absence findings. No comparative marketing claim is approved until official vendor sources and a bounded search protocol are checked under #5.
 
-**Pricing logic `[A]`:** Revenue Radar at CHF 79/mo must clear a 10x test against recovered revenue: one 2% escalation on a single CHF 500k/yr contract = **CHF 10,000/yr** — ~10.5x the annual subscription. Missed once, the under-pricing persists for the contract's remaining life (the pain *compounds* if unaddressed — the revenue-side mirror of Flusswächter's leak-creep). The Benchmark Pro tier monetizes the appreciating cross-customer ledger — the only feature class in this market that cannot be prompt-engineered into existence by a competitor.
+The pricing logic below remains an internal planning hypothesis and must be recomputed under #4; it is not evidence of competitor pricing or customer value.
 
 ### 2.3 Value multiple per tier `[A]` — all recovery figures are `[PRE-LAUNCH HYPOTHESIS]`
 
@@ -215,7 +205,7 @@ Each row is a hypothesis the corresponding kill gate (§9) tests — none is a t
 | AHV/IV/EO (BSV scale; 10.0% band above ~CHF 61,500) | ~300 | ~3,300 | ~7,000 |
 | **Founder net income** | **~4,200** | **~35,700** | **~63,000 `[HYPOTHESIS]`** |
 
-Even P25 covers a lean Swiss solo living cost from Y2 onward — the downside case is a modest income, not a death spiral. If K1 *fails outright* (`<15%`), the model is CHF 0 by design and nothing has been spent beyond ~CHF 800 of bootstrap.
+The P25 case is a modeling hypothesis, not a living-cost guarantee. If K1 *fails outright* (`<15%`), the proposed model value is CHF 0; the earlier ~CHF 800 bootstrap assumption does not include this documentation-remediation effort.
 
 ### 6.4 15-Cell Sensitivity Matrix — Y3 founder net income (CHF, post-AHV/IV/EO) `[A]`
 
@@ -276,7 +266,7 @@ Even P25 covers a lean Swiss solo living cost from Y2 onward — the downside ca
 | **K2 — Early demand** | <20 paying accounts by M6 | Stop; re-position wedge or fold the extraction engine into a partner product — do not burn Y2 on a dead funnel |
 | **K3 — Benchmark thesis** | Benchmark Pro adoption <15% of direct accounts by M15 | Ledger thesis falsified → revert to pure Radar pricing (CHF 59–69/mo) and accept the lower ceiling; kill if churn >28% persists |
 | **K4 — Time & margin discipline** | Steady-state >5 hrs/wk for 2 consecutive months **or** blended gross margin <85% for 2 quarters | Cut the offending channel / re-engineer LLM routing toward the deterministic engine; if unreachable, kill (the 7x LTV:CAC collapses below ~84% margin) |
-| **K5 — UWG overclaim incident** | Any "legal-assurance" vocabulary incident ("rechtssicher", seals, "guaranteed claim") in product or marketing | Immediate messaging freeze + full copy rewrite; the NebenkoST Kill-#14 lesson applied as a live tripwire, not a post-mortem |
+| **K5 — UWG overclaim incident** | Any "legal-assurance" vocabulary incident ("rechtssicher", seals, "guaranteed claim") in product or marketing | Immediate messaging freeze + full copy rewrite; proposed incident response |
 
 ---
 
@@ -284,7 +274,7 @@ Even P25 covers a lean Swiss solo living cost from Y2 onward — the downside ca
 
 > **`[CONDITIONAL HYPOTHESIS — subject to both ventures clearing Y1 validation]`**
 
-`IndexGuard` (revenue-side: outgoing customer-contract money-triggers, monthly BFS LIK cadence) pairs with Winner #1 **[`kvasir-inc/flusswaechter`](https://github.com/kvasir-inc/flusswaechter)** (spend-side: vendor-payment leak radar, flat monthly cadence) on **~40% shared rails** (document/PDF–`camt.053`-style ingestion → deterministic engine → cited PDF output → Paddle MoR → Swiss hosting), the **identical fiduciary channel** (12,772 NOGA-6920 firms `[UNVERIFIED — claim-level source pending]`; TREUHAND|SUISSE core ~4,300), **zero buyer overlap** (vendor spend vs. customer revenue), and counter-cyclical workload profiles. Combined Y3 P50 solo net: **~CHF 355–370k post-BSV correction** (Flusswächter ~CHF 187k + IndexGuard ~CHF 183k) at ~6 hrs/week combined; P25 ~CHF 135–145k. **This combined figure is a conditional hypothesis on top of two individually hypothetical models — it is not a forecast, and it evaporates if either venture fails its Y1 kill gates (Flusswächter K1–K6; IndexGuard K1–K5 above).**
+`IndexGuard` may pair with **[`kvasir-inc/flusswaechter`](https://github.com/kvasir-inc/flusswaechter)** on proposed ingestion, deterministic-engine, reporting, and billing patterns. Both target the same buyer universe. The sibling repository currently contains documentation only, so code reuse, counter-cyclical workload, and zero buyer overlap are not claimed. Combined financial outcomes are conditional hypotheses on top of two unvalidated models, not forecasts.
 
 ---
 
@@ -295,9 +285,9 @@ Even P25 covers a lean Swiss solo living cost from Y2 onward — the downside ca
 - [`VALUE_PROPOSITION.md`](VALUE_PROPOSITION.md) — the CHF 10x value math & "Verify Yourself — Not Computed" trust gate
 - [`MARKET_POTENTIAL.md`](MARKET_POTENTIAL.md) — TAM/SAM/SOM & competitor teardowns (Flenio, fynk, ContractValor, ContractHero, top.legal, Legartis, ERP-embedded incumbents)
 - [`TECHNICAL_ARCHITECTURE.md`](TECHNICAL_ARCHITECTURE.md) — closed 4-family clause whitelist, version-pinned BFS snapshots, `k ≥ 50` suppression
-- [`WARGAMING_CONSENSUS.md`](WARGAMING_CONSENSUS.md) — 5-round elimination record & locked consensus spec
-- **Portfolio sibling:** [`kvasir-inc/flusswaechter`](https://github.com/kvasir-inc/flusswaechter) — Winner #1 (spend-side mirror; see pairing note §10)
-- Process record (wargame working folder, not a repo sibling): `internal consensus record [artifact unavailable]`, `internal round record [artifact unavailable]`, `internal round record [artifact unavailable]`, `internal round record [artifact unavailable]` (§A7–A8 primary BSV & Paddle parameters)
+- [`WARGAMING_CONSENSUS.md`](WARGAMING_CONSENSUS.md) — provenance status and retained internal heuristic
+- **Portfolio sibling:** [`kvasir-inc/flusswaechter`](https://github.com/kvasir-inc/flusswaechter) — spend-side proposal (see pairing note §10)
+- Process-record claims dependent on unavailable wargame artifacts were removed under the PO decision; the original filename-to-disposition mapping is preserved in [REMEDIATION_LOG.md](REMEDIATION_LOG.md).
 
 ## 12. Assumptions Register (every load-bearing hypothesis, tagged & falsifiable)
 
@@ -319,7 +309,7 @@ Even P25 covers a lean Swiss solo living cost from Y2 onward — the downside ca
 | A-14 | Portfolio pairing with `flusswaechter` (~CHF 355–370k combined Y3 P50) | `[CONDITIONAL HYPOTHESIS]` | Both ventures' Y1 kill gates |
 | A-15 | Fixed overhead CHF 12k → 15k; bootstrap < CHF 3,800 | `[A]` | §8 ledger |
 
-**Hygiene rule adopted from the NebenkoST post-mortem (Kill #14) and Market Analyst audit A12:** any assumption promoted from this register into marketing copy without passing its gate is a K5-class incident.
+**Hygiene rule:** any assumption promoted from this register into marketing copy without passing its gate is a K5-class incident.
 
 ## Source Index
 `[UNVERIFIED — claim-level source pending]` BSV / ahv-iv.ch Merkblatt 2.02 (Stand 1.1.2026: AHV 8.1% + IV 1.4% + EO 0.5% = 10.0% max; sinkende Skala 5.371–9.321% below ~CHF 60,500/61,500; min. CHF 530) · paddle.com MSA §3.2 (5% + USD 0.50 Checkout; 3.5% bank-transfer invoicing) · BFS STATENT 2024 (12,772 NOGA-6920 firms) · bfs.admin.ch LIK/EPI/SLI Anwendungsempfehlungen · fedlex OR Art. 104 (5% statutory default interest) · treuhandsuisse.ch (~4,300 members) · `[UNVERIFIED — claim-level source pending]` flenio.ch (CHF 0) · fiscanto.com (€3/mo) · fynk.com (free/€19/user) · vertragsmanagement.io (€49/mo) · contractvalor.com (CH reminders) · contracthero.com (€129/mo) · top.legal (€199/mo) · legartis.ai (CHF 50–300/seat) · handyman.onegsgroup.com / all4cloudgroup.com index4cloud / paxly.ai / escalake.com (ERP-embedded, quote-only) · `[A]`/`[HYPOTHESIS]` all subscriber builds, ARPU mixes, churn rates, CAC, conversion rates, and the clause-prevalence premise (gated on Kill-Gate K1 — no Swiss primary statistic was identified in the available dossier sources).
