@@ -5,7 +5,7 @@
 
 > **Evidence status:** the original consensus, round, charter, and docket artifacts are unavailable. Dependent process, kill, competitor, legal, and statistical claims have been removed rather than relabeled as evidence. See the [Evidence Register](EVIDENCE_REGISTER.md) and the original filename-to-disposition mapping in the [Remediation Log](REMEDIATION_LOG.md).
 
-Canonical product-scope reference: [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md). Canonical financial references: [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) and [FINANCIAL_RECOMPUTATION.md](FINANCIAL_RECOMPUTATION.md).
+Canonical product-scope reference: [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md). Canonical financial references: [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) and [FINANCIAL_RECOMPUTATION.md](FINANCIAL_RECOMPUTATION.md). Legal and competitor references: [LEGAL_REVIEW.md](LEGAL_REVIEW.md) and [COMPETITOR_REGISTER.md](COMPETITOR_REGISTER.md).
 
 ## Retained internal heuristic only
 
