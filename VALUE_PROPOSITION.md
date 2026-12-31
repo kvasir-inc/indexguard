@@ -40,7 +40,7 @@ Swiss B2B SME owners are **contract-proud and margin-protective**. They negotiat
 
 ### 2.1 Who they are
 
-- **12,772 Swiss firms under `NOGA-6920`** (accounting, bookkeeping, fiduciary, tax consulting) `[UNVERIFIED — claim-level source pending]` serve the SME long tail. Commodity bookkeeping is being compressed by AI tooling; differentiation pressure is identical to the Winner-#1 channel thesis.
+- **12,772 Swiss firms under `NOGA-6920`** (accounting, bookkeeping, fiduciary, tax consulting) `[UNVERIFIED — claim-level source pending]` serve the SME long tail. Commodity bookkeeping may be compressed by AI tooling; differentiation pressure and any sibling channel thesis are unverified hypotheses.
 - They may advise on contracts and pricing but lack a dedicated tool for computed, deadline-tracked revenue economics; market coverage is unverified.
 
 ### 2.2 Jobs-to-be-done, pains, gains

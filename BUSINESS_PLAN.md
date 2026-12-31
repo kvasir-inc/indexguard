@@ -2,7 +2,7 @@
 **Repository:** [`kvasir-inc/indexguard`](https://github.com/kvasir-inc/indexguard) · **Canonical name:** `IndexGuard` · **Working title:** *Contractual Revenue Radar*
 **Internal heuristic:** original self-reported mean **90.5 / 135.0 (67.0%)** — *not independent review or market validation. 0 live customers, 0 audited contracts.*
 **Companion documents:** [`README.md`](README.md) · [`VALUE_PROPOSITION.md`](VALUE_PROPOSITION.md) · [`MARKET_POTENTIAL.md`](MARKET_POTENTIAL.md) · [`TECHNICAL_ARCHITECTURE.md`](TECHNICAL_ARCHITECTURE.md) · [`FINANCIAL_MODEL.md`](FINANCIAL_MODEL.md) · [`WARGAMING_CONSENSUS.md`](WARGAMING_CONSENSUS.md) · Sibling repos: [`kvasir-inc/flusswaechter`](https://github.com/kvasir-inc/flusswaechter) · [kvasir-inc/nebenkost](https://github.com/kvasir-inc/nebenkost) (archived)
-**Author of record:** Business Analyst (consolidated on behalf of the 5-specialist panel) · **Date:** 2026-12-31
+**Author of record:** IndexGuard dossier maintainer · **Date:** 2026-12-31 · Original panel provenance is unavailable
 
 ---
 
@@ -216,11 +216,11 @@ No cold outbound, no paid-ad burn, no demo-gating, no enterprise RFPs, no "book 
 | 4 | **Zero legal-assurance vocabulary (`UWG Art. 3`):** banned words: *"rechtssicher"*, *"Seal"*, *"guaranteed claim"*. Output is a factual `Clause Calculation Trace` only; **the user sends every notice** (0 UPL, 0 FINMA, 0 `SchKG` dunning). | `UWG Art. 3`; no federal RDG (Jusletter 2020; BGH 9.9.2021 generator precedent) |
 | 5 | **Version-pinned primary BFS snapshots:** every calculation pins exact series ID, base year, release date, index value — never a cached or secondary-source figure. | BFS LIK/EPI/SLI *Anwendungsempfehlungen* |
 | 6 | **`UWG Art. 3 Abs. 1 lit. e` benchmark hygiene** (per `BGE 132 III 414`): disclosed methodology, neutral medians, `n=` on every figure, `k ≥ 50` subscriber floor, `k ≥ 200` public category floor, no self-favoring. | `UWG Art. 3 Abs. 1 lit. e` SR 241; `BGE 132 III 414` |
-| 7 | **Honest competitive matrix** citing Flenio (CHF 0), ContractValor, Fiscanto, vertragsmanagement.io, fynk, ContractHero, Legartis, index4cloud/Handyman — maintained quarterly. | Kill-#14 anti-falsification discipline |
+| 7 | **Competitive lead list and bounded quarterly re-sweep:** no matrix, price, or capability-absence claim is approved without claim-level evidence. | Proposed anti-falsification guardrail |
 | 8 | **Primary BSV social-charge accounting:** self-employed AHV/IV/EO modeled at **5.371–10.0%** (`[UNVERIFIED — claim-level source pending]`); Y3 P50 net ~CHF 183k uses the 10.0% band. | BSV selbständigerwerbend scale |
 | 9 | **Strict hypothesis tagging:** zero present-tense traction claims; **0 customers, 0 audited contracts stated upfront**; every financial/ops/conversion/prevalence figure carries `[PRE-LAUNCH HYPOTHESIS]`. | Proposed hypothesis-tagging guardrail |
 
-**revDSG/nFADP posture:** Swiss-hosted end-to-end; contract processing as transient jobs; cross-customer aggregation on **anonymized normalized tuples only** (clause family, index type, window, sector, canton), explicit opt-in, opt-out honored at the next aggregate recompute; Paddle as MoR — no card data in the stack. **FINMA:** clean — no custody, no payment intermediation, no advice; contract-economics extraction + statutory-interest computation is calculation software.
+**Proposed revDSG/nFADP posture:** target Swiss hosting with explicit opt-in and normalized aggregate designs; processing locations, retention, subprocessors, anonymization, and cross-border flows remain UNVERIFIED under #8. Paddle is proposed as MoR. No “FINMA clean,” custody, payment-intermediation, or legal-compliance conclusion is claimed.
 
 ---
 

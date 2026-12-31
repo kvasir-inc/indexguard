@@ -1,14 +1,14 @@
 # Remediation Log
 
 - **Baseline:** `e041c60`
-- **Current increment:** #2 / AC1 rework after [review #6574881602](https://github.com/kvasir-inc/indexguard/pull/11#pullrequestreview-6574881602)
+- **Current increment:** #2 / AC1 rework after [review #6574881602](https://github.com/kvasir-inc/indexguard/pull/11#pullrequestreview-6574881602) and [review #6574994895](https://github.com/kvasir-inc/indexguard/pull/11#pullrequestreview-6574994895)
 - **PO decisions:** recorded on [issue #2](https://github.com/kvasir-inc/indexguard/issues/2#issuecomment-8256230120) and in the issue body
 
 ## PO-Approved Dispositions
 
 - **Bounded claim groups approved:** retained external claims must be exactly sourced or explicitly downgraded; absence claims must not be presented as verified.
 - **Minimal CI approved:** the single Python-stdlib documentation workflow in PR #11 is the approved documentation quality gate.
-- **Unavailable wargame artifacts:** dependent claims were removed or narrowed. Only the limited internal-heuristic score remains with its explicit limitation.
+- **Unavailable wargame artifacts:** dependent claims were removed or narrowed. Only the limited internal-heuristic score remains with its explicit limitation. The second rework also removed residual cross-document inline references.
 - **Mutable status:** current SHA, PR state, and CI results are authoritative on PR #11 and its checks; this log does not duplicate them in a way that becomes stale.
 
 ## Finding Dispositions
@@ -17,10 +17,12 @@
 |---|---|---|
 | AC1 granularity | PO decision above; REG-001–REG-054 | Bounded claim-group inventory retained under the explicit PO revision; formal re-review is separate. |
 | Unbounded competitor/absence wording | REG-005, REG-008, REG-025, REG-031, REG-038, REG-047 | Competitor matrices/tallies removed or narrowed to research leads; no capability-absence or market-census claim is approved. |
-| Prevalence absence | REG-034 | Wording is bounded to available dossier sources and is not proof of absence; the original search protocol remains unavailable. |
+| Prevalence absence | REG-034 | Wording is bounded to available dossier sources and is not proof of absence; the original search protocol remains unavailable. The second rework removed the residual unbounded search sentence. |
+| Residual demand/SEO wording | REG-037 and REG-039; review #6574994895 | Demand-validation, zero-content-dominance, language-coverage, and DACH-expansion wording narrowed to research hypotheses. |
+| Residual inline wargame references | REG-028, REG-033, REG-044–REG-045, REG-049–REG-050, REG-054 | Winner-#1 rails/channel thesis, panel consolidation, Kill-#14, Round-5 C2, and Finance R1/R2 references removed or narrowed; mapping expanded below. |
 | BFS role and SLI definition | REG-006 and REG-022–REG-023 | README BFS-role wording and MARKET_POTENTIAL SLI definition corrected from official pages read on 2026-12-31. |
 | Financial and operating figures | REG-009–REG-014, REG-026, REG-029–REG-033, REG-039, REG-046 | Classified as INTERNAL or UNVERIFIED; formula and canonical-model corrections remain #4. |
-| Sibling reuse and overlap | REG-018–REG-020, REG-028, REG-033, REG-049 | Only the sibling repository’s documentation-only contents are VERIFIED; reuse, workload, and overlap claims are removed or narrowed. |
+| Sibling reuse and overlap | REG-018–REG-020, REG-028, REG-033, REG-044–REG-045, REG-049 | Only the sibling repository’s documentation-only contents are VERIFIED; reuse, residency, workload, channel, and overlap claims are removed or narrowed. |
 | Legal statements | REG-001–REG-004, REG-015–REG-017, REG-027, REG-035, REG-040, REG-048 | UNVERIFIED pending article-level primary-source review under #5. |
 | Stale remediation evidence | Review finding 4 | Mutable SHA/draft statements removed; current PR and CI status are referenced only through their authoritative GitHub locations. |
 | CI scope approval | Review finding 5; PO decision above | Minimal workflow retained with explicit PO approval recorded on issue #2. |
@@ -41,6 +43,7 @@ The filenames below are **audit mapping only**. They are not evidence links, and
 | `round5b_it_architect.md` | MARKET_POTENTIAL §2.5, §7.1, and §10; WARGAMING_CONSENSUS §11 | Dependent architecture, reuse, and gate claims removed or marked as internal proposals. |
 | `ROUND5B_FINAL_WARGAME_DOCKET.md` | WARGAMING_CONSENSUS §11 | Dependent docket claims removed. |
 | Inline R5A/R5B references | WARGAMING_CONSENSUS §5 and §10; TECHNICAL_ARCHITECTURE §1 and §4; MARKET_POTENTIAL multiple sections | Dependent claims removed or narrowed; no inline artifact citation is retained as evidence. |
+| Other inline panel/round references: Winner-#1 rails/channel thesis, panel consolidation, Kill-#14, Round-5 C2, Finance R1/R2 | TECHNICAL_ARCHITECTURE §9; BUSINESS_PLAN header and §7; FINANCIAL_MODEL §6.5; MARKET_POTENTIAL §2 and §3.2; VALUE_PROPOSITION §2 | Removed or narrowed to proposed internal hypotheses in the second rework; no validation, reuse, or panel-consensus claim is retained. |
 
 ## Validation
 

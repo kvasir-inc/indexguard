@@ -264,17 +264,17 @@ GROUP BY 1,2,3,4,5;
 
 ---
 
-## 9. Shared Rails (~40%) with `kvasir-inc/flusswaechter` — Monorepo Layout
+## 9. Proposed Shared Rails — Reuse Unverified
 
-**Shared modules (lifted from the Winner-#1 rails):** file-ingest API + `sha256` dedup; confidence-gated multimodal extraction service (OCR + VLM, structured-output prompts); Paddle MoR billing + Swiss VAT handling; auth/tenant/mandate model (fiduciary white-label portal is the same component); l10n pipeline (DE/FR/IT/EN); support-agent runtime + macro-wall framework; consent ledger + erasure-cascade framework; CI golden-regression harness.
+**Proposed module candidates (no sibling implementation exists):** file-ingest API + `sha256` dedup; confidence-gated multimodal extraction service (OCR + VLM, structured-output prompts); Paddle MoR billing + Swiss VAT handling; auth/tenant/mandate model (fiduciary white-label portal is the same component); l10n pipeline (DE/FR/IT/EN); support-agent runtime + macro-wall framework; consent ledger + erasure-cascade framework; CI golden-regression harness.
 
-**Platform mapping (IndexGuard deployable):** web dashboard + API as **Cloud Run scale-to-zero services** (Zürich region); batch workloads (daily `BFS` sync, nightly radar recompute, weekly ledger projection, extraction queue drain) as **Cloud Run Jobs** triggered via Pub/Sub schedules; **Managed PostgreSQL** (Cloud SQL for PostgreSQL) and the **encrypted object vault** (GCS with CMEK) both pinned to **`europe-west6` (Zürich)** — data never leaves the Swiss-resident region. Mobile deadline push via the shared **PWA** shell (web push, no store build in v1).
+**Platform mapping (IndexGuard deployable):** web dashboard + API as **Cloud Run scale-to-zero services** (Zürich region); batch workloads (daily `BFS` sync, nightly radar recompute, weekly ledger projection, extraction queue drain) as **Cloud Run Jobs** triggered via Pub/Sub schedules; **Managed PostgreSQL** (Cloud SQL for PostgreSQL) and the **encrypted object vault** (GCS with CMEK) targeted to **`europe-west6` (Zürich)**; service availability, residency, backups, and external-processor flows remain UNVERIFIED under #9. Mobile deadline push via the shared **PWA** shell (web push, no store build in v1).
 
-**Divergent (IndexGuard-specific):** `BFS` snapshot sync + pinning; the 4-family clause engine + golden fixture suite; lease classifier (Firewall #1); escalation-norms ledger (sibling schema of the Flusswächter vendor-price ledger, new tables/views); notice-draft templating.
+**Divergent (IndexGuard-specific):** `BFS` snapshot sync + pinning; the 4-family clause engine + golden fixture suite; lease classifier (Firewall #1); escalation-norms ledger (proposed new tables/views; no sibling schema implementation exists); notice-draft templating.
 
-**Counter-cyclical workload:** Flusswächter = monthly invoice-cycle rhythm; IndexGuard = annual contract-cycle + monthly `LIK` releases + quarterly ledger refresh — the two products' heavy jobs never peak in the same week, which is what keeps combined solo ops near ~5–6 hrs/wk `[HYPOTHESIS]`.
+**Workload hypothesis:** monthly invoice cycles, annual contract windows, monthly `LIK` releases, and quarterly refreshes may overlap. Counter-cyclical timing and combined solo ops near ~5–6 hrs/wk are unvalidated `[HYPOTHESIS]`.
 
-### 9.1 Monorepo layout (single codebase, two deployables)
+### 9.1 Proposed monorepo layout (no implementation exists)
 
 ```
 kvasir-monorepo/

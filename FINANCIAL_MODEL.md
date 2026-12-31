@@ -217,9 +217,9 @@ The P25 case is a modeling hypothesis, not a living-cost guarantee. If K1 *fails
 | Accounts +25% | ~183,000 | ~232,000 | ~281,000 |
 | Churn +8pts annual (ledger retention effect fails) | ~120,000 | ~154,000 | ~187,000 |
 
-**Dominant sensitivity, in order: (1) clause prevalence (the K1 gate — the only load-bearing *demand* unknown in the entire model, hence row 2 highlighted), (2) benchmark-ledger adoption (drives both ARPU and churn simultaneously), (3) fiduciary-channel velocity, (4) LLM-cost discipline (margin), (5) ARPU.** A −40% prevalence miss costs ~CHF 65k of Y3 net — survivable; a `<15%` K1 result costs 100% of it — hence kill-before-build.
+**Dominant sensitivity, in order: (1) clause prevalence (a load-bearing *demand* unknown addressed by the proposed K1 gate, hence row 2 highlighted), (2) benchmark-ledger adoption (drives both ARPU and churn simultaneously), (3) fiduciary-channel velocity, (4) LLM-cost discipline (margin), (5) ARPU.** A −40% prevalence miss costs ~CHF 65k of Y3 net — survivable; a `<15%` K1 result costs 100% of it — hence kill-before-build.
 
-### 6.5 Break-even analysis (stated basis, per the Round-5 consistency lesson C2)
+### 6.5 Break-even analysis (stated basis; formula review pending #4)
 
 - Basis: Y3 fixed overhead **CHF 15,000/yr** ÷ monthly contribution margin per tier (§3.1 total COGS, annual-billing mix): Radar ~CHF 73.5, Pro ~CHF 138, Fiduciary ~CHF 231.
 - **Break-even ≈ 15–19 monthly-billed Radar-equivalents, ~12–14 accounts in the Y3 Pro-heavy mix, or ~7 fiduciary seats** — reached inside Y1 in both P50 and P25. Break-even is never the binding constraint; **K1 (prevalence) and K2 (early demand) are**.
