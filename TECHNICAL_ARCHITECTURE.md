@@ -35,7 +35,7 @@ flowchart TB
         B2{"Miet- or Pachtvertrag\ndetected? (OR Art. 269b/269d,\nVMWG Arts. 16-19)"}
         B3["Quarantine for human review\n(proposed risk control; legal application open)"]
     B4{"Human review / appeal decision"}
-    B5["Refuse with explanatory notice\n(no CHF / draft / ledger)"]
+    B5["Refuse with explanatory notice\n(no CHF / trace / draft / ledger)"]
     end
     subgraph X["Confidence-Gated Clause Extractor"]
         C1["OCR + VLM clause segmentation\n(structured page/line spans)"]
@@ -135,7 +135,7 @@ Engine governance: every evaluator change ships as a semver bump with golden-fix
 ### 4.2 Firewall #2 — `Verify Yourself — Not Computed`
 
 - Confidence is computed per **field**, not per clause: one field at < 0.93 demotes the whole clause. Fields carry provenance (`page_span`, quoted text span, `text_sha256`).
-- Demoted clauses are stored with their **raw citation + reminder date only** (so the deadline radar still protects the customer's calendar) and are permanently barred from: CHF figures, notice drafts, ledger projection, and benchmark contributions.
+- Demoted clauses would be stored with their **raw citation + reminder date only** for the proposed deadline radar; no calendar-protection guarantee is claimed. They would be excluded from CHF figures, notice drafts, ledger projection, and benchmark contributions.
 - The refusal copy is a proposed fixed macro — support does not answer "was bedeutet meine Klausel denn nun?" individually under the proposed no-interpretation design; whether this boundary is legally sufficient remains OPEN for counsel. Tier-1 support = macro wall + fiduciary-channel referral (§5, Agent 4).
 
 ### 4.3 Proposed assurance-vocabulary linter (build-time)
@@ -225,7 +225,7 @@ CREATE TABLE computation_trace (
   computed_at timestamptz DEFAULT now()
 );
 
--- Shared escalation-norms ledger (aggregate-only; NO tenant ids, NO contract text)
+-- Proposed row-level pseudonymized observations; aggregate-only/grain claims are OPEN #8
 CREATE TABLE escalation_norm_observation (
   id bigserial PRIMARY KEY,
   family text NOT NULL CHECK (family IN
@@ -253,19 +253,21 @@ FROM escalation_norm_observation
 GROUP BY 1,2,3,4,5;
 ```
 
-**API surface (v1):** `POST /ingest/contract`, `GET /radar?window=90d`, `GET /trace/{id}` (hash-cited PDF), `POST /notices/draft` (template render only), `GET /benchmark?family=&sector=`, `POST /fiduciary/mandates`, Paddle webhooks, Pub/Sub job-completion events.
+> **Schema/grain warning for #8:** this illustrative schema stores row-level tenant/contract pseudonyms, so “aggregate-only” wording is inconsistent. `count(*) AS n` counts observation rows, not the canonical distinct independent peers in SCOPE_DECISIONS.md §1. Grain, distinct-peer counting, k enforcement, pseudonym access, released aggregates, and anonymization remain OPEN #8; no enforced behavior is claimed.
+
+**Proposed API surface (unimplemented):** `POST /ingest/contract`, `GET /radar?window=90d`, `GET /trace/{id}` (hash-cited PDF), `POST /notices/draft` (template render only), `GET /benchmark?family=&sector=`, `POST /fiduciary/mandates`, Paddle webhooks, Pub/Sub job-completion events. Benchmark grain, distinct-peer `n`/k enforcement, and pseudonym-access controls remain OPEN #8.
 
 ---
 
 ## 8. Proposed Privacy and Escalation-Norms Ledger Governance
 
-1. **Aggregation boundary (load-bearing guarantee):** contract text and clause fields live in tenant-scoped tables only. The *only* writer into `escalation_norm_observation` is a one-way projection job emitting generalized, pseudonymized clause **parameters** (never text); the *only* reader of norms is the aggregate materialized view. No API, export, or agent prompt can select observations by pseudonym.
-2. **Quasi-identifier generalization before projection:** exact headcount → 5 bands; 26 cantons → 3 language-region buckets; quarter granularity with ≥ 1 full quarter publishing lag; only clauses in `active` status and with ≥ 1 completed evaluation cycle project.
+1. **Proposed aggregation boundary (UNVERIFIED, OPEN #8):** contract text and clause fields would live in tenant-scoped tables. A one-way projection job would emit generalized, pseudonymized clause **parameters** (never text), and norms would be read through an aggregate materialized view. Writer/reader restrictions and any rule that no API, export, or agent prompt can select observations by pseudonym are proposed controls, not enforced guarantees. Row-level pseudonyms versus aggregate-only wording remains an explicit #8 mismatch.
+2. **Proposed quasi-identifier generalization before projection:** exact headcount → 5 bands; 26 cantons → 3 language-region buckets; quarter granularity with ≥ 1 full quarter publishing lag; only clauses in `active` status and with ≥ 1 completed evaluation cycle would project. Effectiveness and re-identification risk remain UNVERIFIED #8.
 3. **Two-tier k-gates (proposed internal suppression floors; UWG application OPEN):**
-   - **`k ≥ 50` subscriber gate:** Benchmark-Pro subscribers see a `(family, sector, band, region, quarter)` cell only at `n ≥ 50`, with the exact `n=` displayed on every figure. Below 50, cells pool upward (band → band+1; region → all-CH; quarter → trailing 4 quarters) until the floor is met, else show "insufficient peer data" honestly — never a fabricated median.
-   - **`k ≥ 200` public category gate:** publicly published category-level medians (marketing/SEO surfaces) require `n ≥ 200` per category; anything smaller stays subscriber-gated or unpublished.
+   - **`k ≥ 50` proposed subscriber floor:** Benchmark-Pro subscribers would see a `(family, sector, band, region, quarter)` cell only after distinct-peer `n ≥ 50` is validated, with the exact `n=` displayed on every figure. The current `count(*)` row count does not satisfy that definition. Pooling (band → band+1; region → all-CH; quarter → trailing 4 quarters), enforcement, and suppression behavior remain OPEN #8; no median would be fabricated.
+   - **`k ≥ 200` proposed public category floor:** publicly published category-level medians (marketing/SEO surfaces) would require validated distinct-peer `n ≥ 200` per category; anything smaller would stay subscriber-gated or unpublished. Enforcement and released-aggregate treatment remain OPEN #8.
 4. **Proposed comparability and re-identification controls:** methodology page would disclose the generalization scheme, pooling order, and blunting rule; figures would use neutral statistical medians without self-favoring framing or vendor/counterparty naming; counterparties would not be identified; released percentile values would be rounded to 2 significant figures as a proposed re-identification control, not a proven anonymization guarantee. UWG Art. 3(1)(e) is VERIFIED only for its statutory wording; application to a specific benchmark remains OPEN for counsel.
-5. **Proposed revDSG/nFADP design, not a compliance claim:** processing and retention follow [SCOPE_DECISIONS.md §3](SCOPE_DECISIONS.md). Benchmark contribution requires separate explicit opt-in and a completed evaluation. Pseudonymized data is not called anonymous. HMAC key rotation, stable deletion mapping, released aggregates, and erasure cascades remain design questions for #8; no irreversibility or legal-compliance claim is made.
+5. **Proposed revDSG/nFADP design, not a compliance claim:** processing and retention follow [SCOPE_DECISIONS.md §3](SCOPE_DECISIONS.md). Benchmark contribution requires separate explicit opt-in and a completed evaluation. Pseudonymized data is not called anonymous. HMAC key rotation, stable deletion mapping, released aggregates, erasure cascades, and reviewer/appeal audit-data minimization/retention remain design questions for #8; no irreversibility, enforcement, or legal-compliance claim is made.
 
 ---
 
@@ -273,7 +275,7 @@ GROUP BY 1,2,3,4,5;
 
 **Proposed module candidates (no sibling implementation exists):** file-ingest API + `sha256` dedup; confidence-gated multimodal extraction service (OCR + VLM, structured-output prompts); proposed Paddle billing integration; supplier Swiss VAT/registration duties remain OPEN for counsel; auth/tenant/mandate model (fiduciary white-label portal is the same component); l10n pipeline (DE/FR/IT/EN); support-agent runtime + macro-wall framework; consent ledger + erasure-cascade framework; CI golden-regression harness.
 
-**Platform mapping (IndexGuard deployable):** web dashboard + API as **Cloud Run scale-to-zero services** (Zürich region); batch workloads (daily `BFS` sync, nightly radar recompute, weekly ledger projection, extraction queue drain) as **Cloud Run Jobs** triggered via Pub/Sub schedules; **Managed PostgreSQL** (Cloud SQL for PostgreSQL) and the **encrypted object vault** (GCS with CMEK) targeted to **`europe-west6` (Zürich)**; service availability, residency, backups, and external-processor flows remain UNVERIFIED under #9. Mobile deadline push via the shared **PWA** shell (web push, no store build in v1).
+**Proposed platform mapping (unimplemented):** web dashboard + API as **Cloud Run scale-to-zero services** (Zürich region target); batch workloads (daily `BFS` sync, nightly radar recompute, weekly ledger projection, extraction queue drain) as **Cloud Run Jobs** triggered via Pub/Sub schedules; **Managed PostgreSQL** (Cloud SQL for PostgreSQL) and the **encrypted object vault** (GCS with CMEK) targeted to **`europe-west6` (Zürich)**. GCP service documentation/citations remain #9; residency, backups, external-processor privacy flows, regional behavior, and availability remain UNVERIFIED under #8 with #9 evidence. Mobile deadline push via the shared **PWA** shell is a proposal (web push, no store build in v1).
 
 **Divergent (IndexGuard-specific):** `BFS` snapshot sync + pinning; the 4-family clause engine + golden fixture suite; lease classifier (Firewall #1); escalation-norms ledger (proposed new tables/views; no sibling schema implementation exists); notice-draft templating.
 
@@ -305,11 +307,11 @@ kvasir-monorepo/
 
 ## 10. Pricing-Tier → Architecture Surface Map
 
-| Tier | Architectural surface | Gates wired in |
+| Tier | Proposed architectural surface | Proposed gates (not implemented) |
 |---|---|---|
 | Free Clause-Scan (CHF 0) | Ingest → Firewall #1 → extraction → family detection; outputs **trigger count + window dates only** | Max 2 contracts/tenant; no `computation_trace` rows; no ledger projection; no drafts |
 | Revenue Radar (CHF 79/790) | Full engine: 4-family evaluators, pinned `BFS` traces, 60–90-day radar, PWA push, user-sent drafts, monthly series sync | ≤ 50 active contracts; benchmark views excluded |
-| Benchmark Pro (CHF 149/1,490) | + `escalation_norm_mv` subscriber reads at `n ≥ 50`, renewal under-pricing scorecard (deterministic delta vs. category `cap_p50`/`cadence_p50`) | ≤ 200 contracts; every figure displays `n=`; K3 gate: < 15% tier adoption by M15 → revert to Radar-only pricing |
+| Benchmark Pro (CHF 149/1,490) | + proposed `escalation_norm_mv` subscriber reads only after distinct-peer `n ≥ 50` validation, renewal under-pricing scorecard (deterministic delta vs. category `cap_p50`/`cadence_p50`) | ≤ 200 contracts; every proposed figure would display validated distinct-peer `n=`; grain/k enforcement OPEN #8; K3 gate: < 15% tier adoption by M15 → revert to Radar-only pricing |
 | Fiduciary / Multi-Entity (CHF 249/2,490) | + white-label portal (15 client entities, + CHF 12/mo each), branded Trace Reports, per-mandate data isolation | Proposed tenant-scoping pattern; no sibling implementation exists |
 
 ---
@@ -320,12 +322,12 @@ Use [SCOPE_DECISIONS.md §5](SCOPE_DECISIONS.md) for K1, pilot, K2, K3, K4, and 
 
 ## 12. Security & Operational Runbook (essentials)
 
-- **Secrets:** KMS-held (`k_ledger`, DB creds, Paddle webhook secret); no secrets in code or committed env files; webhook signature checks mandatory.
-- **Least privilege:** agent runtimes read `trigger_clause` metadata only — **no agent role can read raw contract PDFs or full clause text** (column- and vault-level grants); Cloud Run Jobs get per-job service accounts with single-purpose IAM roles.
-- **Immutability:** `bfs_index_snapshot` and `computation_trace` are proposed append-only records (revoke UPDATE/DELETE at the role level); vault retention and deletion follow [SCOPE_DECISIONS.md §3](SCOPE_DECISIONS.md), including backup tombstones.
+- **Secrets:** proposed KMS-held design (`k_ledger`, DB creds, Paddle webhook secret); no secrets in code or committed env files and webhook signature checks are proposed controls, with implementation UNVERIFIED #8/#9.
+- **Least privilege:** proposed agent runtimes would read `trigger_clause` metadata only. Raw-PDF/full-clause-text restrictions, column- and vault-level grants, and per-job single-purpose IAM roles are UNVERIFIED #8; no enforced “no agent role can read” guarantee is claimed.
+- **Immutability:** `bfs_index_snapshot` and `computation_trace` are proposed append-only records; UPDATE/DELETE revocation at the role level is UNVERIFIED #8. Vault retention and deletion follow [SCOPE_DECISIONS.md §3](SCOPE_DECISIONS.md), including proposed backup tombstones.
 - **Incident ladder:** P1 (data exposure) → disable projection job + rotate `k_ledger`; any privacy-notification duty or deadline remains OPEN for counsel/#8. P2 (`BFS` sync regression) → Sentinel halts the proposed recompute queue and preserves pinned snapshots; P3 (agent drift) → pin model version and replay the last 24h.
-- **Cost & runaway guards:** extraction spend capped per tenant; idempotency keys on `(tenant, source_sha256, job_kind)` kill duplicate Cloud Run Job invocations; scale-to-zero keeps idle-month burn near zero.
-- **Change control:** `clause_engine`, extractor prompts, and classifier thresholds are semver'd; every report embeds `engine_version` + pinned snapshot IDs for reproducibility; the proposed assurance-vocabulary linter would run on every PR (code, copy, templates, marketing).
+- **Cost & runaway guards:** proposed extraction spend caps per tenant; idempotency keys on `(tenant, source_sha256, job_kind)` would suppress duplicate Cloud Run Job invocations; scale-to-zero is a cost target. Enforcement and actual idle-month burn are UNVERIFIED.
+- **Change control:** proposed semver coverage for `clause_engine`, extractor prompts, and classifier thresholds; every proposed report would embed `engine_version` + pinned snapshot IDs for reproducibility. Implementation is UNVERIFIED, and the assurance-vocabulary linter would run on every PR only if approved (code, copy, templates, marketing).
 
 ---
 

@@ -106,15 +106,15 @@ Y3 monthly overhead = `15,000 / 12 = CHF 1,250`. Accounts = `1,250 / contributio
 
 ## 6. P25 Recompute
 
-Using `gross profit = revenue × 0.89` and `pre-tax = gross profit − overhead`. Y1 applies the CHF 530 minimum, Y2 the official 6.481% bracket for CHF 38,500–40,500, and Y3 10%; every application to a founder-profit proxy remains `[A]`:
+Using `gross profit = revenue × 0.89` and `pre-tax = gross profit − overhead`. Y1 applies the CHF 530 minimum, Y2 the official 6.728% bracket for CHF 38,000–40,500, and Y3 10%; every application to a founder-profit proxy remains `[A]`:
 
 | Metric | Y1 | Y2 | Y3 |
 |---|---:|---:|---:|
 | Gross profit | `18,500 × .89 = 16,465` | `58,000 × .89 = 51,620` | `92,000 × .89 = 81,880` |
 | Variable COGS | `18,500 − 16,465 = 2,035` | `58,000 − 51,620 = 6,380` | `92,000 − 81,880 = 10,120` |
 | Pre-tax profit | `16,465 − 12,000 = 4,465` | `51,620 − 12,500 = 39,120` | `81,880 − 12,000 = 69,880` |
-| Social charges | `CHF 530 minimum (profit proxy < CHF 10,100)` | `39,120 × .06481 = 2,535.3672` | `69,880 × .10 = 6,988` |
-| Founder net | `4,465 − 530 = 3,935` | `39,120 − 2,535.3672 = 36,584.6328` | `69,880 − 6,988 = 62,892` |
+| Social charges | `CHF 530 minimum (profit proxy < CHF 10,100)` | `39,120 × .06728 = 2,631.9936` | `69,880 × .10 = 6,988` |
+| Founder net | `4,465 − 530 = 3,935` | `39,120 − 2,631.9936 = 36,488.0064` | `69,880 − 6,988 = 62,892` |
 
 ## 7. Market-Ratio and Bootstrap Checks
 
@@ -137,7 +137,7 @@ All checks passed at full precision before display rounding:
 - Gross profit + variable COGS = recognized revenue.
 - Pre-tax profit + fixed overhead = gross profit.
 - Founder net + social charges = pre-tax profit.
-- P50 Y1 uses the official 5.741% bracket (AHV/IV Merkblatt 2.02, pp. 5–6). P25 Y1 uses the CHF 530 minimum below CHF 10,100, P25 Y2 uses the 6.481% bracket for CHF 38,500–40,500, and P25 Y3 uses 10%. The separate administration-cost supplement of up to 5% of contributions (p. 6) is excluded, so founder net is before cantonal income tax and that supplement.
+- **11 source-table/proxy-mapping checks passed.** Source-table-to-model bracket mapping was checked against AHV/IV Merkblatt 2.02 p. 5: P50 Y1 CHF 25,905.30 → CHF 25,500–28,000 / 5.741%; P25 Y1 below CHF 10,100 → CHF 530 minimum (p. 6); P25 Y2 CHF 39,120 → CHF 38,000–40,500 / 6.728%; P50 Y2/Y3 and P25 Y3 above CHF 60,500 → 10%. The separate administration-cost supplement of up to 5% of contributions (p. 6) is excluded, so founder net is before cantonal income tax and that supplement.
 - Bootstrap line items sum to CHF 4,045.
 - Annual/invoice margin denominators use annual price / 12.
 - The 120-day actual/365 result is CHF 789.04; CHF 657.53 is reproduced only at 100 days.

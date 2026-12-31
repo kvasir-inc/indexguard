@@ -136,7 +136,7 @@ The earlier cumulative-cash break-even months are withdrawn until a monthly cash
 
 ## 7. P25 Stress Scenario
 
-P25 uses the original revenue and 89% margin assumptions with the same formula contract as P50. Y1 applies the official CHF 530 minimum contribution because the profit proxy is below CHF 10,100; Y2 uses the official 6.481% bracket for CHF 38,500–40,500; Y3 uses 10% above CHF 60,500. Every application to a founder-profit proxy remains `[A]`. It is a separate scenario, not a second canonical baseline.
+P25 uses the original revenue and 89% margin assumptions with the same formula contract as P50. Y1 applies the official CHF 530 minimum contribution because the profit proxy is below CHF 10,100; Y2 uses the official 6.728% bracket for CHF 38,000–40,500; Y3 uses 10% above CHF 60,500. Every application to a founder-profit proxy remains `[A]`. It is a separate scenario, not a second canonical baseline.
 
 | Metric | Y1 | Y2 | Y3 |
 |---|---:|---:|---:|
@@ -145,8 +145,8 @@ P25 uses the original revenue and 89% margin assumptions with the same formula c
 | Variable COGS | CHF 2,035 | CHF 6,380 | CHF 10,120 |
 | Fixed overhead | CHF 12,000 | CHF 12,500 | CHF 12,000 |
 | Pre-tax founder profit | CHF 4,465 | CHF 39,120 | CHF 69,880 |
-| Social charges | CHF 530.00 (minimum) | CHF 2,535.37 (6.481% bracket) | CHF 6,988.00 |
-| Founder net before cantonal income tax and admin-cost supplement | CHF 3,935.00 | CHF 36,584.63 | CHF 62,892.00 |
+| Social charges | CHF 530.00 (minimum) | CHF 2,631.99 (6.728% bracket) | CHF 6,988.00 |
+| Founder net before cantonal income tax and admin-cost supplement | CHF 3,935.00 | CHF 36,488.01 | CHF 62,892.00 |
 
 ## 8. Bootstrap and Fixed Overhead
 

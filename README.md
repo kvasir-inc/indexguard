@@ -20,18 +20,18 @@ Residential and commercial real-estate leases (*Miet-/Pachtverträge*) are **qua
 | [OR Art. 269 d](https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/27/317_321_377/20261001/de/html/fedlex-data-admin-ch-eli-cc-27-317_321_377-20261001-de-html-5.html) and [VMWG Art. 19](https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1990/835_835_835/20251001/de/html/fedlex-data-admin-ch-eli-cc-1990-835_835_835-20251001-de-html.html) | Prescribed notice-form requirements and a specific nullity scenario for non-compliant notification; this is not a rule that all software output is void. |
 | [BGE 110 II 494](https://www.bger.ch/files/live/sites/bger/files/pdf/de/110_II_494.pdf) | **OPEN:** retroactivity was not verified during this review. No categorical no-recovery claim is made; qualified Swiss counsel must confirm the holding and locator. |
 
-Equally binding: bespoke clauses outside the **closed 4-family Swiss clause whitelist** (*reine Indexklausel*, *Kostenelement-/Spannungsklausel*, *Preisvorbehalt*, *Verzugszins/Fristen*) — or any extraction below the 0.93 confidence gate — receive **`Verify Yourself — Not Computed`**: no CHF figure, no draft letter, ever. The engine never interprets.
+Equally binding: bespoke clauses outside the **closed 4-family Swiss clause whitelist** (*reine Indexklausel*, *Kostenelement-/Spannungsklausel*, *Preisvorbehalt*, *Verzugszins/Fristen*) — or any extraction below the 0.93 confidence gate — receive **`Verify Yourself — Not Computed`**: no CHF figure, no draft letter, ever. The proposed engine does not interpret clause meaning.
 
-## The Problem: Swiss B2B SMEs under-price their own contracts, systematically
+## The Problem Hypothesis: Swiss B2B SMEs may under-price contracts
 
-The revenue-side mirror of spend leakage: outgoing customer contracts (facility services, cleaning/security, IT/MSP, maintenance, engineering, industrial supply, logistics, SaaS retainers) contain contractual money-triggers that are **computed late, notified late, or never executed**:
+The proposed revenue-side mirror of spend leakage: outgoing customer contracts (facility services, cleaning/security, IT/MSP, maintenance, engineering, industrial supply, logistics, SaaS retainers) **may** contain contractual money-triggers that are computed late, notified late, or never executed; systematic prevalence is UNVERIFIED pending K1:
 
-- **Indexation/escalation clauses** must be computed per the clause *and formally notified within contractual notice windows* — a missed window permanently under-prices the contract for its remaining life. The loss compounds every year the contract runs; the pain grows if unaddressed.
+- **Indexation/escalation clauses** may require computation and formal notice within contractual windows. Whether a missed window causes persistent under-pricing, annual compounding, or any recovery depends on the contract and applicable law and remains OPEN for counsel; no permanent remaining-life rule is asserted.
 - **Notice/renewal asymmetries** — action dates may live in contract PDFs that are not reread.
 - **Out of current scope:** volume-bonus tiers, minimum-offtake make-whole payments, standby/mobilization fees, and other bespoke entitlements (no CHF figure or draft).
 - **Late-payment interest** — proposed arithmetic using the verified `OR Art. 104` 5% annual default rate on documented overdue amounts; day-count and legal applicability remain OPEN for counsel, and no claimable-asset or collection-frequency conclusion is made.
 
-Meanwhile the supply side is a **competitive hypothesis**, not a verified absence claim `[UNVERIFIED — bounded competitor-search protocol pending]`. `BFS` publishes general [*Anwendungsempfehlungen zur Indexierung*](https://statistik.admin.ch/de/daten-statistiken-verstehen/erhebungen/lik/anwendungsempfehlungen); it does not approve contract clauses or prescribe this product's schema. BFS accepts no responsibility for application, and the contracting parties choose the index and indexation method `[VERIFIED: official BFS guidance, accessed 2026-12-31]`.
+Meanwhile the supply side is a **competitive hypothesis**, not a verified absence claim. The bounded protocol and dated results are recorded in [COMPETITOR_REGISTER.md](COMPETITOR_REGISTER.md); no capability-absence conclusion is approved. `BFS` publishes general [*Anwendungsempfehlungen zur Indexierung*](https://statistik.admin.ch/de/daten-statistiken-verstehen/erhebungen/lik/anwendungsempfehlungen); it does not approve contract clauses or prescribe this product's schema. BFS accepts no responsibility for application, and the contracting parties choose the index and indexation method `[VERIFIED: official BFS guidance, accessed 2026-12-31]`.
 
 ## The Solution: Four Pillars
 
@@ -57,25 +57,25 @@ flowchart TB
         FidPortal(["Treuhand White-Label Portal (Max 15 Client Entities)"])
     end
 
-    subgraph CloudCH["Swiss Cloud SaaS Core (Serverless, Scale to Zero)"]
+    subgraph CloudCH["Proposed Cloud SaaS Core (hosting/region OPEN #8/#9)"]
         Gateway["HTTPS API and Auth Gateway"]
-        Ingest["Ingestion Queue with Lease and Pacht Auto-Decline Classifier"]
+        Ingest["Ingestion Queue with Proposed Lease Quarantine Classifier"]
         Extract["Confidence-Gated Multimodal Clause Extraction (Closed 4-Family Whitelist)"]
         Engine["Deterministic Indexation Engine (Compute As Written)"]
         SeriesSync["BFS LIK/EPI/PPI/BAUPREISINDEX Sync (Version-Pinned Snapshots)"]
-        BenchEngine["Escalation-Norms Benchmark Query (Min 50 Subscriber Floor, Min 200 Public Floor)"]
+        BenchEngine["Proposed Benchmark Query (distinct-peer n/k enforcement OPEN #8)"]
         AgentFleet["Background Agents (Extraction QA, Series Watch, Tier-1 Macro Support)"]
     end
 
     subgraph DataCH["Proposed Swiss Data Layer (compliance unverified)"]
-        Vault[("Encrypted Contract Vault (CH Object Storage)")]
-        TenantDB[("Tenant Trigger and Trace DB (Row-Level Isolated Postgres)")]
+        Vault[("Proposed Encrypted Contract Vault (region OPEN #8/#9)")]
+        TenantDB[("Proposed Tenant Trigger and Trace DB (isolation OPEN #8)")]
         SnapshotStore[("Version-Pinned Official Index Snapshot Store")]
-        BenchDB[("Opt-in pseudonymized escalation-norms ledger (normalized aggregates only)")]
+        BenchDB[("Opt-in pseudonymized observations; aggregate grain and k enforcement OPEN #8")]
     end
 
-    subgraph ExtServices["Stateless External Services"]
-        ZDRLLM["Zero-Retention Vision and LLM API (Extraction Only, No CHF Math)"]
+    subgraph ExtServices["Proposed External Services (statelessness/retention OPEN #8)"]
+        ZDRLLM["Proposed Vision and LLM API (retention/region OPEN #8; no CHF math)"]
         BFS["BFS Official Index Publication (bfs.admin.ch)"]
         Paddle["Paddle MoR and Bank-Transfer Annual Invoicing"]
     end
@@ -86,7 +86,10 @@ flowchart TB
     Paddle -->|Billing Webhooks| Gateway
     Gateway --> Ingest
     Ingest --> LeaseGate{"Lease or Pacht detected?"}
-    LeaseGate -->|Yes| Decline["Decline with explanatory notice"]
+    LeaseGate -->|Yes| Review["Quarantine for Human Review and Appeal"]
+    Review -->|"Reclassified non-lease: OCR and clause text"| ZDRLLM
+    Review -->|"Reclassified non-lease + raw-vault opt-in"| Vault
+    Review -->|"Confirmed out of scope"| Decline["Refuse with explanatory notice (no CHF / trace / draft / ledger)"]
     Decline --> Gateway
     LeaseGate -->|"No: OCR and clause text"| ZDRLLM
     LeaseGate -->|"No + raw-vault opt-in"| Vault
@@ -97,11 +100,11 @@ flowchart TB
     SeriesSync --> SnapshotStore
     SnapshotStore -->|"Pinned snapshot"| Engine
     Engine -->|"Clause Calculation Trace"| TenantDB
-    TenantDB -->|"Explicit opt-in + completed evaluation; normalized rows"| BenchEngine
+    TenantDB -->|"Proposed opt-in + completed evaluation; row-level pseudonyms (grain OPEN #8)"| BenchEngine
     BenchEngine --> BenchDB
-    BenchDB -->|"Peer Medians With n Shown"| BenchEngine
+    BenchDB -->|"Proposed aggregate medians; distinct-peer n/k OPEN #8"| BenchEngine
     BenchEngine -->|"Radar, Trace and Benchmark Output"| Gateway
-    AgentFleet -.->|"Async Upkeep (Under 3 hrs/wk Founder Ops)"| Ingest
+    AgentFleet -.->|"Proposed async upkeep; workload hypothesis"| Ingest
 ```
 
 ### 2. High-Level Business Process
@@ -122,7 +125,7 @@ flowchart LR
         LeaseGate -->|Yes| Review["Quarantine for Human Review and Appeal"]
         LeaseGate -->|No| Gate{"Extraction Confidence 93%+ and Clause in Whitelist?"}
         Review -->|Reclassified Non-Lease| Gate
-        Review -->|Confirmed Out of Scope| Decline["Refuse With Explanatory Notice (No CHF or Draft)"]
+        Review -->|Confirmed Out of Scope| Decline["Refuse With Explanatory Notice (No CHF / Trace / Draft / Ledger)"]
         Gate -->|Yes| Schema["Structured Trigger Schema (Index, Base, Window, Notice, Caps)"]
         Gate -->|No| Verify["Verify Yourself — Not Computed"]
     end
@@ -138,8 +141,8 @@ flowchart LR
         Radar -->|"Push Alert Max 90 Days Ahead"| Draft["Adjustment Notice Draft (DE / FR / IT / EN)"]
         Grade --> Trace["Clause Calculation Trace Report"]
         Draft --> Send["User Sends the Notice (No Product Dispatch Proposed)"]
-        Grade -->|Separate explicit opt-in + completed evaluation| Ledger["Opt-in pseudonymized escalation-norms ledger entry"]
-        Ledger --> Bench["Peer Norm Refresh With n Shown (Min 50 Peers)"]
+        Grade -->|Separate explicit opt-in + completed evaluation| Ledger["Proposed opt-in pseudonymized observation (grain OPEN #8)"]
+        Ledger --> Bench["Proposed Peer Norm Refresh (distinct-peer n/k OPEN #8)"]
         Bench --> Retain(["Next BFS Release and Next Contract Window"])
     end
 
@@ -177,7 +180,7 @@ Canonical formulas and results: [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) §2–�
 ## Market Opportunity
 
 - **Beachhead:** Swiss B2B service, maintenance, IT/MSP, cleaning/security, engineering, industrial-supply and logistics SMEs with CHF 0.5–10M annual contract revenue and 10–200 active customer contracts `[PRE-LAUNCH HYPOTHESIS — clause prevalence unproven, gated on K1]`; plus **12,772 `NOGA-6920` fiduciary firms** `[UNVERIFIED — STATENT table/cell pending]` as the white-label multiplier.
-- **Value equation:** one 2% escalation on a single CHF 500k/yr contract = **CHF 10,000/yr — compounding annually** `[ILLUSTRATIVE EXAMPLE]`. Pay CHF 79/mo → recover/protect CHF 800–15,000/yr `[ILLUSTRATIVE EXAMPLE — per-contract outcomes are computed from the customer's own clauses, not guaranteed]`. Demand-signal note: Accountex and PBL items were removed because article-level sources could not be verified (COMPETITOR_REGISTER.md).
+- **Value equation:** one 2% escalation on a single CHF 500k/yr contract = **CHF 10,000/yr illustrative annual arithmetic**; duration, compounding, and recovery are not assessed `[ILLUSTRATIVE EXAMPLE]`. Pay CHF 79/mo → recover/protect CHF 800–15,000/yr `[ILLUSTRATIVE EXAMPLE — per-contract outcomes are computed from the customer's own clauses, not guaranteed]`. Demand-signal note: Accountex and PBL items were removed because article-level sources could not be verified (COMPETITOR_REGISTER.md).
 - Full analysis: [`MARKET_POTENTIAL.md`](MARKET_POTENTIAL.md) · Unit math: [`FINANCIAL_MODEL.md`](FINANCIAL_MODEL.md)
 
 ## Internal Wargame Heuristic — Not Validation
@@ -193,7 +196,7 @@ The underlying charter and round artifacts are unavailable, and dependent claims
 | Clause extraction & confidence QA | AI agents (confidence-gated queues; sub-threshold items batched monthly, **max 3 clarifications per digest**) |
 | Official-series sync & snapshot pinning | Standards-watch agent (`BFS` release calendar, cantonal/sector series drift) |
 | Tier-1 support (DE/FR/IT/EN) | **Macro wall**: templated refusals ("the software cannot interpret your clause — verify with your fiduciary") + fiduciary referral; interpretation questions are never answered individually |
-| Benchmark normalization & `k`-gate enforcement | Proposed deterministic pipelines and opt-in privacy controls; compliance remains #8 |
+| Benchmark normalization & proposed k-floor design | Proposed deterministic pipelines and opt-in privacy controls; grain, distinct-peer `n`, enforcement, and compliance remain #8 |
 | **Founder steady-state** | **Under 3 hrs/wk** `[PRE-LAUNCH HYPOTHESIS]`: extraction-QA review of new clause shapes, macro maintenance, benchmark review |
 
 Proposed product guardrails: compute as written or refuse; no legal-assurance vocabulary or outcome guarantee; no dispatch (the user sends every notice); version-pinned official snapshots; and proposed benchmark suppression below k ≥ 50 (subscriber) / k ≥ 200 (public) with explicit `n=` and methodology. UWG Art. 3(1)(e) is verified; BGE 132 III 414 and the regulatory perimeter remain OPEN for counsel ([LEGAL_REVIEW.md §4](LEGAL_REVIEW.md)).

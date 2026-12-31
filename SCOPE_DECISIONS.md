@@ -28,7 +28,7 @@ This is the single reference for the decisions propagated by #3. It does not val
 | ARR | MRR × 12 at a point in time; not revenue recognized during the year. | Metric definition; canonical hypotheses: [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) §3. |
 | Recognized revenue | Subscription revenue earned during a stated period, distinct from ARR and cash collected. | Metric definition; canonical hypotheses: [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) §3. |
 | Blended ARPU | Independent planning assumption per paying account per month; **not derived from tier mix**. Quarterly interpolation inputs are listed separately. | Canonical hypotheses: [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) §1 and quarterly inputs in §4. |
-| Benchmark `n` | Intended to mean distinct independent peers in a disclosed cohort, not observation rows, clauses, or contracts. | Proposed privacy/statistics requirement; enforcement remains #8. |
+| Benchmark `n` | Intended to mean distinct independent peers in a disclosed cohort, not observation rows, clauses, or contracts. The illustrative SQL `count(*)` counts observation rows and does **not** satisfy this definition; row-level pseudonyms also conflict with aggregate-only wording. | Proposed privacy/statistics requirement; grain, distinct-peer counting, k enforcement, and anonymization remain OPEN #8. |
 | `VERIFIED` | The exact limited claim was checked against a read source and is within that source’s support. | EVIDENCE_REGISTER rule. |
 | `UNVERIFIED` | External claim is not approved as an established fact. | EVIDENCE_REGISTER rule. |
 | `INTERNAL` | Product decision, design proposal, or planning assumption, not external evidence. | EVIDENCE_REGISTER rule. |
@@ -51,9 +51,10 @@ All periods below are **proposed defaults requiring #8 privacy/security approval
 | Transient upload processing | Raw bytes exist only for the ingestion job, proposed maximum 24 hours; raw persistence is off by default. | Delete raw bytes at job completion or expiry; include temporary storage in deletion. |
 | Raw-document vault | Store raw documents only after separate explicit user opt-in for trace evidence; proposed maximum 12 months with user-selected earlier deletion. | User deletion triggers vault-object deletion and cryptographic erasure where supported. |
 | Refused documents | Do not retain raw refused documents by default. Retain only proposed refusal metadata: hash, document class, timestamp, and reason, proposed maximum 30 days for abuse analysis. | Delete refusal metadata at expiry or request; raw refused bytes follow the transient rule. |
+| Reviewer/appeal audit data | Only the proposed minimum event fields in LEGAL_REVIEW.md §3. Reviewer identity minimization/pseudonymization, purpose limitation, retention period, deletion, and backup treatment are **OPEN #8**; no logging behavior or period is approved here. | Assign data minimization, retention, deletion, and backup tombstones in #8 before any implementation. |
 | Derived clause data | Retain validated clause fields and citations while the contract is active; low-confidence items retain citation and reminder date only, with no CHF, draft, or ledger contribution. | Delete with the parent contract and propagate to traces and derived stores. |
 | Computation traces | Append-only while required for the active audit record; historical recomputation creates a new linked trace rather than overwriting. | Delete on validated erasure request unless a documented legal hold applies; no hold is assumed here. |
-| Benchmark observations | Separate explicit opt-in only, after a completed evaluation; pseudonymized data is not called anonymous. | Delete by stable tenant mapping; key rotation and released-aggregate treatment remain #8 design questions. |
+| Benchmark observations | Separate explicit opt-in only, after a completed evaluation; pseudonymized data is not called anonymous. Row-level pseudonyms versus aggregate-only wording and `count(*)` versus distinct-peer `n` are unresolved mismatches, not enforced controls. | Delete by stable tenant mapping; grain, distinct-peer counting, k enforcement, key rotation, and released-aggregate treatment remain #8 design questions. |
 | Backups | Encrypted backups follow the same classification and retention rules; proposed maximum 35 days. | Purge within the backup cycle; restoration must re-apply deletion tombstones so deleted data is not restored. |
 
 ## 4. Sibling and Reuse Decision
@@ -82,7 +83,7 @@ All targets are planning hypotheses unless explicitly identified as an accepted 
 
 ## 6. Mermaid Semantics Decision
 
-- Lease classifier branches must be labeled `Yes` and `No`; suspected leases route to proposed quarantine/human review, with labeled manual-reclassification and confirmed-refusal edges, not an automatic legal determination.
+- Lease classifier branches must be labeled `Yes` and `No`; every diagram path for suspected leases must route through proposed quarantine/human review/appeal to labeled manual reclassification or confirmed refusal, with no direct auto-decline edge and no CHF/trace/draft/ledger output before release.
 - Accepted clauses route to the evaluator for their own family, not to every evaluator.
 - Snapshot stores are read by the index evaluators; arrows must not imply that evaluators write official snapshots.
 - Ledger projection requires a separately labeled explicit opt-in and completed evaluation before the projection edge.

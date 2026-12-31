@@ -2,7 +2,7 @@
 
 **"Pay CHF 79/mo → Recover or protect CHF 800–15,000/yr — computed from your own contract clauses against the official `BFS` index, cited line by line."** `[ILLUSTRATIVE EXAMPLE — per-contract outcomes are computed from the customer's own clauses; not an average, not a guarantee]`
 
-This document is the deep-dive Value Proposition for the two buyers IndexGuard is built for, the sub-2-minute "Aha!" experience across Web and Mobile PWA, the quantified value equation with worked Swiss examples, and the *honest* competitive position — including what a CHF 0 calculator and a reminder tool already do better. Plus the legal guardrails that keep a solo operator out of every regulator's crosshair.
+This document is the deep-dive Value Proposition for the two buyers IndexGuard is built for, the sub-2-minute "Aha!" experience across Web and Mobile PWA, the quantified value equation with worked Swiss examples, and the *honest* competitive position — including what a CHF 0 calculator and a reminder tool already do better. Plus proposed legal guardrails; the regulatory perimeter remains OPEN for qualified Swiss counsel.
 
 **Status:`[PRE-LAUNCH HYPOTHESIS]`** — `0` customers, `0` audited contracts. Every worked figure below is illustrative or a pre-launch hypothesis, gated on Kill-Gate K1 (the 50-contract Swiss corpus pilot: fewer than 15% of piloted contracts containing an actionable money-trigger → kill).
 
@@ -23,16 +23,16 @@ This document is the deep-dive Value Proposition for the two buyers IndexGuard i
 
 | JTBD | Current pain | IndexGuard gain |
 |---|---|---|
-| "Execute every price escalation we negotiated" | Clause formula + notice window may live in a PDF that is not reread; one missed window under-prices the contract for its remaining life — the loss compounds annually | Rolling **60–90-Day Revenue Trigger Radar**: every trigger due, the computed CHF amount, and the contractual notice deadline — flagged before the window closes |
-| "Compute the adjustment correctly, and prove it" | Spreadsheet folklore: which index, which base year, which participation share, which cap — and no audit trail if the customer disputes | **`Clause Calculation Trace`**: clause paragraph quoted, official `BFS` series ID + release date + index values pinned per computation, arithmetic reproducible line by line |
-| "Notify the customer formally, in time" | Drafting a formal adjustment notice (DE/FR/IT/EN) takes an afternoon and a sense of dread | **User-sent notice draft** in the customer's language, stating facts and figures only — the user reviews and sends it |
+| "Execute every price escalation we negotiated" | Clause formula + notice window may live in a PDF that is not reread; whether a missed window under-prices the contract for its remaining life or compounds annually is UNVERIFIED, and recovery/application remains OPEN for counsel | **Proposed rolling 60–90-Day Revenue Trigger Radar:** would flag potential triggers, computed CHF amounts, and contractual notice deadlines for user confirmation; no guaranteed flag before a window closes |
+| "Compute the adjustment correctly, and prove it" | Spreadsheet folklore: which index, which base year, which participation share, which cap — and no audit trail if the customer disputes | **Proposed `Clause Calculation Trace`:** would quote the clause paragraph and pin official `BFS` series ID + release date + index values per computation, with arithmetic reproducible line by line |
+| "Notify the customer formally, in time" | Drafting a formal adjustment notice (DE/FR/IT/EN) may take an afternoon and a sense of dread; actual effort is UNVERIFIED | **Proposed user-sent notice draft** in the customer's language, stating facts and figures only — the user would review and send it |
 | "Never subsidize late payers" | Proposed arithmetic using the verified `OR Art. 104 Abs. 1` 5% annual default rate; collection frequency is UNVERIFIED | Reported as arithmetic on documented overdue amounts; day-count and legal application remain OPEN for counsel — no collection action is proposed |
-| "Know if our escalation clauses are competitive" | **Impossible today.** No Swiss SME has ever seen what peer contracts agree | **Escalation-Norms Ledger**: *"Your contracts escalate at LIK with a 12-month window; peer median across n=85 Swiss facility-services SMEs is LIK with a ±2% collar, annual"* `[ILLUSTRATIVE EXAMPLE — n=85 is a placeholder; no corpus exists pre-launch]` |
-| "Stay out of trouble with what we send" | The boss improvises legal-sounding claims in emails | The draft states facts and figures only; ambiguous clauses grade `Verify Yourself — Not Computed` — no figure, no letter, no interpretation |
+| "Know if our escalation clauses are competitive" | Peer-comparison evidence is a pre-launch hypothesis; no corpus exists and market coverage is UNVERIFIED | **Proposed Escalation-Norms Ledger**: *"Your contracts escalate at LIK with a 12-month window; peer median across n=85 Swiss facility-services SMEs is LIK with a ±2% collar, annual"* `[ILLUSTRATIVE EXAMPLE — n=85 is a placeholder; distinct-peer n/k enforcement OPEN #8]` |
+| "Stay out of trouble with what we send" | The boss may improvise legal-sounding claims in emails; frequency and effect are UNVERIFIED | The proposed draft would state facts and figures only; ambiguous clauses would grade `Verify Yourself — Not Computed` — no figure, no letter, no interpretation, and no regulatory-clearance claim |
 
 ### 1.3 Emotional context (why this persona buys)
 
-Swiss B2B SME owners are **contract-proud and margin-protective**. They negotiated those escalation clauses in good faith — and suspect they're leaving money on the table every single year because execution is manual. The emotional promise is **quiet vigilance plus recoverable self-respect**: *"The clauses you fought for actually fire, on time, with a number you can defend."* The revenue-side framing matters culturally: this is not cost-cutting (repellent) — it is **enforcing the deal you already closed**.
+Swiss B2B SME owners are **contract-proud and margin-protective** in the proposed persona. They negotiated those escalation clauses in good faith — and may suspect they're leaving money on the table because execution is manual; this is UNVERIFIED. The proposed emotional promise is **quiet vigilance plus recoverable self-respect**, not a guarantee that clauses fire on time or that a number is legally defensible. The revenue-side framing is a positioning hypothesis, not a proven enforcement outcome.
 
 ---
 
@@ -41,7 +41,7 @@ Swiss B2B SME owners are **contract-proud and margin-protective**. They negotiat
 ### 2.1 Who they are
 
 - **12,772 Swiss firms under `NOGA-6920`** (accounting, bookkeeping, fiduciary, tax consulting) `[UNVERIFIED — claim-level source pending]` serve the SME long tail. Commodity bookkeeping may be compressed by AI tooling; differentiation pressure and any sibling channel thesis are unverified hypotheses.
-- They may advise on contracts and pricing but lack a dedicated tool for computed, deadline-tracked revenue economics; market coverage is unverified.
+- They may advise on contracts and pricing. Whether dedicated tools for computed, deadline-tracked revenue economics exist, and their actual coverage, remains UNVERIFIED in the bounded [COMPETITOR_REGISTER.md](COMPETITOR_REGISTER.md); no tool-absence claim is made.
 
 ### 2.2 Jobs-to-be-done, pains, gains
 
@@ -58,11 +58,11 @@ One vouching fiduciary may bring 5–15 client relationships, but channel conver
 
 ### 2.4 Gain creators for the fiduciary (the resell story)
 
-- **"Contract Revenue Review" as a proposed annual deliverable** — a client-facing artifact the fiduciary may previously have lacked a dedicated tool to produce: every escalation executed on time, every `Clause Calculation Trace` cited to paragraph and pinned `BFS` snapshot. Existing tool coverage is unverified.
-- **Benchmark talking points with evidence** — every escalation-norm recommendation carries `n=` peer statistics instead of anecdote; the fiduciary's advice becomes *demonstrable*.
-- **Zero workflow change** — the mandate portal reads the contract PDFs they already archive; no new intake process, no client re-onboarding.
-- **White-label boundary discipline** — our brand appears nowhere in the client-facing PDF; the fiduciary's relationship stays theirs. We are the engine, not the competitor.
-- **Risk containment** — the fiduciary advises *from* our calculations; they never delegate their judgment *to* us. Ambiguous clauses are refused (`Verify Yourself`), so the tool cannot push them into an interpretive liability position.
+- **"Contract Revenue Review" as a proposed annual deliverable** — a client-facing artifact the fiduciary may previously have lacked a dedicated tool to produce: proposed traces for reviewed escalations, cited to paragraph and pinned `BFS` snapshot. Execution remains with the user/fiduciary and existing tool coverage is unverified.
+- **Benchmark talking points with proposed evidence** — every escalation-norm recommendation would carry `n=` peer statistics instead of anecdote; distinct-peer counting, k enforcement, and whether the fiduciary's advice becomes demonstrable remain OPEN #8/unvalidated.
+- **Proposed minimal workflow change** — the mandate portal would read the contract PDFs they already archive; actual intake effort and any client re-onboarding are unvalidated.
+- **Proposed white-label boundary discipline** — no IndexGuard brand would appear in the client-facing PDF; implementation is unverified and the fiduciary's relationship stays theirs. We are a proposed engine, not a proven non-competitor.
+- **Proposed risk containment** — the fiduciary would advise *from* our calculations and retain judgment. Ambiguous clauses are refused (`Verify Yourself`), but no interpretive-liability position, liability cap, or regulatory outcome is guaranteed.
 
 ### 2.5 Proposed fiduciary channel — evidence bounded
 
@@ -109,17 +109,17 @@ The proposed difference is not reading contracts. It is **turning potential cont
 
 ## 4. Quantified Value Equation — Worked Swiss Examples
 
-**"Pay CHF 79–149/mo → recover or protect CHF 800–15,000/yr."** `[ILLUSTRATIVE EXAMPLES — not empirical outcomes; every customer's actual figures are computed from their own clauses]`
+**"Pay CHF 79–149/mo → recover or protect CHF 800–15,000/yr."** `[ILLUSTRATIVE EXAMPLES — not empirical outcomes; proposed figures would be computed from each customer's own clauses]`
 
 | Trigger class | Worked example | Annual value |
 |---|---|---|
-| **Indexation/escalation clause executed on time** | CHF 500k/yr maintenance contract, 2% `LIK`-linked escalation, executed annually instead of missed → **CHF 10,000/yr**, compounding for the contract's remaining life `[ILLUSTRATIVE EXAMPLE]` | **CHF 10,000+/yr** |
+| **Indexation/escalation clause executed on time** | CHF 500k/yr maintenance contract, 2% `LIK`-linked escalation, executed annually instead of missed → **CHF 10,000/yr illustrative arithmetic**. Duration, compounding, and recovery are not assessed `[ILLUSTRATIVE EXAMPLE]` | **CHF 10,000/yr illustrative only** |
 | **Renewal under-pricing corrected** (Benchmark Pro) | Ledger shows the contract escalates below the peer median band (`n=` shown) → renegotiation dossier before renewal | CHF 2,000–8,000/yr `[ILLUSTRATIVE EXAMPLE]` |
-| **Late-payment interest asserted** | Documented overdue amount CHF 48,000, 120 days → illustrative arithmetic at 5% p.a.: **CHF 800.00** using days/360 or **CHF 789.04** using actual/365 ([PO decision](https://github.com/kvasir-inc/indexguard/issues/4#issuecomment-8258209641)); the legal rate and applicability remain UNVERIFIED | episodic, recurring across the book |
+| **Late-payment interest arithmetic** | Documented overdue amount CHF 48,000, 120 days → illustrative arithmetic using the **VERIFIED** `OR Art. 104` 5% annual default rate (REG-063): **CHF 800.00** using days/360 or **CHF 789.04** using actual/365 ([PO decision](https://github.com/kvasir-inc/indexguard/issues/4#issuecomment-8258209641)); day-count convention and legal applicability remain OPEN for counsel | illustrative only; frequency UNVERIFIED |
 | **Out-of-scope entitlements** | Volume-bonus / minimum-offtake / standby / mobilization fees are not represented by the four families | Not computed; no CHF figure or draft |
 | **Refused computation** | A bespoke clause grades `Verify Yourself — Not Computed` → no CHF figure or draft is produced; legal effect is not assessed | unquantified proposed risk control |
 
-**Blended:** CHF 800–15,000/yr recovered or protected against CHF 948–1,788/yr paid — a first-year return the customer verifies against their own contracts within 30 days of onboarding `[ILLUSTRATIVE EXAMPLE]`. And the asymmetry that defines the retention mechanic: **a missed escalation compounds every year the contract runs** — the pain grows if unaddressed, a proposed revenue-side analogue of the sibling spend-side hypothesis.
+**Blended:** CHF 800–15,000/yr recovered or protected against CHF 948–1,788/yr paid is an illustrative hypothesis, not an empirical first-year return or a guaranteed 30-day verification outcome `[ILLUSTRATIVE EXAMPLE]`. Whether a missed escalation compounds every year the contract runs is UNVERIFIED and contract/law-dependent; the retention mechanic remains a proposed revenue-side analogue of the sibling spend-side hypothesis.
 
 ### Value Equation by Segment Size (Sanity Check)
 
@@ -166,7 +166,7 @@ The ledger is a proposed asset whose defensibility is unvalidated. Proposed prod
 
 ### What we will never claim
 
-- Never that any notice is legally valid, enforceable, or "watertight" — the output is a factual `Clause Calculation Trace`, nothing more.
+- Never that any notice is legally valid, enforceable, or "watertight" — the proposed output is a factual `Clause Calculation Trace`, not a legal-validity assertion or regulatory clearance.
 - Never a recovery guarantee, a success rate promise, or an outcome seal — every worked figure carries `[ILLUSTRATIVE EXAMPLE]`.
 - Never "we handle it for you" — the user sends every notice; no dispatch, custody, or intermediary role is proposed, and the regulatory perimeter remains OPEN for counsel.
 - Never a benchmark without its `n=`, methodology, and normalization basis; never a named-vendor comparison below the `k ≥ 50` subscriber floor or a public category index below `k ≥ 200`.
