@@ -5,7 +5,7 @@
 
 `kvasir-inc/indexguard` · Web + Mobile PWA · 🇨🇭 Swiss-hosted · revDSG/nFADP-aligned · 100% calculation software (user sends every notice)
 
-> **Evidence status:** the [Evidence Register](EVIDENCE_REGISTER.md) currently covers this README only. External claims not explicitly marked `VERIFIED` there are unverified and must not be used as factual marketing claims. See the [Remediation Log](REMEDIATION_LOG.md) for completed and pending work under #2.
+> **Evidence status:** the [Evidence Register](EVIDENCE_REGISTER.md) covers all seven dossier documents at bounded claim-group level. External claims not explicitly marked `VERIFIED` there are unverified and must not be used as factual marketing claims. See the [Remediation Log](REMEDIATION_LOG.md) for completed and pending work under #2.
 
 ---
 
@@ -30,7 +30,7 @@ The revenue-side mirror of spend leakage: outgoing customer contracts (facility 
 - **Un-invoiced entitlements** — volume-bonus tiers, minimum-offtake make-whole payments, standby/mobilization fees.
 - **Late-payment interest** — statutory default interest per `OR Art. 104 Abs. 1` (5% p.a.) accrues as a documented, claimable asset, but is almost never computed and asserted.
 
-Meanwhile the supply side is a **competitive hypothesis**, not a verified absence claim `[UNVERIFIED — bounded competitor-search protocol pending]`. `BFS` publishes general [*Anwendungsempfehlungen zur Indexierung*](https://statistik.admin.ch/de/daten-statistiken-verstehen/erhebungen/lik/anwendungsempfehlungen); it does not approve contract clauses or prescribe this product's schema. BFS accepts no responsibility for application, and the contracting parties choose the index and indexation method `[E-PRIMARY: official BFS guidance, accessed 2026-12-31]`.
+Meanwhile the supply side is a **competitive hypothesis**, not a verified absence claim `[UNVERIFIED — bounded competitor-search protocol pending]`. `BFS` publishes general [*Anwendungsempfehlungen zur Indexierung*](https://statistik.admin.ch/de/daten-statistiken-verstehen/erhebungen/lik/anwendungsempfehlungen); it does not approve contract clauses or prescribe this product's schema. BFS accepts no responsibility for application, and the contracting parties choose the index and indexation method `[VERIFIED: official BFS guidance, accessed 2026-12-31]`.
 
 ## The Solution: Four Pillars
 
@@ -232,7 +232,7 @@ Real-estate leases (*Miet-/Pachtverträge*) follow a special statutory regime (`
 | [`BUSINESS_PLAN.md`](BUSINESS_PLAN.md) | Strategy, GTM, roadmap, risks, kill gates |
 | [`VALUE_PROPOSITION.md`](VALUE_PROPOSITION.md) | Dual Value Proposition Canvas (SME + *Treuhänder*), Web + Mobile PWA deadline UX, competitive hypotheses |
 | [`MARKET_POTENTIAL.md`](MARKET_POTENTIAL.md) | TAM/SAM/SOM hypotheses and competitive claims pending source verification |
-| [`EVIDENCE_REGISTER.md`](EVIDENCE_REGISTER.md) | Claim-level evidence status; currently covers README only |
+| [`EVIDENCE_REGISTER.md`](EVIDENCE_REGISTER.md) | Bounded claim-group evidence status across all seven dossier documents |
 | [`REMEDIATION_LOG.md`](REMEDIATION_LOG.md) | Completed corrections and explicit pending work |
 | [`TECHNICAL_ARCHITECTURE.md`](TECHNICAL_ARCHITECTURE.md) | Ingestion, deterministic engine, snapshot pinning, agent fleet, Swiss hosting |
 | [`FINANCIAL_MODEL.md`](FINANCIAL_MODEL.md) | Pricing, unit economics, 3-year projections, sensitivity |

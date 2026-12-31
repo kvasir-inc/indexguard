@@ -8,12 +8,15 @@ This document is the deep-dive Value Proposition for the two buyers IndexGuard i
 
 ---
 
+> **Evidence status:** External claims in this document are **UNVERIFIED** unless the [Evidence Register](EVIDENCE_REGISTER.md) explicitly marks the exact claim `VERIFIED`. Competitor-absence statements are hypotheses pending a bounded search protocol. Internal artifacts referenced by the original dossier are provenance gaps, not available evidence. See the [Remediation Log](REMEDIATION_LOG.md).
+
+
 ## 1. Persona A — The Swiss B2B SME Owner / Commercial Lead (5–100 FTE)
 
 ### 1.1 Who they are
 
 - Facility-services, cleaning/security, IT/MSP, maintenance, engineering, industrial-supply, or logistics firms — GmbH/AG with 5–100 FTE, CHF 0.5–10M annual contract revenue, 10–200 active outgoing customer contracts `[PRE-LAUNCH HYPOTHESIS — segment sizing; to be validated in the K1 corpus pilot]`.
-- Switzerland counts **629,975 KMU (1–249 FTE)**; **567,551 are micro-enterprises (<10 FTE) — 89.8% of all firms** `[E: BFS STATENT 2024]`. There is no revenue-operations department; there is the owner, a dispatcher, or the *Treuhänder* — and the contract archive is a folder of PDFs with hand-written margin notes.
+- Switzerland counts **629,975 KMU (1–249 FTE)**; **567,551 are micro-enterprises (<10 FTE) — 89.8% of all firms** `[UNVERIFIED — claim-level source pending]`. There is no revenue-operations department; there is the owner, a dispatcher, or the *Treuhänder* — and the contract archive is a folder of PDFs with hand-written margin notes.
 - Their contracts contain **escalation/indexation clauses, notice windows, volume tiers, standby fees, and unclaimed late-payment interest** — contractual money-triggers that are systematically computed late, notified late, or never executed `[PRE-LAUNCH HYPOTHESIS — prevalence unmeasured; this is exactly what K1 tests]`.
 
 ### 1.2 Jobs-to-be-done, pains, gains
@@ -37,7 +40,7 @@ Swiss B2B SME owners are **contract-proud and margin-protective**. They negotiat
 
 ### 2.1 Who they are
 
-- **12,772 Swiss firms under `NOGA-6920`** (accounting, bookkeeping, fiduciary, tax consulting) `[E: BFS STATENT 2024]` serve the SME long tail. Commodity bookkeeping is being compressed by AI tooling; differentiation pressure is identical to the Winner-#1 channel thesis.
+- **12,772 Swiss firms under `NOGA-6920`** (accounting, bookkeeping, fiduciary, tax consulting) `[UNVERIFIED — claim-level source pending]` serve the SME long tail. Commodity bookkeeping is being compressed by AI tooling; differentiation pressure is identical to the Winner-#1 channel thesis.
 - They increasingly advise on contracts and pricing — but hold no tool that turns a client's contract archive into computed, deadline-tracked revenue economics.
 
 ### 2.2 Jobs-to-be-done, pains, gains
@@ -132,17 +135,17 @@ The difference is not reading contracts. It is **turning contractual entitlement
 
 ## 5. The Honest Competitive Position — What We Are *Not*
 
-Round 5B verified the adjacent field is crowded and partially free `[E: live sweeps, Dec 2026]`. Saying so plainly is the positioning:
+Round 5B verified the adjacent field is crowded and partially free `[UNVERIFIED — claim-level source pending]`. Saying so plainly is the positioning:
 
 | Player | What they genuinely do | What they don't do — and why IndexGuard still exists |
 |---|---|---|
-| **`Flenio.ch`** (CH, Oct 2026) | **Free** browser calculator for the core `Preisanpassung`/`Teuerung` arithmetic (e.g., CHF 140 @ 2%, 80% indexed) `[E: flenio.ch/rechner]` | **The calculation itself is commodity at CHF 0 — we will never sell "the calculator."** Flenio doesn't ingest your portfolio, doesn't hold notice windows, doesn't sync a version-pinned official series per computation, doesn't draft notices, has no benchmark. It validates demand and occupies the top-of-funnel we then convert with the portfolio radar + trace + ledger |
-| **`ContractValor`** (Swiss) | Contract management for KMU with reminders **90/60/30 days** before *Kündigungs-*, *Verlängerungs-* and **Indexstichtage**, per-condition fields for prices/`Index`, advisor white-labeling `[E]` | **The nearest threat and the strongest validator** — a Swiss SME pays for contract vigilance. But: reminder-layer only, procurement/spend-side heritage, no deterministic official-series CHF computation, no notice drafts, no escalation-norms ledger. Quarterly re-sweep mandated as a standing guardrail |
-| **`fynk`** (Vienna) | Free/€19–39 per user/mo self-serve CLM with AI extraction incl. deadlines, EU hosting `[E]` | Extraction + reminders ≠ computed adjustment. No `BFS` series sync, no pinned snapshots, no Swiss clause taxonomy, no benchmark. **Tripwire:** if `fynk`/`ContractHero` ship deterministic `BFS`-index math for SMEs at ≤ €39/user/mo, the wedge is feature-commoditized → mandatory re-evaluation |
-| **`Fiscanto`** (DE, €3/mo) · **`vertragsmanagement.io`** (DE, €49/mo) | Index/adjustment reminders; AI clause flagging with plain-language explanation and a `Verify Yourself`-style mark-instead-of-guess gate `[E]` | The reminder skeleton and the confidence-gate UX are **already commodity across DACH** — honestly recorded in the wargame score (D3 = 6.0). The surviving differentiators are the four they don't combine: pinned-series CHF math + notice drafts + the ledger + revenue-side (vendor) framing |
-| **`DARION-AI`** (DE, €49/user/mo) · **`top.legal`** (€29–49/user/mo) | Annual price-adjustment clauses triggered as deadlines; AI clause extraction with claimed 90%+ hit rates on German standard contracts `[E]` | Same ceiling: extraction and reminders, no deterministic official-series computation, no Swiss `BFS` taxonomy, no cross-SME benchmark |
-| **`ContractHero`** (€129/mo) · **`Legartis`** (CHF 50–300/seat) | Full CLM / enterprise AI contract review; Legartis (Zürich) documents the exact workflow at enterprise scale — analyze 1,000+ contracts, notify parties *fristgerecht* with adjustment letters `[E: legartis case study]` | Enterprise sales-led pricing validates demand while confirming the **self-serve SME gap**. We are the CHF 79 self-serve tier with Swiss deterministic math; they are not coming down-market quickly |
-| **`Handyman` · `index4cloud`** | Index-based price adjustment **inside their ERP/SAP add-on** `[E]` | ERP-locked: adoption requires the platform. No standalone, no vendor-neutral Swiss SME offer |
+| **`Flenio.ch`** (CH, Oct 2026) | **Free** browser calculator for the core `Preisanpassung`/`Teuerung` arithmetic (e.g., CHF 140 @ 2%, 80% indexed) `[UNVERIFIED — claim-level source pending]` | **The calculation itself is commodity at CHF 0 — we will never sell "the calculator."** Flenio doesn't ingest your portfolio, doesn't hold notice windows, doesn't sync a version-pinned official series per computation, doesn't draft notices, has no benchmark. It validates demand and occupies the top-of-funnel we then convert with the portfolio radar + trace + ledger |
+| **`ContractValor`** (Swiss) | Contract management for KMU with reminders **90/60/30 days** before *Kündigungs-*, *Verlängerungs-* and **Indexstichtage**, per-condition fields for prices/`Index`, advisor white-labeling `[UNVERIFIED — claim-level source pending]` | **The nearest threat and the strongest validator** — a Swiss SME pays for contract vigilance. But: reminder-layer only, procurement/spend-side heritage, no deterministic official-series CHF computation, no notice drafts, no escalation-norms ledger. Quarterly re-sweep mandated as a standing guardrail |
+| **`fynk`** (Vienna) | Free/€19–39 per user/mo self-serve CLM with AI extraction incl. deadlines, EU hosting `[UNVERIFIED — claim-level source pending]` | Extraction + reminders ≠ computed adjustment. No `BFS` series sync, no pinned snapshots, no Swiss clause taxonomy, no benchmark. **Tripwire:** if `fynk`/`ContractHero` ship deterministic `BFS`-index math for SMEs at ≤ €39/user/mo, the wedge is feature-commoditized → mandatory re-evaluation |
+| **`Fiscanto`** (DE, €3/mo) · **`vertragsmanagement.io`** (DE, €49/mo) | Index/adjustment reminders; AI clause flagging with plain-language explanation and a `Verify Yourself`-style mark-instead-of-guess gate `[UNVERIFIED — claim-level source pending]` | The reminder skeleton and the confidence-gate UX are **already commodity across DACH** — honestly recorded in the wargame score (D3 = 6.0). The surviving differentiators are the four they don't combine: pinned-series CHF math + notice drafts + the ledger + revenue-side (vendor) framing |
+| **`DARION-AI`** (DE, €49/user/mo) · **`top.legal`** (€29–49/user/mo) | Annual price-adjustment clauses triggered as deadlines; AI clause extraction with claimed 90%+ hit rates on German standard contracts `[UNVERIFIED — claim-level source pending]` | Same ceiling: extraction and reminders, no deterministic official-series computation, no Swiss `BFS` taxonomy, no cross-SME benchmark |
+| **`ContractHero`** (€129/mo) · **`Legartis`** (CHF 50–300/seat) | Full CLM / enterprise AI contract review; Legartis (Zürich) documents the exact workflow at enterprise scale — analyze 1,000+ contracts, notify parties *fristgerecht* with adjustment letters `[UNVERIFIED — claim-level source pending]` | Enterprise sales-led pricing validates demand while confirming the **self-serve SME gap**. We are the CHF 79 self-serve tier with Swiss deterministic math; they are not coming down-market quickly |
+| **`Handyman` · `index4cloud`** | Index-based price adjustment **inside their ERP/SAP add-on** `[UNVERIFIED — claim-level source pending]` | ERP-locked: adoption requires the platform. No standalone, no vendor-neutral Swiss SME offer |
 | **Generic LLM wrappers** | "Analyze this contract" one-shot | No continuity, no pinned official snapshot, no deadline calendar, no liability-grade citations, no corpus |
 
 **One-line pattern:** every competitor owns one column; nobody owns the row that compounds — **portfolio ingestion → deterministic official-series CHF computation → deadline radar → appreciating cross-SME escalation-norms ledger.**

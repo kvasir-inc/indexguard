@@ -6,9 +6,12 @@
 
 ---
 
+> **Evidence status:** External claims in this document are **UNVERIFIED** unless the [Evidence Register](EVIDENCE_REGISTER.md) explicitly marks the exact claim `VERIFIED`. Competitor-absence statements are hypotheses pending a bounded search protocol. Internal artifacts referenced by the original dossier are provenance gaps, not available evidence. See the [Remediation Log](REMEDIATION_LOG.md).
+
+
 ## 1. The Process: Five Adversarial Rounds, Five Specialists, No Sacred Cows
 
-A 5-agent executive team wargamed **45+ candidate concepts** across 5 rounds under a binding charter (`SCORING_AND_WARGAME_CHARTER.md`): 8 weighted dimensions (max 135.0), auto-kill at ≤3 on Passivity (D1), Moat (D3), or Regulatory Safety (D7), and a hard rule that **every kill cites live, verifiable primary/competitive evidence** — with hostile `websearch` cross-examination at the end of every round and mandatory primary-source (`fedlex.admin.ch`, `bfs.admin.ch`, `bwo.admin.ch`, `preisueberwacher.admin.ch`, `six-group.com`) verification after the Round-4 audit.
+A 5-agent executive team wargamed **45+ candidate concepts** across 5 rounds under a binding charter (`internal scoring charter [artifact unavailable]`): 8 weighted dimensions (max 135.0), auto-kill at ≤3 on Passivity (D1), Moat (D3), or Regulatory Safety (D7), and a hard rule that **every kill cites live, verifiable primary/competitive evidence** — with hostile `websearch` cross-examination at the end of every round and mandatory primary-source (`fedlex.admin.ch`, `bfs.admin.ch`, `bwo.admin.ch`, `preisueberwacher.admin.ch`, `six-group.com`) verification after the Round-4 audit.
 
 | Role | Mandate |
 |---|---|
@@ -69,20 +72,20 @@ Method change imposed by Kill #14: hostile primary-source checks ran **before** 
 
 | Family | Kill evidence (class) |
 |---|---|
-| SHAB/Zefix radars (`RegistryRadar`, `MandatRadar`, `Firmenpuls`-adjacent) | ≥9 live competitors: shab.ch free subscriptions, Moneyhouse CHF 79/mo, **Fluxaro Monitoring Radar CHF 290–990/mo (37 event types)**, Vetari CHF 0–99, Firmenpuls CHF 9/mo, Lixt, FirmUp, HELP Firmenmonitor, **Zefix /monitor free** `[E-COMP]` |
-| simap.ch tender analytics (`AwardLens`) | **simap.ch is free** (Art. 48 BöB); auftraege.io ships the full DACH wedge; Auftragspuls CHF 49/mo, Hangar MP CHF 190/mo, IntelliProcure, Simatch dataset `[E-PRIMARY/E-COMP]` |
-| EntsG Art. 5 subcontractor compliance | **WORKCONTROL Suisse** (association platform, ~100k docs/yr), **ISAB** register, Odoo `aerya_subcontractor_ch` implements the entire spec `[E-PRIMARY/E-COMP]` |
-| Supplier-certificate expiry radar | Verivoo CHF 0 Starter, Liefertreu €49/mo, Sinetio free tier, ZulieferCheck `[E-COMP]` |
-| Subsidy/Förder radars; foreclosure auctions | energiefranken.ch open API + FörderPilot free; versteigerungen-schweiz.ch CHF 7.90/mo premium — price anchor collapsed `[E-PRIMARY/E-COMP]` |
-| HVAC replacement-obligation radar; Bürgschaften radar | Feature-not-company (data lives in HLKS ERPs); kanbau.com + Zurich/BTV free portals `[E-COMP]` |
-| Quellensteuer API; Stiftung radars; parcel/freight audits; T&C drift; EU Safety Gate; VoP IBAN; utility audits; BVG/PK benchmarks; EPREL monitors; PV/heat-pump benchmarking | ESTV machine-readable tariffs + OSS `bermeitinger-b/quellensteuer`; MCA Foundation/revio; Sendcloud/Reveel/VersandGutschrift; Termoryn/clause.watch; SafeCart; VerifyIT 365; alloenergy/Enerlyze; spkr/PPCmetrics/free comparators; Apify actors/central.to; PVGIS CHF 19.90/yr, WP-Cockpit free `[E-COMP]` |
+| SHAB/Zefix radars (`RegistryRadar`, `MandatRadar`, `Firmenpuls`-adjacent) | ≥9 live competitors: shab.ch free subscriptions, Moneyhouse CHF 79/mo, **Fluxaro Monitoring Radar CHF 290–990/mo (37 event types)**, Vetari CHF 0–99, Firmenpuls CHF 9/mo, Lixt, FirmUp, HELP Firmenmonitor, **Zefix /monitor free** `[UNVERIFIED — claim-level source pending]` |
+| simap.ch tender analytics (`AwardLens`) | **simap.ch is free** (Art. 48 BöB); auftraege.io ships the full DACH wedge; Auftragspuls CHF 49/mo, Hangar MP CHF 190/mo, IntelliProcure, Simatch dataset `[UNVERIFIED — claim-level source pending]` |
+| EntsG Art. 5 subcontractor compliance | **WORKCONTROL Suisse** (association platform, ~100k docs/yr), **ISAB** register, Odoo `aerya_subcontractor_ch` implements the entire spec `[UNVERIFIED — claim-level source pending]` |
+| Supplier-certificate expiry radar | Verivoo CHF 0 Starter, Liefertreu €49/mo, Sinetio free tier, ZulieferCheck `[UNVERIFIED — claim-level source pending]` |
+| Subsidy/Förder radars; foreclosure auctions | energiefranken.ch open API + FörderPilot free; versteigerungen-schweiz.ch CHF 7.90/mo premium — price anchor collapsed `[UNVERIFIED — claim-level source pending]` |
+| HVAC replacement-obligation radar; Bürgschaften radar | Feature-not-company (data lives in HLKS ERPs); kanbau.com + Zurich/BTV free portals `[UNVERIFIED — claim-level source pending]` |
+| Quellensteuer API; Stiftung radars; parcel/freight audits; T&C drift; EU Safety Gate; VoP IBAN; utility audits; BVG/PK benchmarks; EPREL monitors; PV/heat-pump benchmarking | ESTV machine-readable tariffs + OSS `bermeitinger-b/quellensteuer`; MCA Foundation/revio; Sendcloud/Reveel/VersandGutschrift; Termoryn/clause.watch; SafeCart; VerifyIT 365; alloenergy/Enerlyze; spkr/PPCmetrics/free comparators; Apify actors/central.to; PVGIS CHF 19.90/yr, WP-Cockpit free `[UNVERIFIED — claim-level source pending]` |
 
 **Structural finding of Round 5:** every Swiss "alert + aggregation over public data" niche is occupied by solo operators at CHF 0–39/mo; every compliance-artifact niche is association-owned or free-floored. Only two structural moats survived: **(1) a proprietary corpus the customer feeds you, (2) cross-customer benchmark intelligence derived from it.**
 
 ### 4.1 Round-5A kill diaries (evidence cited before any proposal was written)
-**Finance Expert (K-1…K-8):** tender intelligence (simap free + auftraege.io) · subcontractor compliance (WORKCONTROL/ISAB/Odoo module) · certificate-expiry radar (Verivoo free tier) · subsidy matcher (energiefranken API + FörderPilot free) · foreclosure auctions (versteigerungen-schweiz CHF 7.90 anchor) · HVAC obligation radar (ERP-embedded data) · Bürgschaften radar (kanbau + free bank portals) · method-note kills (OpenSanctions free OSS, DueDate.ch, geoPro/Leitungskataster free, CRIF payment-experience exchange) `[E-PRIMARY/E-COMP]`.
+**Finance Expert (K-1…K-8):** tender intelligence (simap free + auftraege.io) · subcontractor compliance (WORKCONTROL/ISAB/Odoo module) · certificate-expiry radar (Verivoo free tier) · subsidy matcher (energiefranken API + FörderPilot free) · foreclosure auctions (versteigerungen-schweiz CHF 7.90 anchor) · HVAC obligation radar (ERP-embedded data) · Bürgschaften radar (kanbau + free bank portals) · method-note kills (OpenSanctions free OSS, DueDate.ch, geoPro/Leitungskataster free, CRIF payment-experience exchange) `[UNVERIFIED — claim-level source pending]`.
 
-**Innovator (A–L, 12 families):** Zefix/SHAB monitoring (≥9 competitors incl. Fluxaro CHF 290–990/mo) · simap award analytics (≥6, Simatch 141,791-award dataset) · payroll-parameter API (ESTV machine-readable + OSS `quellensteuer`) · HeatClock (Cavora free, 26 cantons) · Subventionsradar (BFE open data + free aggregators) · electricity-bill audit (alloenergy free) · BVG pension radar (spkr/PPCmetrics/free comparators) · EPREL monitor (Apify actors, central.to free) · EU parcel ledger (Sendcloud/Reveel/VersandGutschrift) · returns benchmark (Returnless 2026 report) · PV benchmarking (PVGIS CHF 19.90/yr) · heat-pump JAZ (WP-Cockpit free) `[E-COMP]`.
+**Innovator (A–L, 12 families):** Zefix/SHAB monitoring (≥9 competitors incl. Fluxaro CHF 290–990/mo) · simap award analytics (≥6, Simatch 141,791-award dataset) · payroll-parameter API (ESTV machine-readable + OSS `quellensteuer`) · HeatClock (Cavora free, 26 cantons) · Subventionsradar (BFE open data + free aggregators) · electricity-bill audit (alloenergy free) · BVG pension radar (spkr/PPCmetrics/free comparators) · EPREL monitor (Apify actors, central.to free) · EU parcel ledger (Sendcloud/Reveel/VersandGutschrift) · returns benchmark (Returnless 2026 report) · PV benchmarking (PVGIS CHF 19.90/yr) · heat-pump JAZ (WP-Cockpit free) `[UNVERIFIED — claim-level source pending]`.
 
 **IT Architect:** proposed `MandatRadar` (fiduciary client-portfolio SHAB/Zefix monitoring) at a self-score of 98.0 — then **conceded in full** when the Market Analyst and Innovator surfaced Fluxaro/Vetari/Firmenpuls/Zefix-/monitor already shipping portfolio-level registry monitoring. The kill is recorded as the Round-5 hostile-search method working as designed.
 
@@ -98,18 +101,18 @@ Method change imposed by Kill #14: hostile primary-source checks ran **before** 
 ## 5. Round 5B — Hostile Cross-Examination (all three R5 proposals re-tested)
 
 ### 5.1 `ThermoLedger` → **KILL #15 (5/5)**
-- **Volume reality `[E-PRIMARY: Preisüberwacher Jahresbericht 2025]`:** 1,549 Publikumsmeldungen under Art. 7 PÜG in 2025 economy-wide — of which **only 26 concern Fernwärme (1.7%)**. The PÜG-file upsell addresses ~26 households/companies per year, **nationwide**.
+- **Volume reality `[UNVERIFIED — claim-level source pending]`:** 1,549 Publikumsmeldungen under Art. 7 PÜG in 2025 economy-wide — of which **only 26 concern Fernwärme (1.7%)**. The PÜG-file upsell addresses ~26 households/companies per year, **nationwide**.
 - **Official-database encroachment:** Newsletter 6/26 (18.12.2026) publishes an MFH profile across 40 networks and announces the *"schrittweise Aufbau einer spezifischen Datenbank für Fernwärme"* — **the regulator is building the benchmark corpus himself, for free**.
 - **Structural churn:** district heat is a physical pipe monopoly (communal *Anschlusspflicht*; ewb/SIG formally *marktmächtig*), one bill per year, no switching lever, public-good free-rider outcome — the FeeGuard one-and-done pattern, unfixable. The showcase Viteos case took ~20 months; the supervisor's own FAQ: procedure duration *"oftmals nicht abschätzbar"*.
 - **Scores:** IT 79.0 ❌ · BA 72.75 ❌ · IN 72.0 ❌ *(conceded — own proposal)* · MA 76.0 ❌ · FI 75.0 ❌ → **Killed 5/5**.
 
 ### 5.2 `SchemeSignal` → **PARKED / KILLED for Slot-#2 (TarifKit mirror)**
-- **Free floor & replicated moat:** **SWIFT MyStandards is free** for base standards/change visibility (SEPA/CBPR+); **senergy.ch** (CH) ships 40+ SPS 2026 checks incl. bank-specific rules (ZKB, UBS, PostFinance, Raiffeisen, LUKB, BLKB) as an **embedded ERP feature** at CHF 190–290/Mandant/Mo; **iso-compliant.com** runs bank rule packs with UBS/PostFinance in UAT; Odoo `aerya_banking_ch` is OSS-priced; PacsLint/ZKB validate free `[E-COMP]`.
+- **Free floor & replicated moat:** **SWIFT MyStandards is free** for base standards/change visibility (SEPA/CBPR+); **senergy.ch** (CH) ships 40+ SPS 2026 checks incl. bank-specific rules (ZKB, UBS, PostFinance, Raiffeisen, LUKB, BLKB) as an **embedded ERP feature** at CHF 190–290/Mandant/Mo; **iso-compliant.com** runs bank rule packs with UBS/PostFinance in UAT; Odoo `aerya_banking_ch` is OSS-priced; PacsLint/ZKB validate free `[UNVERIFIED — claim-level source pending]`.
 - **Timing strike:** the flagship pain event — **14 Nov 2026** structured-address/SPS 2026 deadline — **had already passed** at decision time; a launch sells into the trough between scheme events.
 - **TarifKit mirror:** IT's own R5 text conceded *"relationship-building with 5–10 early vendors is needed — NOT zero-touch"* — the exact pattern that killed `TarifKit` 5/5 in Round 2; ARR ceiling CHF 120–180k `[A]`.
 - **Scores:** IT 87.0 ❌ *(self-killed for Slot-#2)* · BA 84.25 ❌ · IN 84.0 ❌ · MA 87.5 ⚠️ *(Reserve)* · FI 81.0 ⚠️ *(Reserve)* → **Parked, not killed** (`kvasir-inc/schemesignal`, revive only via an association/SIX-initiated distribution channel; reserve validator: 6-month free change feed measuring organic pull).
 
-*(Also recorded in R5A/R5B: `MandatRadar` killed in-flight on Fluxaro/Vetari/Firmenpuls evidence — the IT Architect conceded in full. Kill numbering follows the canonical register: #14 `NebenkoST`, #15 `ThermoLedger`.)*
+*(Also recorded in R5A/R5B [artifacts unavailable]: `MandatRadar` killed in-flight on Fluxaro/Vetari/Firmenpuls evidence — the IT Architect conceded in full. Kill numbering follows the canonical register: #14 `NebenkoST`, #15 `ThermoLedger`.)*
 
 ### 5.3 `IndexGuard` — attacked and survived
 - **CLM sweep (MA + IT):** fynk (free/€19), ContractHero (€129), top.legal (€199), otris (€490), jurilo (CHF 69), Legartis (CHF 50–300/seat) — **no indexation engine at any price point**; ERP-embedded incumbents (index4cloud/SAP, Handyman, PAXLY, Escalake) are locked to their ERPs.
@@ -132,9 +135,9 @@ Method change imposed by Kill #14: hostile primary-source checks ran **before** 
 | Round | Scores | Reading |
 |---|---|---|
 | R5A (proponent self-score) | FI 87.5 | Pre-cross-examination; competitive floor not yet priced in |
-| R5B (hostile cross-exam, per specialist) | IT 92.5 · BA 89.75 · IN 94.8 · MA 93.0 · FI 82.5 | D3 compressed panel-wide (6.0–6.5) after Flenio/ContractValor/Fiscanto; lease exclusion and macro-wall upgraded to binding guardrails; Finance cut own score by 5.0 |
+| internal round [artifact unavailable] (hostile cross-exam, per specialist) | IT 92.5 · BA 89.75 · IN 94.8 · MA 93.0 · FI 82.5 | D3 compressed panel-wide (6.0–6.5) after Flenio/ContractValor/Fiscanto; lease exclusion and macro-wall upgraded to binding guardrails; Finance cut own score by 5.0 |
 
-The score moved *downward* under cross-examination, which is the direction the charter demands: the R5B record shows guardrails strengthening while the moat claim was honestly compressed — the opposite of the Kill-#14 failure mode, where claims inflated after the fact.
+The score moved *downward* under cross-examination, which is the direction the charter demands: the internal round [artifact unavailable] record shows guardrails strengthening while the moat claim was honestly compressed — the opposite of the Kill-#14 failure mode, where claims inflated after the fact.
 
 ---
 
@@ -207,12 +210,12 @@ The score moved *downward* under cross-examination, which is the direction the c
 
 | Dispute | Raised by | Resolution |
 |---|---|---|
-| "Reminders are a commodity — CLM tools ship deadline radars" (R5B) | Market Analyst / Business Analyst | Upheld and converted into the positioning rule: sell deterministic BFS CHF math + escalation corpus, never "the calculator" or "the reminder"; D3 compressed to 6.0–6.5 panel-wide |
-| "Do commercial leases belong in scope?" (R5B docket question) | Docket | Resolved by primary law: excluded as a binding product-enforced guardrail (`OR Art. 269b/269d`, `VMWG Arts. 16–19`, `BGE 110 II 494`) |
-| "LLM extraction liability — who answers for a wrong CHF figure?" (R5B) | Business Analyst | Resolved structurally: `OR Art. 398` + SAV KI-Wegleitung discipline → closed whitelist + 0.93 gate + macro-wall refusal SOP; `Verify Yourself` default |
-| "Prevalence of escalation clauses is unmeasured" (R5B) | Market Analyst | Resolved procedurally: K1 as the binding pre-build gate; every prevalence figure tagged `[PRE-LAUNCH HYPOTHESIS]` |
+| "Reminders are a commodity — CLM tools ship deadline radars" (internal round [artifact unavailable]) | Market Analyst / Business Analyst | Upheld and converted into the positioning rule: sell deterministic BFS CHF math + escalation corpus, never "the calculator" or "the reminder"; D3 compressed to 6.0–6.5 panel-wide |
+| "Do commercial leases belong in scope?" (internal round [artifact unavailable] docket question) | Docket | Resolved by primary law: excluded as a binding product-enforced guardrail (`OR Art. 269b/269d`, `VMWG Arts. 16–19`, `BGE 110 II 494`) |
+| "LLM extraction liability — who answers for a wrong CHF figure?" (internal round [artifact unavailable]) | Business Analyst | Resolved structurally: `OR Art. 398` + SAV KI-Wegleitung discipline → closed whitelist + 0.93 gate + macro-wall refusal SOP; `Verify Yourself` default |
+| "Prevalence of escalation clauses is unmeasured" (internal round [artifact unavailable]) | Market Analyst | Resolved procedurally: K1 as the binding pre-build gate; every prevalence figure tagged `[PRE-LAUNCH HYPOTHESIS]` |
 | "`MandatRadar` scored 98.0 — is the fiduciary channel unoccupied?" (R5A) | IT Architect (own idea) | Conceded in full on Fluxaro/Vetari/Firmenpuls/Zefix-/monitor evidence — killed in-flight |
-| "`SchemeSignal` survives the charter — why not Slot #2?" (R5B) | IT Architect / Market Analyst (Reserve votes) | Parked on the TarifKit mirror: self-admitted non-zero-touch GTM + 14 Nov 2026 deadline already passed + free MyStandards floor; reserve validator defined (6-month free change feed) |
+| "`SchemeSignal` survives the charter — why not Slot #2?" (internal round [artifact unavailable]) | IT Architect / Market Analyst (Reserve votes) | Parked on the TarifKit mirror: self-admitted non-zero-touch GTM + 14 Nov 2026 deadline already passed + free MyStandards floor; reserve validator defined (6-month free change feed) |
 
 ## 10.A Objections a future Devil's Advocate will raise — pre-answered
 
@@ -236,4 +239,4 @@ The score moved *downward* under cross-examination, which is the direction the c
 
 - **This repository (`kvasir-inc/indexguard`):** [`README.md`](README.md) · [`BUSINESS_PLAN.md`](BUSINESS_PLAN.md) · [`VALUE_PROPOSITION.md`](VALUE_PROPOSITION.md) · [`MARKET_POTENTIAL.md`](MARKET_POTENTIAL.md) · [`TECHNICAL_ARCHITECTURE.md`](TECHNICAL_ARCHITECTURE.md) · [`FINANCIAL_MODEL.md`](FINANCIAL_MODEL.md) · [`WARGAMING_CONSENSUS.md`](WARGAMING_CONSENSUS.md) (this file)
 - **Portfolio siblings:** [`kvasir-inc/flusswaechter`](https://github.com/kvasir-inc/flusswaechter) (Winner #1 — [Wargaming Consensus](https://github.com/kvasir-inc/flusswaechter/blob/main/WARGAMING_CONSENSUS.md)) · [kvasir-inc/nebenkost](https://github.com/kvasir-inc/nebenkost) (archived Kill #14 — [Wargaming Consensus](https://github.com/kvasir-inc/nebenkost/blob/main/WARGAMING_CONSENSUS.md))
-- **Internal record:** `CONSENSUS_DECISION.md` · `round5_finance_expert.md` · `round5b_business_analyst.md` · `round5b_market_analyst.md` · `round5b_it_architect.md` · `ROUND5B_FINAL_WARGAME_DOCKET.md`
+- **Internal record:** `internal consensus record [artifact unavailable]` · `internal round record [artifact unavailable]` · `internal round record [artifact unavailable]` · `internal round record [artifact unavailable]` · `internal round record [artifact unavailable]` · `internal final docket [artifact unavailable]`
