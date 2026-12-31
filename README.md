@@ -61,7 +61,7 @@ flowchart TB
         Ingest["Ingestion Queue with Lease and Pacht Auto-Decline Classifier"]
         Extract["Confidence-Gated Multimodal Clause Extraction (Closed 4-Family Whitelist)"]
         Engine["Deterministic Indexation Engine (Compute As Written)"]
-        SeriesSync["BFS LIK, EPI, SLI Sync (Version-Pinned Snapshots)"]
+        SeriesSync["BFS LIK/EPI/PPI/BAUPREISINDEX Sync (Version-Pinned Snapshots)"]
         BenchEngine["Escalation-Norms Benchmark Query (Min 50 Subscriber Floor, Min 200 Public Floor)"]
         AgentFleet["Background Agents (Extraction QA, Series Watch, Tier-1 Macro Support)"]
     end
@@ -84,17 +84,19 @@ flowchart TB
     FidPortal -->|HTTPS| Gateway
     Paddle -->|Billing Webhooks| Gateway
     Gateway --> Ingest
-    Ingest -->|"Lease or Pacht Detected: Declined With Explanatory Notice"| Gateway
-    Ingest -->|"Raw vault only with separate explicit opt-in"| Vault
-    Ingest -->|"OCR and Clause Text"| ZDRLLM
+    Ingest --> LeaseGate{"Lease or Pacht detected?"}
+    LeaseGate -->|Yes| Decline["Decline with explanatory notice"]
+    Decline --> Gateway
+    LeaseGate -->|"No: OCR and clause text"| ZDRLLM
+    LeaseGate -->|"No + raw-vault opt-in"| Vault
     ZDRLLM -->|"Structured Clause JSON"| Extract
     Extract -->|"Confidence 93%+ and Clause In Whitelist"| Engine
     Extract -->|"Below Gate or Bespoke: Verify Yourself"| Gateway
     BFS -->|"Monthly Series Releases"| SeriesSync
     SeriesSync --> SnapshotStore
-    Engine -->|"Read Pinned Snapshot"| SnapshotStore
+    SnapshotStore -->|"Pinned snapshot"| Engine
     Engine -->|"Clause Calculation Trace"| TenantDB
-    TenantDB -->|"Opt-In Normalized Rows"| BenchEngine
+    TenantDB -->|"Explicit opt-in + completed evaluation; normalized rows"| BenchEngine
     BenchEngine --> BenchDB
     BenchDB -->|"Peer Medians With n Shown"| BenchEngine
     BenchEngine -->|"Radar, Trace and Benchmark Output"| Gateway

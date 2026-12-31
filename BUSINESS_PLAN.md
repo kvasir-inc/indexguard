@@ -60,7 +60,7 @@ Swiss B2B SMEs hold portfolios of long-term customer contracts (facility service
 
 ## 3. Product Scope
 
-### 3.1 MVP (Months 1–6) — "Clause Audit + Revenue Trigger Radar"
+### 3.1 Post-K1 MVP (Months 2–6) — "Clause Audit + Revenue Trigger Radar"
 - **Ingestion (zero migration):** drag-and-drop customer-contract PDFs + amendments/side letters. No bank credentials, no ERP connection, no counterparty portals.
 - **Lease hard-exclusion classifier (product-enforced):** Miet-/Pachtverträge are **auto-detected and declined at upload** with an explanatory notice. This is a legal hard-stop, not a positioning choice: `OR Art. 269b` (lease index clauses valid only for ≥5-year terms with exactly the LIK), `OR Art. 269d` + `VMWG Arts. 16–19` (mandatory cantonal forms — non-compliant notification is *void/nichtig*; non-index Teuerungsausgleich capped at 40% of LIK), and **`BGE 110 II 494`** (missed index adjustments **cannot be recovered retroactively**). Generic "compute-as-written" output is legally false for leases; any generated non-official-form notice would be a legal nullity.
 - **Closed 4-family clause whitelist** (per the law.ch taxonomy + BFS *Anwendungsempfehlungen*): ① *reine Indexklausel* ② *Kostenelement-/Spannungsklausel* ③ *Preisvorbehalt* ④ *Verzugszins/Fristen* (incl. notice/renewal windows). Anything outside the family, or below extraction confidence **< 0.93** → status **`Verify Yourself — Not Computed`**: zero CHF figure, zero draft letter, ever.
@@ -136,16 +136,16 @@ Every monthly report is a **ranked list of contract revenue events**, not a dash
 
 ## 5. Zero-Sales-Team Go-To-Market `[ALL FUNNEL FIGURES: PRE-LAUNCH HYPOTHESIS — gated on K1/K2]`
 
-**Stage 0 — Kill-Gate K1 pilot (Months 0–2, before any build/marketing spend).** Recruit fiduciaries/SME owners to contribute 50 real, authorized, de-identified outgoing customer contracts; synthetic fixtures excluded from prevalence; measure the share containing ≥1 money-trigger. **<15% → kill, pre-build.** This is the entire demand thesis in one experiment.
+**Stage 0 — Kill-Gate K1 pilot (M1 / Day 30, before any build/marketing spend).** Recruit fiduciaries/SME owners to contribute 50 real, authorized, de-identified outgoing customer contracts; synthetic fixtures excluded from prevalence; measure the share containing ≥1 money-trigger. **<15% → kill, pre-build.** This is the entire demand thesis in one experiment.
 
-**Stage 1 — First 10 fiduciary vouching pilots (Months 1–3).** 10 Swiss *Treuhänder* onboarded personally (~2 hrs each, front-loaded); each ingests 3–5 client contract portfolios. **Launch gate: 8/10 publicly vouch.** No public launch before it — one wrong CHF figure shown to a counterparty is the unrecoverable failure mode.
+**Stage 1 — First 10 fiduciary vouching pilots (M2–M3 / Day 90, after K1 passes).** 10 Swiss *Treuhänder* onboarded personally (~2 hrs each, front-loaded); each ingests 3–5 client contract portfolios. **Launch gate: 8/10 publicly vouch.** No public launch before it — one wrong CHF figure shown to a counterparty is the unrecoverable failure mode.
 
-**Stage 2 — First 100 SMEs (Months 3–9).**
+**Stage 2 — First SMEs (M3–M9; account targets pending #4).**
 - **Free Clause-Scan** as the SEO magnet: "Teuerungsklausel", "Indexierung Vertrag Muster", "Preisanpassungsklausel B2B", "Verzugszins berechnen" — no account required, 2 contracts, instant trigger count.
 - Fiduciary white-label referrals (10 offices × 10–40 SME clients each).
 - Swiss SME communities and Accountex-class content adjacency — content, never cold outreach.
 
-**Stage 3 — First 500 SMEs (Months 9–24).**
+**Stage 3 — Scale hypotheses (M9–M24; targets pending #4).**
 - **Quarterly Swiss B2B Escalation-Norms Index** (pseudonymized, category-level; anonymization unproven, `k ≥ 200`): every publication is a PR/SEO event that demonstrates the data asset and upsells Benchmark Pro.
 - Programmatic SEO pages per clause family/sector ("Indexierung in Facility-Service-Verträgen: was üblich ist").
 - Fiduciary channel compounding toward 40–60 offices by Month 24.

@@ -86,7 +86,7 @@ The pricing logic below remains an internal planning hypothesis and must be reco
 **Front-loaded Month-1 cost, called out explicitly `[A]`:** onboarding a new account means multimodal PDF extraction of its initial contract set (~20–50 contracts) — **~CHF 3–8 one-off per account** in batch-LLM cost, front-loaded in Month 1, amortized to ~CHF 0.25–0.67/mo over an assumed ≥12-month average life (already inside the blended ~91% figure above). Steady-state months then run at ~CHF 2.20–5.90 technical COGS (dominated by the cheap deterministic BFS sync), which is what holds **blended gross margin at ~91%**.
 
 - Fixed infrastructure (Swiss VPS/managed Postgres, domain, monitoring) sits in §8 fixed overhead, not per-account COGS.
-- **Deterministic-first architecture is a financial decision:** the closed 4-family clause whitelist + BFS arithmetic run in code; only low-confidence extraction and report narratives touch the LLM. If LLM routing doubled (lazy engineering), blended margin falls to ~86–88% — this is the K4 margin discipline trigger (§9).
+- **Deterministic-first architecture is a financial decision:** the closed 4-family clause whitelist + BFS arithmetic run in code; only low-confidence extraction and report narratives touch the LLM. If LLM routing doubled (lazy engineering), blended margin falls to ~86–88% — this is a separate margin-watch hypothesis pending #4, not K4.
 - Blended margin drifts 90% → 91% → 91% as annual-billing mix rises (~40% → ~60% by Y3; one Paddle transaction per year beats twelve) `[A]`.
 
 ---
@@ -118,11 +118,11 @@ Benchmark Pro is a **churn-reduction hypothesis**, not a proven churn mechanism.
 
 ## 5. Cold-Start Sequencing Economics
 
-### Phase 0 — Months −2 to 0: **Kill-Gate K1 corpus pilot (pre-build, pre-spend)**
+### Phase 0 — M1 / Day 30: **Kill-Gate K1 corpus pilot (pre-build, pre-spend)**
 - Acquire/scan **50 real, authorized Swiss B2B contracts** across at least four verticals. Synthetic fixtures are excluded from prevalence and used only for engine tests. Cost: ~CHF 400 (hypothesis, §8).
 - **Kill rule:** `<15%` of piloted contracts contain any actionable money-trigger (a clause within the four families and actionable-window definition in SCOPE_DECISIONS.md) → **kill before engineering/marketing spend**. No Swiss prevalence statistic was identified in the available dossier sources (`[A]` only) — this pilot is the load-bearing validation of the entire model.
 
-### Phase 1 — Months 1–6: "Revenue Radar" (standalone ROI, no ledger needed)
+### Phase 1 — M2–M6: "Revenue Radar" (standalone ROI, no ledger needed)
 - The Radar tier is proposed to provide standalone value without the benchmark; actual customer ROI requires validation.
 - Launch gate: **10-fiduciary vouching cohort** — 10 Treuhänder run ≥2 client entities each before public marketing; their false-positive tolerance calibrates the `<0.93` confidence → "Verify Yourself — Not Computed" gate.
 - Unit target by M6: **≥20 paying accounts** (Kill-Gate K2). First fiduciary seat and gross-margin targets are hypotheses, not additional gates.
@@ -283,12 +283,12 @@ The P25 case is a modeling hypothesis, not a living-cost guarantee. If K1 *fails
 | A-2 | 50-contract pilot costs ~CHF 400 and completes in ≤6 weeks | `[A]` | Phase-0 execution |
 | A-3 | Subscriber build 8→85→135→195 accounts; quarterly shape §6.1 | `[HYPOTHESIS]` | K2 (M6), K3 (M15), quarterly review |
 | A-4 | Blended ARPU 105 → 113 → 126; Pro mix 12% → 35% | `[A]` | K3; pricing A/B at launch |
-| A-5 | Annual churn 26% → 17% once the ledger appreciates | `[A]` | K3/K4; cohort accounting from M1 |
+| A-5 | Annual churn 26% → 17% once the ledger appreciates | `[A]` | K3; cohort accounting from M1 (K4 time monitoring separate) |
 | A-6 | Fiduciary channel: CAC CHF 45–70/entity; 1 seat ≈ 10–15 active entities; ~45% of Y3 signups | `[A]` | Phase-1 vouching cohort (10 Treuhänder) |
 | A-7 | Free Clause-Scan → paid conversion justifies CAC CHF 25–55 | `[HYPOTHESIS]` | M1–M6 funnel telemetry |
-| A-8 | Month-1 PDF extraction CHF 3–8/account; steady-state technical COGS CHF 2.20–5.90 | `[A]` | K4 margin tripwire (85% floor) |
+| A-8 | Month-1 PDF extraction CHF 3–8/account; steady-state technical COGS CHF 2.20–5.90 | `[A]` | Separate margin-watch hypothesis pending #4 (not K4) |
 | A-9 | Annual-billing mix 40% → 60%; 3.5% Paddle Invoicing option usable for ≥30% of annual prepay | `[A]` | M12 billing-mix review |
-| A-10 | Gross margin ~90–91% blended | `[A]` | K4 (2-quarter rule) |
+| A-10 | Gross margin ~90–91% blended | `[A]` | Separate margin-watch hypothesis pending #4 (not K4) |
 | A-11 | Founder net Y3 P50 ~CHF 183k after 10.0% AHV/IV/EO; P25 ~CHF 63k | `[HYPOTHESIS]` | §6.2/§6.3; BSV scale is `[UNVERIFIED — claim-level source pending]`, the profit line is not |
 | A-12 | Ledger readiness timing is unvalidated; K3 is evaluated at M15 and privacy/statistical gates remain #8 | `[A]` | K3 / #8 |
 | A-13 | Zero UWG/FINMA/UPL incidents under the guardrail set (closed whitelist, no legal-assurance vocabulary, user sends every notice) | `[A]` | K5 live tripwire |

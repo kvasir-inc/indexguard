@@ -74,7 +74,7 @@ ERP and accounting incumbents (bexio, Abacus, KLARA) monetize bookkeeping, not c
 
 ### 3.1 Web (first session)
 
-1. **Minute 0:00–0:40 — Free Clause-Scan.** Drag up to 2 outgoing customer contracts onto the page. No signup wall. The confidence-gated extraction reads the clause text and reports: *"Contract A (Facility Services AG): 1 indexation clause detected — `Kostenelementklausel`, LIK-linked, annual window, next notification deadline 14 Feb. 1 late-payment provision detected. No CHF amounts shown in the free scan."*
+1. **Minute 0:00–0:40 — Free Clause-Scan.** Drag up to 2 outgoing customer contracts onto the page. No signup wall. The confidence-gated extraction reads the clause text and reports: *"Contract A: 2 money-triggers detected. Next notification deadlines: 14 Feb and 28 Feb. No CHF amounts, calculation traces, or notice drafts shown in the free scan."*
 2. **Minute 0:40–1:20 — The trace exists.** On the paid tier, the **`Clause Calculation Trace`** renders: clause paragraph quoted → pinned `BFS` snapshot (series ID, release date, index values) → arithmetic as written → **CHF adjustment due** — e.g., *"Base CHF 41,650/quarter × 2.1% `LIK` delta × 80% contractual participation, cap 3% not binding → CHF 699.72/quarter, effective 1 Jan."* `[ILLUSTRATIVE EXAMPLE]` Every line cites the paragraph and the snapshot; your fiduciary can re-audit it in minutes.
 3. **Minute 1:20–2:00 — The letter exists.** One click → a formal adjustment-notice draft (DE/FR/IT/EN), addressed, citing the clause and the figures. **The user sends it.** Money protected before the trial ends.
 
