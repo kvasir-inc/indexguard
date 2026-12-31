@@ -51,7 +51,7 @@ Swiss B2B SMEs hold portfolios of long-term customer contracts (facility service
 **Market frame:** 629,975 KMU in Switzerland, of which 122,749 firms in the 5–99 FTE band `[UNVERIFIED — claim-level source pending]`. IndexGuard's serviceable segment (B2B service/maintenance/logistics/MSP/engineering SMEs with recurring customer contracts) is a subset of that band; SAM hypothesis ≈ CHF 22.5–27.5M/yr `[A]` — hypothesis, not evidence. The K1 pilot measures the buyer's contract portfolios before any of this is spent against.
 
 ### 2.5 Why now (2026–2027)
-1. **BFS publishes official indexation guidance** — the schema is standardized by the primary publisher itself.
+1. **BFS publishes general [indexation guidance](https://statistik.admin.ch/de/daten-statistiken-verstehen/erhebungen/lik/anwendungsempfehlungen)** — it accepts no responsibility for application, and contracting parties choose the index/method; it does not prescribe this product’s schema `[VERIFIED — limited to BFS role]`.
 2. **Multimodal LLM extraction made bespoke-clause parsing cheap** — the step that made per-contract review infeasible at SME price points.
 3. **2023–2026 inflation volatility** made escalation clauses both more common and more valuable to execute correctly.
 4. **The fiduciary channel** (12,772 NOGA-6920 firms `[UNVERIFIED — claim-level source pending]`) is under margin pressure and already hand-builds adjustment-notice work for clients.
@@ -142,27 +142,19 @@ Every monthly report is a **ranked list of contract revenue events**, not a dash
 
 **Stage 2 — First SMEs (M3–M9; account targets use FINANCIAL_MODEL §4).**
 - **Free Clause-Scan** as the SEO magnet: "Teuerungsklausel", "Indexierung Vertrag Muster", "Preisanpassungsklausel B2B", "Verzugszins berechnen" — no account required, 2 contracts, instant trigger count.
-- Fiduciary white-label referrals (10 offices × 10–40 SME clients each).
+- Fiduciary white-label referrals (cohort size and client-count hypotheses pending validation).
 - Swiss SME communities and Accountex-class content adjacency — content, never cold outreach.
 
 **Stage 3 — Scale hypotheses (M9–M24; targets use FINANCIAL_MODEL §4).**
-- **Quarterly Swiss B2B Escalation-Norms Index** (pseudonymized, category-level; anonymization unproven, `k ≥ 200`): every publication is a PR/SEO event that demonstrates the data asset and upsells Benchmark Pro.
+- **Quarterly Swiss B2B Escalation-Norms Index** (pseudonymized, category-level; anonymization unproven, `k ≥ 200`): a proposed PR/SEO and Benchmark-Pro hypothesis; no publication or conversion outcome is guaranteed.
 - Programmatic SEO pages per clause family/sector ("Indexierung in Facility-Service-Verträgen: was üblich ist").
-- Fiduciary channel compounding toward 40–60 offices by Month 24.
+- Fiduciary channel development (office targets are not canonicalized; see FINANCIAL_MODEL §4).
 
-**Explicitly banned:** cold outbound, paid-ad burn, demo-gating, enterprise RFPs, "book a call" walls. *(Named fast-follower threat under quarterly watch: ContractValor — the nearest Swiss feature-catch-up risk.)*
+**Explicitly banned:** cold outbound, paid-ad burn, demo-gating, enterprise RFPs, "book a call" walls. *(ContractValor remains a research lead for quarterly bounded review; threat ranking is unverified.)*
 
-### 5.4 Funnel math — **`[PRE-LAUNCH HYPOTHESIS — 0 live customers; K1/K2 test every conversion rate]`**
+### 5.4 Funnel math — hypotheses, not canonical targets
 
-| Stage | Mechanism | Target | Conversion assumption |
-|---|---|---|---|
-| Free Clause-Scan sessions | Programmatic SEO + Quarterly Index PR | 1,500/mo by M9 | 5–8% account creation |
-| Scan → paying (Radar) | Trigger count + window dates visible in scan | 30–40% | — |
-| Radar → Benchmark Pro | First ledger refresh + under-pricing scorecard | 15–35% by M15 (K3 gate at 15%) | — |
-| Fiduciary white-label | Pilot cohort referrals + Treuhand content | 40–60 offices by M24 | each 5–15 entities |
-| Blended CAC | CHF 95 | — | Simple LTV:CAC 45.91× → 65.52× → 85.20×; formula in FINANCIAL_MODEL §2 |
-
-The Quarterly Escalation-Norms Index is the flywheel's engine: every publication demonstrates the data asset publicly, earns press backlinks, and converts exactly the reader who just wondered what their own contracts say.
+Conversion rates, session volumes, and fiduciary-office targets are not canonicalized in FINANCIAL_MODEL.md. Use [SCOPE_DECISIONS.md §5](SCOPE_DECISIONS.md) for gates and [FINANCIAL_MODEL.md §4](FINANCIAL_MODEL.md) for the canonical account build. No numeric conversion or office target is approved here.
 
 ### 5.5 What we refuse to do (GTM discipline)
 No cold outbound, no paid-ad burn, no demo-gating, no enterprise RFPs, no "book a call" walls. If a channel requires a human salesperson, it is not our channel — that constraint killed `TarifKit` and parked `SchemeSignal` before this plan was written.

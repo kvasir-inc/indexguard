@@ -25,7 +25,7 @@ This is the single reference for the decisions propagated by #3. It does not val
 | MRR | Monthly recurring subscription revenue at a point in time; excludes one-off fees. | Metric definition; canonical hypotheses: [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) §3. |
 | ARR | MRR × 12 at a point in time; not revenue recognized during the year. | Metric definition; canonical hypotheses: [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) §3. |
 | Recognized revenue | Subscription revenue earned during a stated period, distinct from ARR and cash collected. | Metric definition; canonical hypotheses: [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) §3. |
-| Blended ARPU | Subscription revenue per paying account per month using the cohort and billing-mix formula to be documented in #4. | Formula and canonical hypotheses: [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) §2–§3. |
+| Blended ARPU | Independent planning assumption per paying account per month; **not derived from tier mix**. Quarterly interpolation inputs are listed separately. | Canonical hypotheses: [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) §1 and quarterly inputs in §4. |
 | Benchmark `n` | Intended to mean distinct independent peers in a disclosed cohort, not observation rows, clauses, or contracts. | Proposed privacy/statistics requirement; enforcement remains #8. |
 | `VERIFIED` | The exact limited claim was checked against a read source and is within that source’s support. | EVIDENCE_REGISTER rule. |
 | `UNVERIFIED` | External claim is not approved as an established fact. | EVIDENCE_REGISTER rule. |

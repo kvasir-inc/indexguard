@@ -1,9 +1,11 @@
 # Remediation Log
 
 - **Baseline:** `e041c60`
-- **Current increment:** #2 / AC1 rework after [review #6574881602](https://github.com/kvasir-inc/indexguard/pull/11#pullrequestreview-6574881602) and [review #6574994895](https://github.com/kvasir-inc/indexguard/pull/11#pullrequestreview-6574994895), plus #3 / AC4 canonical-scope remediation and [review #6575289858](https://github.com/kvasir-inc/indexguard/pull/13#pullrequestreview-6575289858), plus #4 / AC2 financial corrections and the [PO day-count decision](https://github.com/kvasir-inc/indexguard/issues/4#issuecomment-8258209641)
+- **Current increment:** #2 / AC1 rework after [review #6574881602](https://github.com/kvasir-inc/indexguard/pull/11#pullrequestreview-6574881602) and [review #6574994895](https://github.com/kvasir-inc/indexguard/pull/11#pullrequestreview-6574994895), plus #3 / AC4 canonical-scope remediation and [review #6575289858](https://github.com/kvasir-inc/indexguard/pull/13#pullrequestreview-6575289858), plus #4 / AC2 financial corrections and the [PO day-count decision](https://github.com/kvasir-inc/indexguard/issues/4#issuecomment-8258209641), plus [review #6575865229](https://github.com/kvasir-inc/indexguard/pull/14#pullrequestreview-6575865229)
 - **PO decisions:** recorded on [issue #2](https://github.com/kvasir-inc/indexguard/issues/2#issuecomment-8256230120) and in the issue body
 - **Canonical scope:** [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md)
+- **Canonical financial model:** [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md)
+- **Independent recomputation:** [FINANCIAL_RECOMPUTATION.md](FINANCIAL_RECOMPUTATION.md)
 
 ## PO-Approved Dispositions
 
@@ -50,15 +52,16 @@ The filenames below are **audit mapping only**. They are not evidence links, and
 
 | AC2 finding | Canonical correction and evidence | Superseded alternative / pending work |
 |---|---|---|
-| SLI and BFS role | REG-022 and REG-006 use official BFS pages; REG-056 propagates LIK/EPI/PPI/BAUPREISINDEX with SLI documented but not enabled. | “Spezialhandelsindex” and “BFS prescribes the schema” rejected; other series metadata remains #4/#9. |
+| SLI and BFS role | REG-022 and REG-006 use official BFS pages; REG-056 propagates LIK/EPI/PPI/BAUPREISINDEX with SLI documented but not enabled. BUSINESS_PLAN §2.5 now uses the same limited BFS-role wording as README and §2.2. | “Spezialhandelsindex”, “BFS prescribes the schema”, and “standardized by the primary publisher” rejected; other series metadata remains #4/#9. |
 | Default-interest example | REG-062 records the PO decision to retain 120 days: days/360 = CHF 800.00 and actual/365 = CHF 789.04; VALUE_PROPOSITION and FINANCIAL_MODEL aligned. | Earlier CHF 794 and AC-typo CHF 657.53 rejected; CHF 657.53 maps to 100 days. Legal rate/applicability remains #5. |
 | LTV annualization | REG-060–REG-061 use monthly ARPU × 12 × margin / churn; CAC = CHF 95. | CHF 400/700 LTV and 4.3×/7.3× LTV:CAC rejected; canonical simple ratios are 45.91×/65.52×/85.20×. |
+| Blended ARPU definition | REG-055 and SCOPE_DECISIONS.md §1 define blended ARPU as an independent assumption per paying account/month, not a tier-mix formula; quarterly interpolation inputs are in FINANCIAL_MODEL §4. | Cohort/billing-mix formula promise rejected. |
 | Fee and margin bases | REG-060–REG-061 recompute Checkout/invoice fees and use annual price / 12 for annual and invoice margins. | Undiscounted monthly-price denominators and earlier Pro/Fiduciary fee values rejected; official fee terms remain #5. |
 | Quarterly revenue build | REG-060–REG-061 use average opening/closing accounts × 3 × quarterly ARPU. | Y2 CHF 130,000 and Y3 CHF 240,000 rejected; canonical totals are CHF 145,114.50 and CHF 247,909.50. |
 | Canonical figure set | REG-060 makes FINANCIAL_MODEL.md canonical; README, BUSINESS_PLAN, MARKET_POTENTIAL, VALUE_PROPOSITION, and SCOPE_DECISIONS link to it. | Conflicting prevalence, account, ARPU, ARR/revenue, profit, churn, CAC/LTV, and bootstrap values removed rather than footnoted. |
-| Market ratios | REG-061 recomputes band sum 122,749 (5–99 FTE), micro share 90.09%, TAM CHF 153,436,250, SAM CHF 22.5–27.5M, and fiduciary multipliers 102,176–191,580 / 40,800–76,500. | Exact 5–100 label, 89.8% micro share, ~CHF 150M TAM, CHF 20–40M SAM, and 40k–190k mixed multiplier rejected; source counts remain UNVERIFIED. |
+| Market ratios | REG-061 recomputes band sum 122,749 (5–99 FTE), micro share 90.091035358…% (display 90.09%), TAM CHF 153,436,250, SAM CHF 22.5–27.5M, and fiduciary multipliers 102,176–191,580 / 40,800–76,500. | Exact 5–100 label, 89.8% micro share, full-precision typo 90.0930…%, ~CHF 150M TAM, CHF 20–40M SAM, and 40k–190k mixed multiplier rejected; source counts remain UNVERIFIED. |
 | Bootstrap and overhead | REG-060–REG-061 sum bootstrap to CHF 4,045 and derive monthly overhead equivalents/residuals. | CHF 3,795 and all <CHF 3,800/<CHF 3,500 claims rejected; unallocated overhead remains a derived hypothesis, not a vendor quote. |
-| Independent recomputation | REG-061 records full-precision formulas and identity checks for quarterly sums, MRR/ARR, COGS, profit, net, fees, break-even, market ratios, and bootstrap. | Arithmetic verification does not validate assumptions, BSV/Paddle terms, prevalence, or market demand. |
+| Independent recomputation | REG-061 records full-precision formulas and identity checks for quarterly sums, MRR/ARR, COGS, profit, net, fees, break-even, market ratios, and bootstrap; micro-share full precision corrected to 90.091035358…% and identities rerun. | Arithmetic verification does not validate assumptions, BSV/Paddle terms, prevalence, or market demand. |
 
 ## AC4 / #3 Dispositions
 
@@ -67,7 +70,7 @@ The filenames below are **audit mapping only**. They are not evidence links, and
 | Free Clause-Scan CHF contradiction | D-01 in [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md): trigger count and window dates only, no CHF, traces, drafts, or family/index metadata; BUSINESS_PLAN, FINANCIAL_MODEL, and VALUE_PROPOSITION corrected. | CHF teaser, detected-trigger-CHF upgrade copy, and free-scan family/index metadata rejected. |
 | Retention contradiction | [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md) §3 is the single retention table; TECHNICAL_ARCHITECTURE, README, BUSINESS_PLAN, MARKET_POTENTIAL, and VALUE_PROPOSITION aligned. | Raw vault by default and raw refused-file retention rejected; exact periods remain proposed for #8. |
 | Money-trigger scope | [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md) §1 defines four families and actionable triggers; unsupported entitlement claims removed or marked out of scope. | Volume/minimum-offtake/standby/mobilization evaluators deferred. |
-| Timeline and roadmap | [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md) §5 is the single reference: K1 M1/Day 30, pilot M2–M3/Day 90, K2 M6/Day 180, K3 M15, K4 standing, and later projection checkpoints. BUSINESS_PLAN Stage 0/1 and FINANCIAL_MODEL Phase 0/1 aligned. | Engineering before K1, numeric launch targets outside #4, fixed ledger-unlock dates, and margin as a silent K4 addition rejected; margin watch is separate in FINANCIAL_MODEL §1 and §5. |
+| Timeline and roadmap | [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md) §5 is the single reference: K1 M1/Day 30, pilot M2–M3/Day 90, K2 M6/Day 180, K3 M15, K4 standing, and later projection checkpoints. BUSINESS_PLAN Stage 0/1 and FINANCIAL_MODEL Phase 0/1 aligned; residual office/funnel targets removed. Blended ARPU is an independent assumption, not a tier-mix formula. | Engineering before K1, noncanonical office/funnel targets, fixed ledger-unlock dates, and margin as a silent K4 addition rejected; margin watch is separate in FINANCIAL_MODEL §1 and §5. |
 | Sibling overlap/reuse/workload | [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md) §4 records same buyer universe and current root evidence: seven Markdown files plus docs-ci.yml. REG-018 and REG-059 updated. | Zero overlap, documentation-only claim, proven 40% reuse, and non-overlapping peaks rejected. |
 | Mermaid semantics | [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md) §6; TECHNICAL_ARCHITECTURE and README system diagram now have Yes/No lease branches, family-specific routes, SnapshotStore → Engine reads, and explicit opt-in + completed evaluation before ledger projection. | Unlabeled conditional, broadcast evaluator, reversed snapshot, and consent-free projection edges rejected. |
 | Index-series terminology | [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md) §2 and README SeriesSync use LIK/EPI/PPI/BAUPREISINDEX; MARKET_POTENTIAL and REG-036 now include the proposed unverified BAUPREISINDEX entry. SLI is documented as Swiss Wage Index but not enabled. | Enabling SLI without metadata and clause-demand review deferred. |
@@ -76,13 +79,13 @@ The filenames below are **audit mapping only**. They are not evidence links, and
 
 - `git diff --check`: passed.
 - Tracked Markdown files checked: **11**.
-- Relative Markdown links checked: **138**, with **0 missing targets**.
+- Relative Markdown links checked: **142**, with **0 missing targets**.
 - Code-fence markers checked: **10**, balanced.
 - Legacy evidence-label lines: **0**.
 - Original dead-file references outside this intentional mapping table: **0**.
 - Evidence-register structure: **62 unique IDs**, no gaps, expected table columns, and explicit coverage for all seven documents plus SCOPE_DECISIONS.md, FINANCIAL_MODEL.md, and FINANCIAL_RECOMPUTATION.md.
 - Official BFS guidance and SLI URLs: HTTP 200; relevant text read on 2026-12-31.
-- AC4/#3 CI result: see the **documentation** check on PR #13 and its run evidence; earlier AC1 evidence remains on PR #11/#12. This log intentionally does not duplicate a mutable SHA or run state.
+- AC2/#4 CI result: see the **documentation** check on [PR #14](https://github.com/kvasir-inc/indexguard/pull/14/checks) for current-head evidence; AC4/#3 evidence remains on PR #13 and AC1 evidence on PR #11/#12. This log intentionally does not duplicate a mutable SHA or run state.
 - External URL/content verification and semantic Mermaid review remain pending under #10; minimal CI checks whitespace, relative links, and fence balance only.
 
 ## Explicitly Not Done

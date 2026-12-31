@@ -120,7 +120,7 @@ Using `gross profit = revenue × 0.89`, `pre-tax = gross profit − overhead`, a
 
 - Listed size-band sum: `63,988 + 33,667 + 18,951 + 6,143 = 122,749` firms; the canonical label is therefore **5–99 FTE**, not an exact 5–100 band.
 - KMU share: `629,975 / 631,801 × 100 = 99.7111…%` → **99.71%**.
-- Micro-enterprise share: `567,551 / 629,975 × 100 = 90.0930…%` → **90.09%**, superseding 89.8%.
+- Micro-enterprise share: `567,551 / 629,975 × 100 = 90.091035358…%` → **90.09%**, superseding 89.8%.
 - TAM arithmetic: `122,749 × 1,250 = CHF 153,436,250` (approximately CHF 153.44M).
 - SAM arithmetic: `18,000 × 1,250 = CHF 22.5M`; `22,000 × 1,250 = CHF 27.5M`.
 - Full NOGA-estimate multiplier: `12,772 × 8 = 102,176`; `12,772 × 15 = 191,580` relationships.
