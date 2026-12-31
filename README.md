@@ -5,6 +5,8 @@
 
 `kvasir-inc/indexguard` · Web + Mobile PWA · 🇨🇭 Swiss-hosted · revDSG/nFADP-aligned · 100% calculation software (user sends every notice)
 
+> **Evidence status:** the [Evidence Register](EVIDENCE_REGISTER.md) currently covers this README only. External claims not explicitly marked `VERIFIED` there are unverified and must not be used as factual marketing claims. See the [Remediation Log](REMEDIATION_LOG.md) for completed and pending work under #2.
+
 ---
 
 ## ⚠️ Scope Firewall — What IndexGuard Will Never Touch
@@ -28,7 +30,7 @@ The revenue-side mirror of spend leakage: outgoing customer contracts (facility 
 - **Un-invoiced entitlements** — volume-bonus tiers, minimum-offtake make-whole payments, standby/mobilization fees.
 - **Late-payment interest** — statutory default interest per `OR Art. 104 Abs. 1` (5% p.a.) accrues as a documented, claimable asset, but is almost never computed and asserted.
 
-Meanwhile the supply side is structurally gapped `[E: live competitor sweeps, Dec 2026]`: indexation math is ERP-embedded only (`Handyman`, `index4cloud` for SAP); deadline-reminder CLM tools stop at reminders; the deterministic official-series CHF computation and the cross-SME escalation-norms benchmark are unowned for the vendor-neutral Swiss SME. The state itself prescribes the schema: **`BFS` publishes the *Anwendungsempfehlungen zur Indexierung* — which series, start index, frequency, thresholds — exactly the clause schema this product encodes** `[E-PRIMARY: bfs.admin.ch]`.
+Meanwhile the supply side is a **competitive hypothesis**, not a verified absence claim `[UNVERIFIED — bounded competitor-search protocol pending]`. `BFS` publishes general [*Anwendungsempfehlungen zur Indexierung*](https://statistik.admin.ch/de/daten-statistiken-verstehen/erhebungen/lik/anwendungsempfehlungen); it does not approve contract clauses or prescribe this product's schema. BFS accepts no responsibility for application, and the contracting parties choose the index and indexation method `[E-PRIMARY: official BFS guidance, accessed 2026-12-31]`.
 
 ## The Solution: Four Pillars
 
@@ -139,12 +141,11 @@ flowchart LR
     Retain -.->|"Monthly LIK Cycle and Rolling Notice Windows"| Upload
 ```
 
-## Why Incumbents & AI Wrappers Can't Copy This
+## Competitive Hypotheses to Verify
 
-1. **The calculator is CHF 0; the corpus is not.** `Flenio.ch` (Oct 2026) ships a free browser `Preisanpassung` calculator doing the core `LIK` arithmetic `[E: flenio.ch]`. The math is commodity. What nobody has: portfolio ingestion → structured trigger schema, version-pinned official-series sync, the pre-notice-window radar, and the cross-SME escalation-norms ledger. Positioning law: **never sell "the calculator."**
-2. **Reminder CLM tools stop at reminders.** `ContractValor` (Swiss) reminds 90/60/30 days before index deadlines; `fynk`, `Fiscanto` (€3/mo), `vertragsmanagement.io` (€49/mo) flag and explain clauses. **None computes the CHF adjustment against a pinned official series, none drafts the notice, none holds a Swiss escalation-norms benchmark** `[E: live sweeps, Dec 2026]`.
-3. **ERP vendors are structurally locked.** `Handyman` and `index4cloud` require their ERP; bexio/Abacus monetize bookkeeping, not contract economics — they won't build contract-clause intelligence.
-4. **The corpus is the moat; liability-grade discipline is the defense.** A fiduciary with ChatGPT can compute one escalation once — nobody can synthesize an anonymized longitudinal Swiss escalation-norms corpus without an opted-in customer base. And competitors whose tools "rate" or "interpret" clauses inherit OR 394/398 exposure that this design refuses: ambiguity → `Verify Yourself`, every output cited to the clause paragraph and the pinned `BFS` snapshot.
+The current dossier hypothesizes that differentiation comes from portfolio ingestion, pinned official-series snapshots, the deadline radar, and an opt-in benchmark corpus—not from arithmetic alone. Competitor features, pricing, and capability-absence claims are **unverified** until a bounded search protocol and claim-level official vendor sources are recorded in the [Evidence Register](EVIDENCE_REGISTER.md).
+
+Flenio, ContractValor, fynk, Fiscanto, vertragsmanagement.io, ERP vendors, and generic LLM wrappers must not be described as lacking capabilities without that evidence. "Never sell the calculator" remains a positioning rule, not a verified competitor finding.
 
 ## Canonical Pricing & Unit Economics `[PRE-LAUNCH HYPOTHESIS]`
 
@@ -157,7 +158,7 @@ flowchart LR
 
 | Metric | Value |
 |---|---|
-| Gross margin | **~91–93%** `[PRE-LAUNCH HYPOTHESIS — deterministic engine + free public series + Paddle MoR ~5%]` |
+| Gross margin | **~91–93%** `[PRE-LAUNCH HYPOTHESIS — Paddle fee and cost inputs unverified]` |
 | Blended ARPU | ~CHF 108 → 126/mo (Y1→Y3, Pro mix 15%→35%) `[PRE-LAUNCH HYPOTHESIS]` |
 | Blended CAC | **~CHF 95** `[PRE-LAUNCH HYPOTHESIS]` — SEO ("Teuerungsklausel", "Indexierung Vertrag Muster") + *Treuhand* white-label referrals; LTV:CAC ≈ 4.3× (Y1) → ~7.3× (Y3, LTV ≈ CHF 700) `[PRE-LAUNCH HYPOTHESIS]` |
 | Churn | Y1 ~26%/yr → **~17%** once the Benchmark Pro ledger lands (the asset appreciates; switching cost grows) `[PRE-LAUNCH HYPOTHESIS]` |
@@ -166,8 +167,8 @@ flowchart LR
 
 ## Market Opportunity
 
-- **Beachhead:** Swiss B2B service, maintenance, IT/MSP, cleaning/security, engineering, industrial-supply and logistics SMEs with CHF 0.5–10M annual contract revenue and 10–200 active customer contracts `[PRE-LAUNCH HYPOTHESIS — clause prevalence unproven, gated on K1]`; plus **12,772 `NOGA-6920` fiduciary firms** `[E: BFS STATENT 2024]` as the white-label multiplier.
-- **Value equation:** one 2% escalation on a single CHF 500k/yr contract = **CHF 10,000/yr — compounding annually** `[ILLUSTRATIVE EXAMPLE]`. Pay CHF 79/mo → recover/protect CHF 800–15,000/yr `[ILLUSTRATIVE EXAMPLE — per-contract outcomes are computed from the customer's own clauses, not guaranteed]`. Demand corroboration: the Accountex guide "Preisindexierung in B2B-Verträgen" (Jul 2026) recommends exactly a 60–90-day pre-deadline calendar, and PBL Partners "Index alarm" (Dec 2026) documents the concept internationally `[E]`.
+- **Beachhead:** Swiss B2B service, maintenance, IT/MSP, cleaning/security, engineering, industrial-supply and logistics SMEs with CHF 0.5–10M annual contract revenue and 10–200 active customer contracts `[PRE-LAUNCH HYPOTHESIS — clause prevalence unproven, gated on K1]`; plus **12,772 `NOGA-6920` fiduciary firms** `[UNVERIFIED — STATENT table/cell pending]` as the white-label multiplier.
+- **Value equation:** one 2% escalation on a single CHF 500k/yr contract = **CHF 10,000/yr — compounding annually** `[ILLUSTRATIVE EXAMPLE]`. Pay CHF 79/mo → recover/protect CHF 800–15,000/yr `[ILLUSTRATIVE EXAMPLE — per-contract outcomes are computed from the customer's own clauses, not guaranteed]`. Demand corroboration: the Accountex guide "Preisindexierung in B2B-Verträgen" (Jul 2026) and PBL Partners "Index alarm" (Dec 2026) are **unverified pending article-level sources** `[UNVERIFIED]`.
 - Full analysis: [`MARKET_POTENTIAL.md`](MARKET_POTENTIAL.md) · Unit math: [`FINANCIAL_MODEL.md`](FINANCIAL_MODEL.md)
 
 ## 5-Specialist Consensus Scorecard (Wargame, Rounds 1–5B, 45+ candidates → 2)
@@ -175,8 +176,8 @@ flowchart LR
 | Specialist | Score /135 | Note |
 |---|---:|---|
 | **Innovator** | **94.8** | Compounding pain + ledger moat; conceded own candidate (Kill #15) on primary evidence |
-| Market Analyst | 93.0 | Verified-empty deterministic wedge; Flenio free-calculator floor honestly priced in |
-| IT Architect | 92.5 | Deterministic core on Winner-#1 rails; snapshot-pinned series store |
+| Market Analyst | 93.0 | Competitive-whitespace hypothesis; competitor evidence remains unverified |
+| IT Architect | 92.5 | Proposed deterministic core; sibling code reuse remains unverified |
 | Business Analyst | 89.75 | Lease hard-stop + macro-wall support design mandated |
 | Finance Expert | 82.5 | K1 prevalence gate priced as the dominant risk |
 | **Consensus Mean** | **90.5 / 135.0 (67.0%)** | **5/5 unanimous — an internal rubric score, not customer validation** |
@@ -229,12 +230,14 @@ Real-estate leases (*Miet-/Pachtverträge*) follow a special statutory regime (`
 |---|---|
 | [`README.md`](README.md) | This page — executive overview & Mermaid architecture/process schemas |
 | [`BUSINESS_PLAN.md`](BUSINESS_PLAN.md) | Strategy, GTM, roadmap, risks, kill gates |
-| [`VALUE_PROPOSITION.md`](VALUE_PROPOSITION.md) | Dual Value Proposition Canvas (SME + *Treuhänder*), Web + Mobile PWA deadline UX, honest competitive distinction |
-| [`MARKET_POTENTIAL.md`](MARKET_POTENTIAL.md) | TAM/SAM/SOM, competitive teardown, demand evidence |
+| [`VALUE_PROPOSITION.md`](VALUE_PROPOSITION.md) | Dual Value Proposition Canvas (SME + *Treuhänder*), Web + Mobile PWA deadline UX, competitive hypotheses |
+| [`MARKET_POTENTIAL.md`](MARKET_POTENTIAL.md) | TAM/SAM/SOM hypotheses and competitive claims pending source verification |
+| [`EVIDENCE_REGISTER.md`](EVIDENCE_REGISTER.md) | Claim-level evidence status; currently covers README only |
+| [`REMEDIATION_LOG.md`](REMEDIATION_LOG.md) | Completed corrections and explicit pending work |
 | [`TECHNICAL_ARCHITECTURE.md`](TECHNICAL_ARCHITECTURE.md) | Ingestion, deterministic engine, snapshot pinning, agent fleet, Swiss hosting |
 | [`FINANCIAL_MODEL.md`](FINANCIAL_MODEL.md) | Pricing, unit economics, 3-year projections, sensitivity |
 | [`WARGAMING_CONSENSUS.md`](WARGAMING_CONSENSUS.md) | The 5-round adversarial record, the 15 kills, and the 5/5 consensus decision |
 
-**Sibling winner:** [`kvasir-inc/flusswaechter`](https://github.com/kvasir-inc/flusswaechter) — Winner #1, the spend-side mirror (outgoing vendor spend vs. this product's incoming customer contract revenue). Same buyer universe, same ingestion pattern, same *Treuhänder* white-label multiplier, counter-cyclical workload, zero keyword or data overlap.
+**Sibling project:** [`kvasir-inc/flusswaechter`](https://github.com/kvasir-inc/flusswaechter) — the proposed spend-side mirror (outgoing vendor spend vs. this product's incoming customer contract revenue). Both target the same buyer universe. Its repository currently contains documentation only, so code reuse, counter-cyclical workload, and keyword/data separation remain unverified.
 
 *IndexGuard · kvasir-inc · Zurich, Switzerland · contact: see repo maintainer*
