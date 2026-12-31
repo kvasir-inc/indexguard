@@ -8,7 +8,7 @@ This document is the deep-dive Value Proposition for the two buyers IndexGuard i
 
 ---
 
-> **Evidence status:** External claims in this document are **UNVERIFIED** unless the [Evidence Register](EVIDENCE_REGISTER.md) explicitly marks the exact claim `VERIFIED`. Competitor-absence statements are hypotheses pending a bounded search protocol. Internal artifacts referenced by the original dossier are provenance gaps, not available evidence. See the [Remediation Log](REMEDIATION_LOG.md).
+> **Evidence status:** External claims in this document are **UNVERIFIED** unless the [Evidence Register](EVIDENCE_REGISTER.md) explicitly marks the exact claim `VERIFIED`. Competitor-absence statements are hypotheses pending a bounded search protocol. Internal artifacts referenced by the original dossier are provenance gaps, not available evidence. See the [Remediation Log](REMEDIATION_LOG.md) and the canonical [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md).
 
 
 ## 1. Persona A — The Swiss B2B SME Owner / Commercial Lead (5–100 FTE)
@@ -17,7 +17,7 @@ This document is the deep-dive Value Proposition for the two buyers IndexGuard i
 
 - Facility-services, cleaning/security, IT/MSP, maintenance, engineering, industrial-supply, or logistics firms — GmbH/AG with 5–100 FTE, CHF 0.5–10M annual contract revenue, 10–200 active outgoing customer contracts `[PRE-LAUNCH HYPOTHESIS — segment sizing; to be validated in the K1 corpus pilot]`.
 - Switzerland counts **629,975 KMU (1–249 FTE)**; **567,551 are micro-enterprises (<10 FTE) — 89.8% of all firms** `[UNVERIFIED — claim-level source pending]`. There is no revenue-operations department; there is the owner, a dispatcher, or the *Treuhänder* — and the contract archive is a folder of PDFs with hand-written margin notes.
-- Their contracts contain **escalation/indexation clauses, notice windows, volume tiers, standby fees, and unclaimed late-payment interest** — contractual money-triggers that are systematically computed late, notified late, or never executed `[PRE-LAUNCH HYPOTHESIS — prevalence unmeasured; this is exactly what K1 tests]`.
+- Their contracts may contain **escalation/indexation clauses, notice windows, and unclaimed late-payment interest** within the four proposed families. Volume tiers, standby fees, and other entitlements are outside the current scope. Prevalence is unmeasured and would be tested by the proposed K1 pilot `[PRE-LAUNCH HYPOTHESIS]`.
 
 ### 1.2 Jobs-to-be-done, pains, gains
 
@@ -102,7 +102,7 @@ The difference is not reading contracts. It is **turning contractual entitlement
 
 1. **Deadline-first, dashboard-last.** The home surface is the rolling 60–90-day radar — a dated list of triggers with computed CHF amounts — not an analytics dashboard. The user opens the app to *act*, not to browse.
 2. **One tap from alert to sendable draft.** Push → trace → draft → user's own outbox. No in-app messaging, no "we'll notify your customer for you" — the sending act stays with the user by design (`0` UPL, `0` FINMA, `0` `SchKG` dunning).
-3. **The `BFS` release is the heartbeat.** Every official `LIK/EPI/SLI` release re-computes every affected trigger against pinned snapshots; the radar refreshes without user action. A month with "no triggers due" is the product working, not churn risk.
+3. **The `BFS` release is the heartbeat.** Every official `LIK/EPI/PPI/BAUPREISINDEX` release re-computes every affected trigger against pinned snapshots; the radar refreshes without user action. A month with "no triggers due" is the product working, not churn risk.
 4. **Refusal is a feature, not an error state.** `Verify Yourself — Not Computed` renders as a calm, explained state with fiduciary referral — never as a guessed number with a warning label.
 
 ---
@@ -116,7 +116,7 @@ The difference is not reading contracts. It is **turning contractual entitlement
 | **Indexation/escalation clause executed on time** | CHF 500k/yr maintenance contract, 2% `LIK`-linked escalation, executed annually instead of missed → **CHF 10,000/yr**, compounding for the contract's remaining life `[ILLUSTRATIVE EXAMPLE]` | **CHF 10,000+/yr** |
 | **Renewal under-pricing corrected** (Benchmark Pro) | Ledger shows the contract escalates below the peer median band (`n=` shown) → renegotiation dossier before renewal | CHF 2,000–8,000/yr `[ILLUSTRATIVE EXAMPLE]` |
 | **Late-payment interest asserted** | Documented overdue amount CHF 48,000, 120 days → statutory default interest per `OR Art. 104 Abs. 1` at 5% p.a. ≈ **CHF 794**, reported as arithmetic on the documented facts | episodic, recurring across the book |
-| **Un-invoiced entitlements surfaced** | Minimum-offtake make-whole / standby / mobilization fee detected in the clause schema and invoiced | CHF 500–3,000/yr `[ILLUSTRATIVE EXAMPLE]` |
+| **Out-of-scope entitlements** | Volume-bonus / minimum-offtake / standby / mobilization fees are not represented by the four families | Not computed; no CHF figure or draft |
 | **Avoided void action** | A bespoke clause the owner *would* have enforced by gut feeling grades `Verify Yourself — Not Computed` → no legally false notice is sent | unquantified downside avoided |
 
 **Blended:** CHF 800–15,000/yr recovered or protected against CHF 948–1,788/yr paid — a first-year return the customer verifies against their own contracts within 30 days of onboarding `[ILLUSTRATIVE EXAMPLE]`. And the asymmetry that defines the retention mechanic: **a missed escalation compounds every year the contract runs** — the pain grows if unaddressed, a proposed revenue-side analogue of the sibling spend-side hypothesis.
@@ -146,7 +146,7 @@ Official vendor sources and a bounded search protocol must be checked under #5 b
 The ledger is the moat, and moats can be faked into oblivion. Published product law:
 
 1. **Opt-in only.** Benchmark participation is separate explicit consent; a Radar customer never feeds the ledger by default.
-2. **Anonymization at the boundary.** Clause terms are normalized (sector/size/language-region buckets) before touching the corpus; no counterparty, client, or fiduciary is identifiable in any output.
+2. **Pseudonymization at the boundary; anonymization is not claimed.** Clause terms are normalized (sector/size/language-region buckets) before touching the corpus; re-identification controls remain #8.
 3. **Two suppression floors.** Subscriber-facing named benchmarks require **k ≥ 50** normalized observations; the public category-level index requires **k ≥ 200** per cell. Below the floor: *"not yet enough peer data"* — honesty as a feature.
 4. **Explicit `n=` and methodology on every claim.** Median, p25–p75 band, normalization basis, and observation vintage are printed with every figure (`UWG Art. 3 Abs. 1 lit. e` discipline; `BGE 132 III 414` comparative-publication guardrails: neutral statistical phrasing, no "vendor X under-indexes" accusations, no self-favoring in any published index).
 5. **Seeding without synthetic data.** The corpus pilot seeds the first cells; empty categories stay empty until real data exists.
@@ -209,7 +209,7 @@ Your fiduciary books revenue correctly — and never asks whether the escalation
 Every extraction carries a confidence score and a visible gate at 0.93; below it, nothing is computed. Above it, the trace quotes the clause text so you (or your fiduciary) can verify the reading in seconds — and a wrong reading surfaces at the trace level, not in a letter you already sent.
 
 **"Do you become a party to my customer relationship?"**
-No. We never contact your customers, never send anything, never hold funds. Every notice is drafted for you and sent by you; the ledger holds anonymized clause terms, never counterparties.
+No. We never contact your customers, never send anything, never hold funds. Every notice is drafted for you and sent by you; the ledger holds pseudonymized clause terms; anonymization is unproven, never counterparties.
 
 **"What does this cost my fiduciary relationship?"**
 Nothing — it strengthens it. The fiduciary tier white-labels the output so your *Treuhänder* presents the Contract Revenue Review under their own brand.
@@ -231,4 +231,4 @@ Nothing — it strengthens it. The fiduciary tier white-labels the output so you
 
 [README](README.md) · [Business Plan](BUSINESS_PLAN.md) · [Market Potential](MARKET_POTENTIAL.md) · [Technical Architecture](TECHNICAL_ARCHITECTURE.md) · [Financial Model](FINANCIAL_MODEL.md) · [Wargaming & Consensus](WARGAMING_CONSENSUS.md)
 
-**Sibling project:** [`kvasir-inc/flusswaechter`](https://github.com/kvasir-inc/flusswaechter) — a spend-side proposal. Both target the same Swiss SME buyer universe. Its repository currently contains documentation only, so code reuse, counter-cyclical workload, and audience overlap remain unverified.
+**Sibling project:** [`kvasir-inc/flusswaechter`](https://github.com/kvasir-inc/flusswaechter) — a spend-side proposal. Both target the same Swiss SME buyer universe. Its repository currently contains documentation and CI automation, but no shared application modules are evidenced, so code reuse, counter-cyclical workload, and audience overlap remain unverified.

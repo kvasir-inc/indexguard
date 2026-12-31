@@ -6,7 +6,7 @@ Owner: IT Architect · Status: Draft — evidence remediation in progress (inter
 
 ---
 
-> **Evidence status:** External claims in this document are **UNVERIFIED** unless the [Evidence Register](EVIDENCE_REGISTER.md) explicitly marks the exact claim `VERIFIED`. Competitor-absence statements are hypotheses pending a bounded search protocol. Internal artifacts referenced by the original dossier are provenance gaps, not available evidence. See the [Remediation Log](REMEDIATION_LOG.md).
+> **Evidence status:** External claims in this document are **UNVERIFIED** unless the [Evidence Register](EVIDENCE_REGISTER.md) explicitly marks the exact claim `VERIFIED`. Competitor-absence statements are hypotheses pending a bounded search protocol. Internal artifacts referenced by the original dossier are provenance gaps, not available evidence. See the [Remediation Log](REMEDIATION_LOG.md) and the canonical [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md).
 
 
 ## 1. Architectural Philosophy
@@ -14,7 +14,7 @@ Owner: IT Architect · Status: Draft — evidence remediation in progress (inter
 1. **Determinism-first core, closed by construction.** Indexation math, threshold/collar arithmetic, step schedules, `OR Art. 104 Abs. 1` default-interest accrual (5% p.a., arithmetic only) and deadline math are pure, semver-versioned functions (`clause_engine@x.y.z`) over validated schema objects. Same contract + same `BFS` snapshot ⇒ byte-identical `Clause Calculation Trace`. The engine **computes what the clause text says — it never interprets** what the parties "probably meant." Interpretation questions are routed to the proposed macro wall (§4.3); no operating-time or liability reduction is claimed from unavailable wargame evidence.
 2. **Closed 4-family clause whitelist (zero bespoke interpretation).** Swiss B2B escalation clauses resolve into exactly four schema families (§3): `PURE_INDEX` (*reine Indexklausel*), `COST_BASKET` (*Spannungs-/Kostenelementklausel*), `STEP_OR_RESERVATION` (*Staffel-/Preisvorbehalt*), `DEFAULT_INTEREST_AND_WINDOW` (*Verzugszins + Fristen*). Anything outside the whitelist is not "handled worse" — it is **refused by schema**. There is no free-form formula interpreter, no regex clause-grammar growth path, no "compute as written" fallback.
 3. **Two hard intake firewalls (product-enforced, not policy-enforced).** Firewall #1 auto-detects and declines residential/commercial real-estate leases (`Miet-/Pachtvertrag`): under `OR Art. 269b/269d` + `VMWG Arts. 16–19` an index clause is valid only if the lease runs ≥ 5 years **and** the index is exactly the LIK; non-index *Teuerungsausgleich* is capped at 40% of the LIK increase; every rent adjustment must use the cantonally approved official form or it is **void (nichtig)**; missed adjustments are not recoverable retroactively (`BGE 110 II 494`). "Arithmetic as written" is actively **legally false** in this domain — so leases never reach the engine. Firewall #2 is the confidence gate (§4.2).
-4. **The moat is the pinned snapshot ledger + the escalation-norms corpus, not the parser.** PDF ingestion and LIK arithmetic are commoditized (Flenio free calculator, ContractValor reminders, Fiscanto €3/mo pilot). The defensible assets are (a) the **version-pinned `BFS` snapshot ledger** — every computation is reproducible against the exact series ID, base year, release date and index value used, with no live-API dependency for historical correctness — and (b) the **cross-SME anonymized Swiss escalation-norms ledger** (`k ≥ 50` subscriber gate, `k ≥ 200` public category gate), which compounds with every onboarded contract portfolio.
+4. **The moat is the pinned snapshot ledger + the escalation-norms corpus, not the parser.** PDF ingestion and LIK arithmetic are commoditized (Flenio free calculator, ContractValor reminders, Fiscanto €3/mo pilot). The defensible assets are (a) the **version-pinned `BFS` snapshot ledger** — every computation is reproducible against the exact series ID, base year, release date and index value used, with no live-API dependency for historical correctness — and (b) the **cross-SME opt-in pseudonymized Swiss escalation-norms ledger (anonymization unproven)** (`k ≥ 50` subscriber gate, `k ≥ 200` public category gate), which compounds with every onboarded contract portfolio.
 5. **Zero legal assurance, zero dispatch, zero custody.** The product drafts adjustment notices the **user sends themselves**; it never asserts clause validity, never uses *"rechtssicher"*, *"Seal"*, *"AI-Proof"*, *"guaranteed claim"* vocabulary (enforced by a CI vocabulary linter, §11), and runs no `SchKG` dunning. Liability boundary: calculation software + factual `Clause Calculation Trace`, per the BGH 9.9.2021 generator precedent and the Jusletter 2020 analysis (no federal RDG in CH).
 
 ---
@@ -53,7 +53,7 @@ flowchart TB
         E1["Daily Cloud Run Job:\nofficial BFS opendata / STAT-TAB sync\n(LIK, EPI/PPI, Baupreisindex;\nofficial chaining tables)"]
         E2["bfs_index_snapshot rows:\nseries ID, base year, release date,\nvalue, payload sha256"]
     end
-    subgraph LEDGER["Escalation-Norms Ledger (k-gated, anonymized)"]
+    subgraph LEDGER["Escalation-Norms Ledger (k-gated, pseudonymized; anonymization unproven)"]
         F1["One-way projection job\n(HMAC pseudonym, generalization)"]
         F2["escalation_norm_mv:\nk 50 or more = subscriber tier;\nk 200 or more = public category index"]
     end
@@ -67,23 +67,23 @@ flowchart TB
     A2 --> B1
     A3 --> B1
     B1 --> B2
-    B2 --> B3
-    B2 --> C1
+    B2 -->|Yes| B3
+    B2 -->|No| C1
     C1 --> C2 --> C3
     C3 --> C4
     C3 --> C5
-    C4 --> D1
-    C4 --> D2
-    C4 --> D3
-    C4 --> D4
+    C4 -->|PURE_INDEX| D1
+    C4 -->|COST_BASKET| D2
+    C4 -->|STEP_OR_RESERVATION| D3
+    C4 -->|DEFAULT_INTEREST_AND_WINDOW| D4
     E1 --> E2
-    D1 --> E2
-    D2 --> E2
+    E2 -->|Pinned snapshot| D1
+    E2 -->|Pinned snapshot| D2
     D1 --> D5
     D2 --> D5
     D3 --> D5
     D4 --> D5
-    C4 --> F1 --> F2
+    C4 -->|Explicit opt-in + completed evaluation| F1 --> F2
     D5 --> G1
     E2 --> G1
     G1 --> G2
@@ -98,7 +98,7 @@ flowchart TB
 |---|---|---|
 | `Active — Computed` | All schema fields validated, confidence ≥ 0.93, matching `bfs_index_snapshot` rows exist | CHF adjustment trace + notice window + user-sent draft |
 | `Verify Yourself — Not Computed` | Confidence < 0.93 on **any** required field, **or** clause outside the 4-family whitelist | Raw clause citation (page/line span) + reminder date **only**; explicit banner: "the software cannot interpret this clause — verify with your fiduciary" |
-| `Refused — Out of Scope` | Lease classifier hit (Firewall #1) or non-contract document | Explanatory refusal notice citing `OR Art. 269b/269d` / `VMWG Arts. 16–19`; document retained only for the refusal audit log |
+| `Refused — Out of Scope` | Lease classifier hit (Firewall #1) or non-contract document | Explanatory refusal notice; raw document follows the transient rule and only proposed refusal metadata is retained (SCOPE_DECISIONS.md §3) |
 
 Headline portfolio figures count **only** `Active — Computed` clauses. `Verify Yourself` items appear in a collapsible section, never in headline CHF totals — the false-positive trust firewall (Flusswächter pattern).
 
@@ -170,7 +170,7 @@ CREATE TABLE contract_raw (
   tenant_id uuid NOT NULL,
   source_kind text CHECK (source_kind IN ('pdf','scan','photo','email_pdf')),
   source_sha256 bytea NOT NULL,             -- dedup + audit anchor
-  object_vault_key text NOT NULL,           -- encrypted object vault pointer
+  object_vault_key text,                    -- NULL unless separate raw-vault opt-in (SCOPE_DECISIONS.md §3)
   page_count int, language text,
   doc_class text CHECK (doc_class IN
     ('b2b_service','lease_refused','other_refused','unclassified')),
@@ -260,7 +260,7 @@ GROUP BY 1,2,3,4,5;
    - **`k ≥ 50` subscriber gate:** Benchmark-Pro subscribers see a `(family, sector, band, region, quarter)` cell only at `n ≥ 50`, with the exact `n=` displayed on every figure. Below 50, cells pool upward (band → band+1; region → all-CH; quarter → trailing 4 quarters) until the floor is met, else show "insufficient peer data" honestly — never a fabricated median.
    - **`k ≥ 200` public category gate:** publicly published category-level medians (marketing/SEO surfaces) require `n ≥ 200` per category; anything smaller stays subscriber-gated or unpublished.
 4. **`UWG Art. 3 Abs. 1 lit. e` comparability discipline:** methodology page discloses the generalization scheme, pooling order, and blunting rule; figures are neutral statistical medians (no self-favoring framing, no "anlehnend" vendor or counterpart naming — counterparties are never identified in any output); released percentile values are rounded to 2 significant figures so an individual contract cannot be reverse-engineered from a released pair.
-5. **revDSG/nFADP compliance:** processing basis = explicit consent clause at first upload ("pseudonymized, non-reversible contribution to anonymized escalation-norm benchmarks"), versioned in a consent-ledger table; per-tenant HMAC key `k_ledger` KMS-held and rotated yearly; TLS 1.3 everywhere; erasure request cascades `contract_raw`/`trigger_clause`/`computation_trace` + ledger rows by `tenant_pseudonym`; historical *released* aggregates are irreversibly blended by design (`k ≥ 50`) and documented in the privacy notice. Private mode = no projection, benchmark features read-only ("non-contributing" flag).
+5. **Proposed revDSG/nFADP design, not a compliance claim:** processing and retention follow [SCOPE_DECISIONS.md §3](SCOPE_DECISIONS.md). Benchmark contribution requires separate explicit opt-in and a completed evaluation. Pseudonymized data is not called anonymous. HMAC key rotation, stable deletion mapping, released aggregates, and erasure cascades remain design questions for #8; no irreversibility or legal-compliance claim is made.
 
 ---
 
@@ -309,28 +309,15 @@ kvasir-monorepo/
 
 ---
 
-## 11. 10-Week Solo + AI MVP Build Roadmap (pre-gated by Kill Gate K1)
+## 11. Validation-Gated Roadmap
 
-| Week | Deliverable | Exit criterion |
-|---|---|---|
-| 1 | Monorepo rails lift, CI, Cloud Run scaffold, Managed Postgres schema v0, Paddle sandbox | Tenant signup (test mode) works |
-| 2 | PDF/scan ingestion + object vault (CMEK) + **lease classifier v0 (Firewall #1)** + golden-corpus harness | Lease fixtures refused; 3 real B2B contracts ingest |
-| 3 | Multimodal clause extraction + per-field confidence gate + 4-family schema validation | ≥ 80% of pilot clauses produce validated field sets `[HYPOTHESIS]` |
-| 4 | `PURE_INDEX` + `DEFAULT_INTEREST_AND_WINDOW` evaluators; **K1 pilot: 50-contract Swiss B2B corpus** | K1 decision recorded: ≥ 15% of contracts contain ≥ 1 money-trigger, else **KILL** |
-| 5 | `COST_BASKET` + `STEP_OR_RESERVATION` evaluators; `clause_engine` semver + golden regression | Golden suite green; trace fixtures byte-stable |
-| 6 | Daily `BFS` sync job + snapshot pinning + `computation_trace` + Calculation Trace Report | Trace cites exact pinned snapshot IDs; replay is byte-identical |
-| 7 | Revenue Trigger Radar (60–90-day windows) + Mobile PWA push + user-sent notice drafts (DE/FR/IT/EN) | Photo → clause row → push fires; draft renders from trace only |
-| 8 | Ledger projection + `k ≥ 50`/`k ≥ 200` gates + Benchmark Pro UI; fiduciary white-label portal | Synthetic 60-tenant pool yields honest `n=` outputs; white-label PDF matches spec |
-| 9 | Agents 1–4 wired with budgets; macro-wall support; consent ledger; erasure cascade | All four agents run ≥ 1 full cycle unattended |
-| 10 | Hardening: revDSG review, `UWG` vocabulary linter red in CI, PITR/restore drill, status page, pilot cohort onboarding | Pilot sign-off; public launch gate (K2: ≥ 20 paying accounts by M6) |
-
----
+Use [SCOPE_DECISIONS.md §5](SCOPE_DECISIONS.md) for K1, pilot, K2, K3, K4, and later checkpoints. The former week-4 K1 placement contradicted the pre-build gate and is removed. Implementation sequencing after K1 remains a proposal, not an approved 10-week commitment.
 
 ## 12. Security & Operational Runbook (essentials)
 
 - **Secrets:** KMS-held (`k_ledger`, DB creds, Paddle webhook secret); no secrets in code or committed env files; webhook signature checks mandatory.
 - **Least privilege:** agent runtimes read `trigger_clause` metadata only — **no agent role can read raw contract PDFs or full clause text** (column- and vault-level grants); Cloud Run Jobs get per-job service accounts with single-purpose IAM roles.
-- **Immutability:** `bfs_index_snapshot` and `computation_trace` append-only (revoke UPDATE/DELETE at the role level); vault objects retention-locked per tenant retention setting.
+- **Immutability:** `bfs_index_snapshot` and `computation_trace` are proposed append-only records (revoke UPDATE/DELETE at the role level); vault retention and deletion follow [SCOPE_DECISIONS.md §3](SCOPE_DECISIONS.md), including backup tombstones.
 - **Incident ladder:** P1 (data exposure) → disable projection job + rotate `k_ledger` + revDSG 72h notice duty; P2 (`BFS` sync regression) → Sentinel halts recompute queue, pinned snapshots keep all historical traces valid by design; P3 (agent drift) → pin model version, replay last 24h.
 - **Cost & runaway guards:** extraction spend capped per tenant; idempotency keys on `(tenant, source_sha256, job_kind)` kill duplicate Cloud Run Job invocations; scale-to-zero keeps idle-month burn near zero.
 - **Change control:** `clause_engine`, extractor prompts, and classifier thresholds are semver'd; every report embeds `engine_version` + pinned snapshot IDs for reproducibility; the `UWG` vocabulary linter runs on every PR (code, copy, templates, marketing).

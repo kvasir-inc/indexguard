@@ -1,7 +1,7 @@
 # Remediation Log
 
 - **Baseline:** `e041c60`
-- **Current increment:** #2 / AC1 rework after [review #6574881602](https://github.com/kvasir-inc/indexguard/pull/11#pullrequestreview-6574881602) and [review #6574994895](https://github.com/kvasir-inc/indexguard/pull/11#pullrequestreview-6574994895)
+- **Current increment:** #2 / AC1 rework after [review #6574881602](https://github.com/kvasir-inc/indexguard/pull/11#pullrequestreview-6574881602) and [review #6574994895](https://github.com/kvasir-inc/indexguard/pull/11#pullrequestreview-6574994895), plus #3 / AC4 canonical-scope remediation
 - **PO decisions:** recorded on [issue #2](https://github.com/kvasir-inc/indexguard/issues/2#issuecomment-8256230120) and in the issue body
 
 ## PO-Approved Dispositions
@@ -22,7 +22,7 @@
 | Residual inline wargame references | REG-028, REG-033, REG-044–REG-045, REG-049–REG-050, REG-054 | Winner-#1 rails/channel thesis, panel consolidation, Kill-#14, Round-5 C2, and Finance R1/R2 references removed or narrowed; mapping expanded below. |
 | BFS role and SLI definition | REG-006 and REG-022–REG-023 | README BFS-role wording and MARKET_POTENTIAL SLI definition corrected from official pages read on 2026-12-31. |
 | Financial and operating figures | REG-009–REG-014, REG-026, REG-029–REG-033, REG-039, REG-046 | Classified as INTERNAL or UNVERIFIED; formula and canonical-model corrections remain #4. |
-| Sibling reuse and overlap | REG-018–REG-020, REG-028, REG-033, REG-044–REG-045, REG-049 | Only the sibling repository’s documentation-only contents are VERIFIED; reuse, residency, workload, channel, and overlap claims are removed or narrowed. |
+| Sibling reuse and overlap | REG-018–REG-020, REG-028, REG-033, REG-044–REG-045, REG-049 | Only the sibling repository’s current documentation and CI-workflow contents are VERIFIED; reuse, residency, workload, channel, and overlap claims are removed or narrowed. |
 | Legal statements | REG-001–REG-004, REG-015–REG-017, REG-027, REG-035, REG-040, REG-048 | UNVERIFIED pending article-level primary-source review under #5. |
 | Stale remediation evidence | Review finding 4 | Mutable SHA/draft statements removed; current PR and CI status are referenced only through their authoritative GitHub locations. |
 | CI scope approval | Review finding 5; PO decision above | Minimal workflow retained with explicit PO approval recorded on issue #2. |
@@ -45,15 +45,27 @@ The filenames below are **audit mapping only**. They are not evidence links, and
 | Inline R5A/R5B references | WARGAMING_CONSENSUS §5 and §10; TECHNICAL_ARCHITECTURE §1 and §4; MARKET_POTENTIAL multiple sections | Dependent claims removed or narrowed; no inline artifact citation is retained as evidence. |
 | Other inline panel/round references: Winner-#1 rails/channel thesis, panel consolidation, Kill-#14, Round-5 C2, Finance R1/R2 | TECHNICAL_ARCHITECTURE §9; BUSINESS_PLAN header and §7; FINANCIAL_MODEL §6.5; MARKET_POTENTIAL §2 and §3.2; VALUE_PROPOSITION §2 | Removed or narrowed to proposed internal hypotheses in the second rework; no validation, reuse, or panel-consensus claim is retained. |
 
+## AC4 / #3 Dispositions
+
+| AC4 finding | Canonical decision and propagation | Rejected alternative / pending work |
+|---|---|---|
+| Free Clause-Scan CHF contradiction | D-01 in SCOPE_DECISIONS.md: trigger count and window dates only, no CHF or drafts; BUSINESS_PLAN and FINANCIAL_MODEL corrected. | CHF teaser and detected-trigger-CHF upgrade copy rejected. |
+| Retention contradiction | SCOPE_DECISIONS.md §3 is the single retention table; TECHNICAL_ARCHITECTURE, README, BUSINESS_PLAN, MARKET_POTENTIAL, and VALUE_PROPOSITION aligned. | Raw vault by default and raw refused-file retention rejected; exact periods remain proposed for #8. |
+| Money-trigger scope | SCOPE_DECISIONS.md §1 defines four families and actionable triggers; unsupported entitlement claims removed or marked out of scope. | Volume/minimum-offtake/standby/mobilization evaluators deferred. |
+| Timeline and roadmap | SCOPE_DECISIONS.md §5 is the single K1–K5/M1–M36 reference; conflicting roadmap sections in BUSINESS_PLAN, TECHNICAL_ARCHITECTURE, MARKET_POTENTIAL, and FINANCIAL_MODEL now link to it. | Engineering before K1, Day-180=100 accounts, fixed ledger-unlock dates, and margin as a silent K4 addition rejected; financial values remain #4. |
+| Sibling overlap/reuse/workload | SCOPE_DECISIONS.md §4 records same buyer universe and current root evidence: seven Markdown files plus docs-ci.yml. REG-018 and REG-059 updated. | Zero overlap, documentation-only claim, proven 40% reuse, and non-overlapping peaks rejected. |
+| Mermaid semantics | SCOPE_DECISIONS.md §6; TECHNICAL_ARCHITECTURE branches/evaluator routes/snapshot reads/consent edge and README ledger-consent edge corrected. | Unlabeled conditional, broadcast evaluator, reversed snapshot, and consent-free projection edges rejected. |
+| Index-series terminology | SCOPE_DECISIONS.md §2 uses the existing proposed LIK/EPI/PPI/BAUPREISINDEX set; SLI is documented as Swiss Wage Index but not enabled. | Enabling SLI without metadata and clause-demand review deferred. |
+
 ## Validation
 
 - `git diff --check`: passed.
-- Tracked Markdown files checked: **9**.
-- Relative Markdown links checked: **68**, with **0 missing targets**.
+- Tracked Markdown files checked: **10**.
+- Relative Markdown links checked: **92**, with **0 missing targets**.
 - Code-fence markers checked: **10**, balanced.
 - Legacy evidence-label lines: **0**.
 - Original dead-file references outside this intentional mapping table: **0**.
-- Evidence-register structure: **54 unique IDs**, no gaps, expected table columns, and explicit coverage for all seven documents.
+- Evidence-register structure: **59 unique IDs**, no gaps, expected table columns, and explicit coverage for all seven documents plus SCOPE_DECISIONS.md.
 - Official BFS guidance and SLI URLs: HTTP 200; relevant text read on 2026-12-31.
 - Current-head CI result: see the **documentation** check on PR #11; this log intentionally does not duplicate a mutable SHA or run state.
 - External URL/content verification and semantic Mermaid review remain pending under #10; minimal CI checks whitespace, relative links, and fence balance only.
@@ -61,6 +73,6 @@ The filenames below are **audit mapping only**. They are not evidence links, and
 ## Explicitly Not Done
 
 - No external claim is approved merely because a homepage is named; only explicit VERIFIED register rows are approved within their stated limits.
-- No financial formula, canonical scope, K1 protocol, security/privacy design, MADR, or arc42 artifact is completed here.
+- No financial formula, K1 protocol, security/privacy design, MADR, or arc42 artifact is completed here; canonical scope is recorded in SCOPE_DECISIONS.md and awaits formal #3 review.
 - No actual K1 work, legal sign-off, product code, deployment, release, or tag is included.
 - REMOVED register rows and the mapping above are audit history, not evidence or retained claims.
