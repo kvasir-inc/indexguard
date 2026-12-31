@@ -157,12 +157,12 @@ The ledger is a proposed asset whose defensibility is unvalidated. Proposed prod
 
 ## 7. Proposed Guardrails (Product Scope, Not Legal Conclusions)
 
-1. **Compute as written, or refuse.** The engine computes per the clause text as written against a version-pinned official `BFS` snapshot, and cites both. Anything ambiguous, bespoke, or below the 0.93 confidence gate → `Verify Yourself — Not Computed`: no CHF figure, no draft letter, ever.
+1. **Compute as written, or refuse (proposed).** The engine would compute per the clause text as written against a version-pinned official `BFS` snapshot, and cite both. Anything ambiguous, bespoke, or below the 0.93 confidence gate would grade `Verify Yourself — Not Computed`: no CHF figure or draft letter under the proposed scope.
 2. **Proposed no-interpretation and no-assurance guardrails.** Legal-assurance vocabulary is banned per `UWG Art. 3` (no "watertight", no seals, no outcome guarantees). Deadline alerts are proposed, not guaranteed. Outputs are a proposed factual `Clause Calculation Trace`; no legal-validity assertion or regulatory clearance is made, and related questions remain OPEN for counsel.
 3. **Proposed no-dispatch, no-`SchKG`-dunning, and no-custody design.** The user sends every notice. `OR Art. 104` default-rate arithmetic uses documented overdue amounts only; day-count and application remain OPEN. No payment intermediation or funds custody is proposed; UPL/FINMA/SchKG perimeter questions remain OPEN for counsel.
-4. **Proposed lease quarantine and review.** Suspected residential and commercial leases are quarantined for human review and possible refusal, with appeal. Limited OR Art. 269 b/269 d and VMWG Arts. 16–19 rules are VERIFIED; BGE 110 II 494 and case-specific application remain OPEN for counsel.
+4. **Proposed lease quarantine and review.** Suspected residential and commercial leases would be quarantined for human review and possible refusal, with appeal. Limited OR Art. 269 b/269 d and VMWG Arts. 16–19 rules are VERIFIED; BGE 110 II 494 and case-specific application remain OPEN for counsel.
 5. **Proposed macro-wall support.** Interpretation questions are not answered individually under the proposed product design: templated refusal macros + fiduciary referral. Whether this is legally sufficient remains OPEN for counsel.
-6. **Snapshot integrity.** Every computation pins the exact `BFS` base-year series ID, release date, and index values — reproducible and audit-safe years later.
+6. **Proposed snapshot integrity.** Every proposed computation would pin the exact `BFS` base-year series ID, release date, and index values. Implementation, enforcement, audit safety, and reproducibility over time are UNVERIFIED #8/#9; no years-later guarantee is claimed.
 
 ### What we will never claim
 

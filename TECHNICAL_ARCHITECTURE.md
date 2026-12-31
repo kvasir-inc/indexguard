@@ -50,6 +50,7 @@ flowchart TB
         D3["STEP_OR_RESERVATION evaluator\n(dated schedule / notice window)"]
         D4["DEFAULT_INTEREST_AND_WINDOW\nevaluator (OR Art. 104: 5 percent p.a.)"]
         D5["Deadline Radar:\n60-90-day pre-notice calendar\nper active contract"]
+        D6["Completed Evaluation\n(user-confirmed trace; proposed)"]
     end
     subgraph BFS["Version-Pinned BFS Snapshot Ledger"]
         E1["Daily Cloud Run Job:\nofficial BFS opendata / STAT-TAB sync\n(LIK, EPI/PPI, Baupreisindex;\nofficial chaining tables)"]
@@ -84,11 +85,12 @@ flowchart TB
     E1 --> E2
     E2 -->|Pinned snapshot| D1
     E2 -->|Pinned snapshot| D2
-    D1 --> D5
-    D2 --> D5
-    D3 --> D5
-    D4 --> D5
-    C4 -->|Explicit opt-in + completed evaluation| F1 --> F2
+    D1 --> D6
+    D2 --> D6
+    D3 --> D6
+    D4 --> D6
+    D6 --> D5
+    D6 -->|Separate explicit opt-in + completed evaluation| F1 --> F2
     D5 --> G1
     E2 --> G1
     G1 --> G2

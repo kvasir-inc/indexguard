@@ -86,7 +86,7 @@ All targets are planning hypotheses unless explicitly identified as an accepted 
 - Lease classifier branches must be labeled `Yes` and `No`; every diagram path for suspected leases must route through proposed quarantine/human review/appeal to labeled manual reclassification or confirmed refusal, with no direct auto-decline edge and no CHF/trace/draft/ledger output before release.
 - Accepted clauses route to the evaluator for their own family, not to every evaluator.
 - Snapshot stores are read by the index evaluators; arrows must not imply that evaluators write official snapshots.
-- Ledger projection requires a separately labeled explicit opt-in and completed evaluation before the projection edge.
+- Ledger projection requires a separately labeled explicit opt-in and completed evaluation before the projection edge, topologically after the family evaluator and a user-confirmed completed-evaluation node; direct extraction-to-ledger edges are rejected.
 - Diagrams are proposed design views and must match the text rather than imply implemented behavior.
 
 ## 7. Rejected or Deferred Alternatives

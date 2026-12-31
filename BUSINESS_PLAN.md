@@ -111,9 +111,9 @@ Every monthly report is a **ranked list of contract revenue events**, not a dash
 
 | Mechanism | Purpose |
 |---|---|
-| Closed 4-family whitelist + `Verify Yourself — Not Computed` | One wrong CHF figure in a notice would be fatal; refusing to compute is the feature |
-| `Clause Calculation Trace` on every figure | Auditable line-by-line by the customer's own *Treuhänder*: clause text + pinned BFS snapshot + arithmetic |
-| Version-pinned BFS snapshots | "Which LIK value did we use on date X?" is always answerable — audit-safe by construction |
+| Closed 4-family whitelist + `Verify Yourself — Not Computed` | Potential financial/legal impact is UNVERIFIED; refusing computation is a proposed risk control, not a guarantee |
+| Proposed `Clause Calculation Trace` on every figure | Would support line-by-line review by the customer's own *Treuhänder*: clause text + pinned BFS snapshot + arithmetic; implementation and audit effectiveness UNVERIFIED #8/#9 |
+| Proposed version-pinned BFS snapshots | "Which LIK value did we use on date X?" would be a proposed historical lookup; availability, enforcement, and audit safety are UNVERIFIED #8/#9 — not always answerable by construction |
 | Lease quarantine/review at upload | Proposed scope control; no liability elimination or legal-validity guarantee is claimed |
 | `k ≥ 50` proposed distinct-peer suppression + explicit `n=` | Proposed only; distinct-peer counting, k enforcement, and anonymization remain OPEN #8 — no thin-data or honesty guarantee |
 | User-sent notices, no proposed dispatch | Proposed workflow boundary; UPL and other regulatory questions remain OPEN for counsel |
