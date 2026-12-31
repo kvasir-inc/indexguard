@@ -1,7 +1,7 @@
 # IndexGuard — *Your contracts may contain money-triggers you forget to execute. We read them once, then help you act on time.*
 
-> **Deterministic contractual-revenue radar for Swiss B2B SMEs: the official `BFS` index series, the contract clause, and the exact CHF adjustment — computed as written, cited line by line, noticed on time.**
-> Upload your outgoing customer contracts once — designed to surface indexation windows, escalation notices, and contractual entitlements for user review. `[PRE-LAUNCH HYPOTHESIS]` — this is a pre-launch specification: `0` customers, `0` audited contracts, and every financial figure in these documents is a hypothesis gated on Kill-Gate K1 (the 50-contract Swiss corpus pilot).
+> **Proposed contractual-revenue radar for Swiss B2B SMEs: official `BFS` index series, contract clauses, and illustrative CHF arithmetic as written with citations; deadline and audit outcomes are UNVERIFIED.**
+> Proposed one-time upload of your outgoing customer contracts — designed to surface indexation windows, escalation notices, and contractual entitlements for user review. `[PRE-LAUNCH HYPOTHESIS]` — this is a pre-launch specification: `0` customers, `0` audited contracts, and every financial figure in these documents is a hypothesis gated on Kill-Gate K1 (the 50-contract Swiss corpus pilot).
 
 `kvasir-inc/indexguard` · Web + Mobile PWA · proposed Swiss-hosted design (privacy compliance unverified) · proposed calculation record with user-sent notices
 
@@ -11,7 +11,7 @@
 
 ## ⚠️ Scope Firewall — Proposed Lease Exclusion
 
-Residential and commercial real-estate leases (*Miet-/Pachtverträge*) are **quarantined at upload for classification and possible refusal** as a proposed product-scope and risk decision, not as a legal guarantee or positioning preference. Users can request human review through the appeal path in [LEGAL_REVIEW.md §3](LEGAL_REVIEW.md).
+Residential and commercial real-estate leases (*Miet-/Pachtverträge*) would be **quarantined at upload for classification and possible refusal** as a proposed product-scope and risk decision, not as a legal guarantee or positioning preference. Users would be able to request human review through the appeal path in [LEGAL_REVIEW.md §3](LEGAL_REVIEW.md).
 
 | Official source | Limited proposition and boundary |
 |---|---|
@@ -20,7 +20,7 @@ Residential and commercial real-estate leases (*Miet-/Pachtverträge*) are **qua
 | [OR Art. 269 d](https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/27/317_321_377/20261001/de/html/fedlex-data-admin-ch-eli-cc-27-317_321_377-20261001-de-html-5.html) and [VMWG Art. 19](https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1990/835_835_835/20251001/de/html/fedlex-data-admin-ch-eli-cc-1990-835_835_835-20251001-de-html.html) | Prescribed notice-form requirements and a specific nullity scenario for non-compliant notification; this is not a rule that all software output is void. |
 | [BGE 110 II 494](https://www.bger.ch/files/live/sites/bger/files/pdf/de/110_II_494.pdf) | **OPEN:** retroactivity was not verified during this review. No categorical no-recovery claim is made; qualified Swiss counsel must confirm the holding and locator. |
 
-Equally binding: bespoke clauses outside the **closed 4-family Swiss clause whitelist** (*reine Indexklausel*, *Kostenelement-/Spannungsklausel*, *Preisvorbehalt*, *Verzugszins/Fristen*) — or any extraction below the 0.93 confidence gate — receive **`Verify Yourself — Not Computed`**: no CHF figure, no draft letter, ever. The proposed engine does not interpret clause meaning.
+Equally binding: bespoke clauses outside the **closed 4-family Swiss clause whitelist** (*reine Indexklausel*, *Kostenelement-/Spannungsklausel*, *Preisvorbehalt*, *Verzugszins/Fristen*) — or any extraction below the 0.93 confidence gate — would receive **`Verify Yourself — Not Computed`**: no CHF figure or draft letter under the proposed scope. The proposed engine does not interpret clause meaning.
 
 ## The Problem Hypothesis: Swiss B2B SMEs may under-price contracts
 
@@ -161,7 +161,7 @@ Canonical formulas and results: [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) §2–�
 
 | Tier | Price | Includes |
 |---|---|---|
-| **Free Clause-Scan** | **CHF 0** | Scan up to 2 contracts → detected trigger count & window dates only (no CHF amounts, no drafts) |
+| **Free Clause-Scan** | **CHF 0** | Proposed scan of up to 2 contracts → would report detected trigger count & window dates only (no CHF amounts, no drafts) |
 | **Revenue Radar** | **CHF 79/mo** · **CHF 790/yr** | Up to 50 active customer contracts, monthly `BFS LIK/EPI/PPI/BAUPREISINDEX` sync, 60–90-day pre-notice alerts, `Clause Calculation Trace` report, user-sent notice drafts, Mobile PWA deadline push |
 | **Benchmark Pro** | **CHF 149/mo** · **CHF 1,490/yr** | Up to 200 contracts + **Swiss B2B Escalation-Norms Benchmark Ledger** (proposed `k ≥ 50` distinct-peer subscriber floor, `n=` shown; grain, counting, enforcement, and anonymization OPEN #8) + renewal under-pricing scorecard |
 | **Fiduciary / Multi-Entity** | **CHF 249/mo** · **CHF 2,490/yr** | Up to 15 client entities (+ CHF 12/mo per extra), white-label *Treuhänder* client reports |
@@ -180,7 +180,7 @@ Canonical formulas and results: [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) §2–�
 ## Market Opportunity
 
 - **Beachhead:** Swiss B2B service, maintenance, IT/MSP, cleaning/security, engineering, industrial-supply and logistics SMEs with CHF 0.5–10M annual contract revenue and 10–200 active customer contracts `[PRE-LAUNCH HYPOTHESIS — clause prevalence unproven, gated on K1]`; plus **12,772 `NOGA-6920` fiduciary firms** `[UNVERIFIED — STATENT table/cell pending]` as the white-label multiplier.
-- **Value equation:** one 2% escalation on a single CHF 500k/yr contract = **CHF 10,000/yr illustrative annual arithmetic**; duration, compounding, and recovery are not assessed `[ILLUSTRATIVE EXAMPLE]`. Pay CHF 79/mo → recover/protect CHF 800–15,000/yr `[ILLUSTRATIVE EXAMPLE — per-contract outcomes are computed from the customer's own clauses, not guaranteed]`. Demand-signal note: Accountex and PBL items were removed because article-level sources could not be verified (COMPETITOR_REGISTER.md).
+- **Value equation:** one 2% escalation on a single CHF 500k/yr contract = **CHF 10,000/yr illustrative annual arithmetic**; duration, compounding, and recovery are not assessed `[ILLUSTRATIVE EXAMPLE]`. Pay CHF 79/mo → recover/protect CHF 800–15,000/yr `[ILLUSTRATIVE EXAMPLE — per-contract outcomes would be computed from the customer's own clauses, not guaranteed]`. Demand-signal note: Accountex and PBL items were removed because article-level sources could not be verified (COMPETITOR_REGISTER.md).
 - Full analysis: [`MARKET_POTENTIAL.md`](MARKET_POTENTIAL.md) · Unit math: [`FINANCIAL_MODEL.md`](FINANCIAL_MODEL.md)
 
 ## Internal Wargame Heuristic — Not Validation
@@ -195,20 +195,20 @@ The underlying charter and round artifacts are unavailable, and dependent claims
 |---|---|
 | Clause extraction & confidence QA | AI agents (confidence-gated queues; sub-threshold items batched monthly, **max 3 clarifications per digest**) |
 | Official-series sync & snapshot pinning | Standards-watch agent (`BFS` release calendar, cantonal/sector series drift) |
-| Tier-1 support (DE/FR/IT/EN) | **Macro wall**: templated refusals ("the software cannot interpret your clause — verify with your fiduciary") + fiduciary referral; interpretation questions are never answered individually |
+| Tier-1 support (DE/FR/IT/EN) | **Proposed macro wall**: templated refusals ("the software cannot interpret your clause — verify with your fiduciary") + fiduciary referral; interpretation questions would not be answered individually |
 | Benchmark normalization & proposed k-floor design | Proposed deterministic pipelines and opt-in privacy controls; grain, distinct-peer `n`, enforcement, and compliance remain #8 |
 | **Founder steady-state** | **Under 3 hrs/wk** `[PRE-LAUNCH HYPOTHESIS]`: extraction-QA review of new clause shapes, macro maintenance, benchmark review |
 
-Proposed product guardrails: compute as written or refuse; no legal-assurance vocabulary or outcome guarantee; no dispatch (the user sends every notice); version-pinned official snapshots; and proposed benchmark suppression below 50/200 **distinct independent peers** (subscriber/public) with explicit distinct-peer `n=` and methodology; grain, counting, k enforcement, and anonymization remain OPEN #8. UWG Art. 3(1)(e) is verified; BGE 132 III 414 and the regulatory perimeter remain OPEN for counsel ([LEGAL_REVIEW.md §4](LEGAL_REVIEW.md)).
+Proposed product guardrails: compute as written or refuse; no legal-assurance vocabulary or outcome guarantee; no dispatch (the user would send every notice); version-pinned official snapshots; and proposed benchmark suppression below 50/200 **distinct independent peers** (subscriber/public) with explicit distinct-peer `n=` and methodology; grain, counting, k enforcement, and anonymization remain OPEN #8. UWG Art. 3(1)(e) is verified; BGE 132 III 414 and the regulatory perimeter remain OPEN for counsel ([LEGAL_REVIEW.md §4](LEGAL_REVIEW.md)).
 
 ## What's Inside a `Clause Calculation Trace`
 
-Not a dashboard — an auditable computation record:
+Proposed design — a computation record intended to support review; audit effectiveness is UNVERIFIED #8/#9:
 
-- **The clause and the pinned series:** the exact contract paragraph, quoted, with its clause family and extraction confidence — plus the official `BFS LIK / EPI / PPI / BAUPREISINDEX` series ID, base year, release date, and the exact index values used (start index, end index).
-- **The arithmetic, as written:** base amount → index delta → contractual participation/caps/thresholds → resulting CHF adjustment — reproducible line by line by the customer's own fiduciary — plus the contractual notice deadline and the computed notification date inside the 60–90-day radar.
-- **The draft:** a proposed user-sent adjustment-notice draft (DE/FR/IT/EN) that states facts and figures only. **The user sends it; no dispatch is proposed.**
-- **The grade:** `Computed` or `Verify Yourself — Not Computed`. The second grade carries no CHF figure and no draft — by design.
+- **The clause and the pinned series:** the proposed record would contain the exact contract paragraph, quoted, with its clause family and extraction confidence — plus the official `BFS LIK / EPI / PPI / BAUPREISINDEX` series ID, base year, release date, and the exact index values used (start index, end index).
+- **The arithmetic, as written:** the proposed record would show base amount → index delta → contractual participation/caps/thresholds → resulting CHF adjustment, plus the contractual notice deadline and proposed notification date inside the 60–90-day radar. Line-by-line reproducibility, fiduciary re-audit, and notification-date accuracy are UNVERIFIED #8/#9.
+- **The draft:** a proposed user-sent adjustment-notice draft (DE/FR/IT/EN) that states facts and figures only. **The user would send it; no dispatch is proposed.**
+- **The grade:** proposed `Computed` or `Verify Yourself — Not Computed`. The second grade would carry no CHF figure and no draft under the proposed scope.
 
 ## Kill Gates (the honest kill switch)
 
@@ -224,10 +224,10 @@ Not a dashboard — an auditable computation record:
 ## FAQ
 
 **Is this legal advice?**
-IndexGuard is proposed as calculation software: it reports clause text with citations, computes arithmetic per the clause *as written* against a pinned official index snapshot, and produces a draft **the user sends**. It does not assert legal validity or chase debtors; ambiguous clauses are flagged `Verify Yourself — Not Computed`. UPL/FINMA/SchKG perimeter questions remain OPEN for counsel ([LEGAL_REVIEW.md §4](LEGAL_REVIEW.md)).
+IndexGuard is proposed as calculation software: it would report clause text with citations, compute arithmetic per the clause *as written* against a pinned official index snapshot, and produce a draft **the user would send**. It would not assert legal validity or chase debtors; ambiguous clauses would be flagged `Verify Yourself — Not Computed`. Implementation and audit effectiveness are UNVERIFIED #8/#9. UPL/FINMA/SchKG perimeter questions remain OPEN for counsel ([LEGAL_REVIEW.md §4](LEGAL_REVIEW.md)).
 
 **Why was my lease contract rejected?**
-Real-estate leases are excluded as a **proposed product-scope and risk decision**, not a legal guarantee. Official sources verify the five-year/LIK rule (OR Art. 269 b), the 40% cap (VMWG Art. 16), and prescribed-form/nullity rules (OR Art. 269 d and VMWG Art. 19). Retroactivity under BGE 110 II 494 remains OPEN for counsel, and classifier false-positive/false-negative handling plus appeal are specified in [LEGAL_REVIEW.md §3](LEGAL_REVIEW.md). IndexGuard covers **outgoing B2B customer contracts**: services, maintenance, IT/MSP, cleaning/security, engineering, supply, logistics, SaaS retainers.
+Real-estate leases are excluded as a **proposed product-scope and risk decision**, not a legal guarantee. Official sources verify the five-year/LIK rule (OR Art. 269 b), the 40% cap (VMWG Art. 16), and prescribed-form/nullity rules (OR Art. 269 d and VMWG Art. 19). Retroactivity under BGE 110 II 494 remains OPEN for counsel, and classifier false-positive/false-negative handling plus appeal are specified in [LEGAL_REVIEW.md §3](LEGAL_REVIEW.md). IndexGuard targets **outgoing B2B customer contracts**: services, maintenance, IT/MSP, cleaning/security, engineering, supply, logistics, SaaS retainers.
 
 ## Documentation Index
 
