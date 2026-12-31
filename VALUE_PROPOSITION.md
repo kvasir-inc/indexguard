@@ -8,15 +8,15 @@ This document is the deep-dive Value Proposition for the two buyers IndexGuard i
 
 ---
 
-> **Evidence status:** External claims in this document are **UNVERIFIED** unless the [Evidence Register](EVIDENCE_REGISTER.md) explicitly marks the exact claim `VERIFIED`. Competitor-absence statements are hypotheses pending a bounded search protocol. Internal artifacts referenced by the original dossier are provenance gaps, not available evidence. See the [Remediation Log](REMEDIATION_LOG.md) and the canonical [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md).
+> **Evidence status:** External claims in this document are **UNVERIFIED** unless the [Evidence Register](EVIDENCE_REGISTER.md) explicitly marks the exact claim `VERIFIED`. Competitor-absence statements are hypotheses pending a bounded search protocol. Internal artifacts referenced by the original dossier are provenance gaps, not available evidence. See the [Remediation Log](REMEDIATION_LOG.md) and the canonical [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md), [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md), and [FINANCIAL_RECOMPUTATION.md](FINANCIAL_RECOMPUTATION.md).
 
 
-## 1. Persona A — The Swiss B2B SME Owner / Commercial Lead (5–100 FTE)
+## 1. Persona A — The Swiss B2B SME Owner / Commercial Lead (5–99 FTE)
 
 ### 1.1 Who they are
 
-- Facility-services, cleaning/security, IT/MSP, maintenance, engineering, industrial-supply, or logistics firms — GmbH/AG with 5–100 FTE, CHF 0.5–10M annual contract revenue, 10–200 active outgoing customer contracts `[PRE-LAUNCH HYPOTHESIS — segment sizing; to be validated in the K1 corpus pilot]`.
-- Switzerland counts **629,975 KMU (1–249 FTE)**; **567,551 are micro-enterprises (<10 FTE) — 89.8% of all firms** `[UNVERIFIED — claim-level source pending]`. There is no revenue-operations department; there is the owner, a dispatcher, or the *Treuhänder* — and the contract archive is a folder of PDFs with hand-written margin notes.
+- Facility-services, cleaning/security, IT/MSP, maintenance, engineering, industrial-supply, or logistics firms — GmbH/AG with 5–99 FTE, CHF 0.5–10M annual contract revenue, 10–200 active outgoing customer contracts `[PRE-LAUNCH HYPOTHESIS — segment sizing; to be validated in the K1 corpus pilot]`.
+- Switzerland counts **629,975 KMU (1–249 FTE)**; **567,551 are micro-enterprises (<10 FTE) — 90.09% of KMU** `[UNVERIFIED — claim-level source pending]`. There is no revenue-operations department; there is the owner, a dispatcher, or the *Treuhänder* — and the contract archive is a folder of PDFs with hand-written margin notes.
 - Their contracts may contain **escalation/indexation clauses, notice windows, and unclaimed late-payment interest** within the four proposed families. Volume tiers, standby fees, and other entitlements are outside the current scope. Prevalence is unmeasured and would be tested by the proposed K1 pilot `[PRE-LAUNCH HYPOTHESIS]`.
 
 ### 1.2 Jobs-to-be-done, pains, gains
@@ -115,7 +115,7 @@ The difference is not reading contracts. It is **turning contractual entitlement
 |---|---|---|
 | **Indexation/escalation clause executed on time** | CHF 500k/yr maintenance contract, 2% `LIK`-linked escalation, executed annually instead of missed → **CHF 10,000/yr**, compounding for the contract's remaining life `[ILLUSTRATIVE EXAMPLE]` | **CHF 10,000+/yr** |
 | **Renewal under-pricing corrected** (Benchmark Pro) | Ledger shows the contract escalates below the peer median band (`n=` shown) → renegotiation dossier before renewal | CHF 2,000–8,000/yr `[ILLUSTRATIVE EXAMPLE]` |
-| **Late-payment interest asserted** | Documented overdue amount CHF 48,000, 120 days → statutory default interest per `OR Art. 104 Abs. 1` at 5% p.a. ≈ **CHF 794**, reported as arithmetic on the documented facts | episodic, recurring across the book |
+| **Late-payment interest asserted** | Documented overdue amount CHF 48,000, 120 days → illustrative arithmetic at 5% p.a.: **CHF 800.00** using days/360 or **CHF 789.04** using actual/365 ([PO decision](https://github.com/kvasir-inc/indexguard/issues/4#issuecomment-8258209641)); the legal rate and applicability remain UNVERIFIED | episodic, recurring across the book |
 | **Out-of-scope entitlements** | Volume-bonus / minimum-offtake / standby / mobilization fees are not represented by the four families | Not computed; no CHF figure or draft |
 | **Avoided void action** | A bespoke clause the owner *would* have enforced by gut feeling grades `Verify Yourself — Not Computed` → no legally false notice is sent | unquantified downside avoided |
 
