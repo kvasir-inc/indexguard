@@ -87,7 +87,8 @@ flowchart TB
     Gateway --> Ingest
     Ingest --> LeaseGate{"Lease or Pacht detected?"}
     LeaseGate -->|Yes| DocReview["Document-level quarantine for human review and appeal"]
-    DocReview -->|"Document-level manual release: OCR and clause text"| ZDRLLM
+    DocReview -->|"Document-level manual release: OCR and clause text"| ManualOCR["Document-level manual-release OCR and clause text"]
+    ManualOCR -->|"Structured Clause JSON"| ManualExtract["Document-level manual-release extraction and confidence/whitelist validation"]
     DocReview -->|"Document-level manual release + raw-vault opt-in"| Vault
     DocReview -->|"Confirmed out of scope"| Decline["Refuse with explanatory notice (no CHF / trace / draft / ledger)"]
     Decline --> Gateway
@@ -96,7 +97,7 @@ flowchart TB
     ZDRLLM -->|"Structured Clause JSON"| Extract
     Extract -->|"Confidence 93%+ and Clause In Whitelist"| ClauseLeaseGate{"Second clause-level lease-vocabulary screen\n(suspected lease?)"}
     Extract -->|"Below Gate or Bespoke: Verify Yourself"| Gateway
-    Extract -->|"Document-level manual override after confidence/whitelist"| DocOverride["Manual override\n(skips only second lease screen)"]
+    ManualExtract -->|"Document-level manual override after confidence/whitelist"| DocOverride["Manual override\n(skips only second lease screen)"]
     DocOverride --> Engine
     ClauseLeaseGate -->|Yes| Review["Clause-level quarantine for human review and appeal"]
     ClauseLeaseGate -->|No| Engine
@@ -132,15 +133,17 @@ flowchart LR
         Upload --> LeaseGate{"Lease or Pacht Document Detected?"}
         LeaseGate -->|Yes| DocReview["Document-level quarantine for human review and appeal"]
         LeaseGate -->|No| Gate{"Extraction Confidence 93%+ and Clause in Whitelist?"}
-        DocReview -->|"Document-level manual release: extraction and confidence/whitelist"| Gate
+        DocReview -->|"Document-level manual release: extraction and confidence/whitelist"| ManualGate["Document-level manual-release extraction and confidence/whitelist gate"]
+        ManualGate -->|Yes| ManualSchema["Document-level manual-release structured trigger schema"]
+        ManualGate -->|No| Verify["Verify Yourself — Not Computed"]
         DocReview -->|Confirmed Out of Scope| Decline["Refuse With Explanatory Notice (No CHF / Trace / Draft / Ledger)"]
         Gate -->|Yes| Schema["Proposed Structured Trigger Schema (Index, Base, Window, Notice, Caps)"]
-        Gate -->|No| Verify["Verify Yourself — Not Computed"]
+        Gate -->|No| Verify
     end
 
     subgraph P3["3. Proposed Deterministic Computation"]
         Schema --> ClauseLeaseGate{"Second clause-level lease-vocabulary screen\n(suspected lease?)"}
-        Schema -->|"Document-level manual override after schema/confidence"| DocOverride["Manual override\n(skips only second lease screen)"]
+        ManualSchema -->|"Document-level manual override after schema/confidence"| DocOverride["Manual override\n(skips only second lease screen)"]
         DocOverride --> Pin["Proposed Pin of BFS Series ID, Release Date and Index Value"]
         ClauseLeaseGate -->|Yes| Review["Clause-level quarantine for human review and appeal"]
         ClauseLeaseGate -->|No| Pin
