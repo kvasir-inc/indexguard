@@ -2,7 +2,7 @@
 
 **"Pay CHF 79/mo → Recover or protect CHF 800–15,000/yr — proposed arithmetic from your own contract clauses against the official `BFS` index, cited line by line."** `[ILLUSTRATIVE EXAMPLE — per-contract outcomes would be computed from the customer's own clauses; not an average, not a guarantee]`
 
-This document is the deep-dive Value Proposition for the two buyers IndexGuard is built for, the sub-2-minute "Aha!" experience across Web and Mobile PWA, the quantified value equation with worked Swiss examples, and the *honest* competitive position — including what a CHF 0 calculator and a reminder tool already do better. Plus proposed legal guardrails; the regulatory perimeter remains OPEN for qualified Swiss counsel.
+This document is the deep-dive Value Proposition for two proposed buyers, the sub-2-minute "Aha!" hypothesis across Web and Mobile PWA, the quantified value equation with worked Swiss examples, and the *honest* competitive position using bounded leads in COMPETITOR_REGISTER.md rather than proven calculator/reminder superiority. Plus proposed legal guardrails; the regulatory perimeter remains OPEN for qualified Swiss counsel.
 
 **Status:`[PRE-LAUNCH HYPOTHESIS]`** — `0` customers, `0` audited contracts. Every worked figure below is illustrative or a pre-launch hypothesis, gated on Kill-Gate K1 (the 50-contract Swiss corpus pilot: fewer than 15% of piloted contracts containing an actionable money-trigger → kill).
 
@@ -16,7 +16,7 @@ This document is the deep-dive Value Proposition for the two buyers IndexGuard i
 ### 1.1 Who they are
 
 - Facility-services, cleaning/security, IT/MSP, maintenance, engineering, industrial-supply, or logistics firms — GmbH/AG with 5–99 FTE, CHF 0.5–10M annual contract revenue, 10–200 active outgoing customer contracts `[PRE-LAUNCH HYPOTHESIS — segment sizing; to be validated in the K1 corpus pilot]`.
-- Switzerland counts **629,975 KMU (1–249 FTE)**; **567,551 are micro-enterprises (<10 FTE) — 90.09% of KMU** `[UNVERIFIED — claim-level source pending]`. There is no revenue-operations department; there is the owner, a dispatcher, or the *Treuhänder* — and the contract archive is a folder of PDFs with hand-written margin notes.
+- Switzerland counts **629,975 KMU (1–249 FTE)**; **567,551 are micro-enterprises (<10 FTE) — 90.09% of KMU** `[UNVERIFIED — claim-level source pending]`. The proposed persona may have no dedicated revenue-operations department; an owner, dispatcher, or *Treuhänder* and a PDF contract archive with handwritten margin notes are workflow hypotheses, not measured facts.
 - Their contracts may contain **escalation/indexation clauses, notice windows, and unclaimed late-payment interest** within the four proposed families. Volume tiers, standby fees, and other entitlements are outside the current scope. Prevalence is unmeasured and would be tested by the proposed K1 pilot `[PRE-LAUNCH HYPOTHESIS]`.
 
 ### 1.2 Jobs-to-be-done, pains, gains
@@ -40,17 +40,17 @@ Swiss B2B SME owners are **contract-proud and margin-protective** in the propose
 
 ### 2.1 Who they are
 
-- **12,772 Swiss firms under `NOGA-6920`** (accounting, bookkeeping, fiduciary, tax consulting) `[UNVERIFIED — claim-level source pending]` serve the SME long tail. Commodity bookkeeping may be compressed by AI tooling; differentiation pressure and any sibling channel thesis are unverified hypotheses.
+- **12,772 Swiss firms under `NOGA-6920`** (accounting, bookkeeping, fiduciary, tax consulting) `[UNVERIFIED — claim-level source pending]` may serve smaller businesses. Commodity bookkeeping may be compressed by AI tooling; differentiation pressure and any sibling channel thesis are unverified hypotheses.
 - They may advise on contracts and pricing. Whether dedicated tools for computed, deadline-tracked revenue economics exist, and their actual coverage, remains UNVERIFIED in the bounded [COMPETITOR_REGISTER.md](COMPETITOR_REGISTER.md); no tool-absence claim is made.
 
 ### 2.2 Jobs-to-be-done, pains, gains
 
 | JTBD | Current pain | IndexGuard gain |
 |---|---|---|
-| "Differentiate beyond commodity bookkeeping" | Clients ask why to pay when the AI does the entries | A sellable **annual Contract Revenue Review** under their own brand — white-label PDF, no third-party brand in the client-facing output |
-| "Have the advisory conversation with data" | Escalation-clause advice is anecdote | **Benchmark evidence with `n=` shown**: "peer median across n=85 comparable Swiss SMEs…" `[ILLUSTRATIVE EXAMPLE]` — the fiduciary looks brilliant; we stay invisible |
-| "Serve many clients without 15× the work" | Per-client manual contract review doesn't scale | **CHF 249/mo mandate portal**, up to 15 client entities (+ CHF 12/mo per extra), agent-run pipelines, white-label output |
-| "Avoid liability for advice" | Individualized legal assessment may create exposure; no legal conclusion is made here | Proposed division of responsibilities: we produce the calculation and the fiduciary decides what to advise. Ambiguous clauses are refused (`Verify Yourself`) and interpretation questions are not answered individually; no liability cap or regulatory clearance is claimed |
+| "Differentiate beyond commodity bookkeeping" | Clients ask why to pay when the AI does the entries | A proposed **annual Contract Revenue Review** under their own brand — white-label PDF with no third-party brand in the client-facing output; sellability and implementation are UNVERIFIED |
+| "Have the advisory conversation with data" | Escalation-clause advice is anecdote | **Proposed benchmark evidence with distinct-peer `n=` shown**: "peer median across n=85 comparable Swiss SMEs…" `[ILLUSTRATIVE EXAMPLE]` — fiduciary outcome and invisibility are UNVERIFIED #8 |
+| "Serve many clients without 15× the work" | Per-client manual contract review may not scale; actual effort is UNVERIFIED | **Proposed CHF 249/mo mandate portal**, up to 15 client entities (+ CHF 12/mo per extra), proposed agent-run pipelines and white-label output; scalability and effort reduction are UNVERIFIED |
+| "Avoid liability for advice" | Individualized legal assessment may create exposure; no legal conclusion is made here | Proposed division of responsibilities: we would produce the calculation and the fiduciary would decide what to advise. Ambiguous clauses would be refused (`Verify Yourself`) and interpretation questions would not be answered individually; no liability cap or regulatory clearance is claimed |
 
 ### 2.3 The channel math
 
@@ -70,7 +70,7 @@ Official pages show adjacent and overlapping offerings from ERP, CLM, and legal-
 
 ---
 
-## 3. The `< 2-Minute "Aha!" Experience` — Web + Mobile PWA Deadline UX
+## 3. The `< 2-Minute "Aha!" Hypothesis` — Web + Mobile PWA Deadline UX
 
 ### 3.1 Web (first session)
 
@@ -96,7 +96,7 @@ Official pages show adjacent and overlapping offerings from ERP, CLM, and legal-
 - January: in the proposed scenario, `BFS` releases the new `LIK`; the engine would re-compute; a proposed push notification would show 3 notices due by 14 Feb. Drafts would be reviewed and sent by the owner; actual outcomes are UNVERIFIED.
 - Annual fiduciary meeting: the proposed white-label **Contract Revenue Review** PDF would show reviewed adjustments with proposed traces — their brand, our proposed math. Executed adjustments and outcomes are UNVERIFIED.
 
-The proposed difference is not reading contracts. It is **turning potential contractual entitlements into a deadline-driven review system**; whether the value re-earns every `BFS` release and contractual window remains a customer-validation hypothesis.
+The proposed difference is not reading contracts. It would be **turning potential contractual entitlements into a deadline-driven review system**; whether the value re-earns every `BFS` release and contractual window remains a customer-validation hypothesis.
 
 ### 3.4 Deadline UX design principles (Web + Mobile PWA)
 
@@ -114,7 +114,7 @@ The proposed difference is not reading contracts. It is **turning potential cont
 | Trigger class | Worked example | Annual value |
 |---|---|---|
 | **Indexation/escalation clause executed on time** | CHF 500k/yr maintenance contract, 2% `LIK`-linked escalation, executed annually instead of missed → **CHF 10,000/yr illustrative arithmetic**. Duration, compounding, and recovery are not assessed `[ILLUSTRATIVE EXAMPLE]` | **CHF 10,000/yr illustrative only** |
-| **Renewal under-pricing corrected** (Benchmark Pro) | Ledger shows the contract escalates below the peer median band (`n=` shown) → renegotiation dossier before renewal | CHF 2,000–8,000/yr `[ILLUSTRATIVE EXAMPLE]` |
+| **Renewal under-pricing corrected** (Benchmark Pro) | Proposed ledger would compare the contract with the peer median band (distinct-peer `n=` shown) → proposed renegotiation dossier before renewal; effectiveness is UNVERIFIED #8 | CHF 2,000–8,000/yr `[ILLUSTRATIVE EXAMPLE]` |
 | **Late-payment interest arithmetic** | Documented overdue amount CHF 48,000, 120 days → illustrative arithmetic using the **VERIFIED** `OR Art. 104` 5% annual default rate (REG-063): **CHF 800.00** using days/360 or **CHF 789.04** using actual/365 ([PO decision](https://github.com/kvasir-inc/indexguard/issues/4#issuecomment-8258209641)); day-count convention and legal applicability remain OPEN for counsel | illustrative only; frequency UNVERIFIED |
 | **Out-of-scope entitlements** | Volume-bonus / minimum-offtake / standby / mobilization fees are not represented by the four families | Would not be computed; no CHF figure or draft under the proposed scope |
 | **Refused computation** | A bespoke clause would grade `Verify Yourself — Not Computed` → no CHF figure or draft would be produced; legal effect is not assessed | unquantified proposed risk control |
@@ -146,10 +146,10 @@ The bounded official-source review is recorded in [COMPETITOR_REGISTER.md](COMPE
 The ledger is a proposed asset whose defensibility is unvalidated. Proposed product guardrails:
 
 1. **Opt-in only.** Benchmark participation would require separate explicit consent; a Radar customer would never feed the ledger by default under the proposed design; enforcement remains OPEN #8.
-2. **Pseudonymization at the boundary; anonymization is not claimed.** Clause terms are normalized (sector/size/language-region buckets) before touching the corpus; re-identification controls remain #8.
+2. **Pseudonymization at the boundary; anonymization is not claimed.** Clause terms would be normalized (sector/size/language-region buckets) before touching the proposed corpus; implementation and re-identification controls remain OPEN #8.
 3. **Two proposed suppression floors.** Subscriber-facing named benchmarks would require **50 distinct independent peers**; the public category-level index would require **200 distinct independent peers** per cell. `n` means distinct independent peers, not normalized observation rows. Grain, distinct-peer counting, k enforcement, and anonymization remain OPEN #8. Below a validated floor, the proposed message would be *"not yet enough peer data"*; no enforcement or honesty guarantee is claimed.
 4. **Explicit `n=` and methodology on every proposed claim.** Median, p25–p75 band, normalization basis, and observation vintage would be printed with every proposed figure. UWG Art. 3(1)(e) is VERIFIED only for its statutory comparison wording; BGE 132 III 414 and application to a specific benchmark remain OPEN for counsel. Neutral phrasing and no self-favoring are proposed internal controls.
-5. **Seeding without synthetic data.** The corpus pilot seeds the first cells; empty categories stay empty until real data exists.
+5. **Seeding without synthetic data.** The proposed corpus pilot would seed the first cells; empty categories would stay empty until real data exists.
 6. **Longitudinal, not snapshot.** The proposed ledger would store sequences to support peer-band comparisons; any appreciation or defensibility over time remains a hypothesis.
 7. **Proposed re-earn hypothesis.** Monthly `BFS` releases + rolling contractual notice windows + the quarterly benchmark refresh would form the proposed engagement loop; ledger appreciation and any churn effect are UNVERIFIED (Y1 ~26% → ~17% once Benchmark Pro lands `[PRE-LAUNCH HYPOTHESIS]`).
 
@@ -161,7 +161,7 @@ The ledger is a proposed asset whose defensibility is unvalidated. Proposed prod
 2. **Proposed no-interpretation and no-assurance guardrails.** Proposed vocabulary rules would ban "watertight", seals, and outcome guarantees. UWG Art. 3(1)(e) is VERIFIED only for statutory comparison wording, not as a general safe harbor. Deadline alerts are proposed, not guaranteed. Outputs would be a proposed factual `Clause Calculation Trace`; no legal-validity assertion or regulatory clearance is made, and related questions remain OPEN for counsel.
 3. **Proposed no-dispatch, no-`SchKG`-dunning, and no-custody design.** The user would send every notice. Proposed `OR Art. 104` default-rate arithmetic would use documented overdue amounts only; day-count and application remain OPEN. No payment intermediation or funds custody is proposed; UPL/FINMA/SchKG perimeter questions remain OPEN for counsel.
 4. **Proposed lease quarantine and review.** Suspected residential and commercial leases would be quarantined for human review and possible refusal, with appeal. Limited OR Art. 269 b/269 d and VMWG Arts. 16–19 rules are VERIFIED; BGE 110 II 494 and case-specific application remain OPEN for counsel.
-5. **Proposed macro-wall support.** Interpretation questions are not answered individually under the proposed product design: templated refusal macros + fiduciary referral. Whether this is legally sufficient remains OPEN for counsel.
+5. **Proposed macro-wall support.** Interpretation questions would not be answered individually under the proposed product design: templated refusal macros + fiduciary referral. Whether this is legally sufficient remains OPEN for counsel.
 6. **Proposed snapshot integrity.** Every proposed computation would pin the exact `BFS` base-year series ID, release date, and index values. Implementation, enforcement, audit safety, and reproducibility over time are UNVERIFIED #8/#9; no years-later guarantee is claimed.
 
 ### What we will never claim
@@ -193,17 +193,17 @@ A proposed product whose value is "the math you can defend" would need conspicuo
 
 - *"There's a free calculator for this."* — Flenio provides a public calculator and a separate CHF 0 Free plan (REG-068). That may address one-off arithmetic; it does not verify or negate IndexGuard’s proposed portfolio workflow. Account requirements and competitor capability absence remain unverified.
 - *"My CLM tool already reminds me of deadlines."* — Good — keep it. The bounded review did not establish whether each tool computes CHF adjustments or drafts notices, so no capability-absence claim is made. IndexGuard’s pinned-trace and user-sent draft workflow remains a proposal.
-- *"Is the output legally binding advice?"* — The proposal is a calculation record with citations, not an assertion of legal validity. You send the notice and your fiduciary reviews it; ambiguous clauses are refused. Whether the workflow constitutes regulated legal activity remains OPEN for counsel.
+- *"Is the output legally binding advice?"* — The proposal is a calculation record with citations, not an assertion of legal validity. You would send the notice and your fiduciary would review it; ambiguous clauses would be refused. Whether the workflow constitutes regulated legal activity remains OPEN for counsel.
 - *"Why was my lease quarantined or rejected?"* — Lease exclusion is a proposed product-scope and risk decision with human review/appeal, not an automated legal determination. Limited OR/VMWG form and indexation rules are verified; BGE 110 II 494 and case-specific effects remain OPEN for counsel. IndexGuard targets outgoing B2B customer contracts.
 - *"What if your benchmark is wrong?"* — Every proposed figure would show its distinct-peer `n=`, methodology, normalization basis, and observation vintage. Below the applicable proposed subscriber or public suppression floor, nothing would be shown; counting and enforcement remain OPEN #8.
-- *"We only have 8 contracts."* — The Radar tier covers up to 50; one correctly executed 2% escalation on a CHF 500k/yr contract returns the fee ~10× `[ILLUSTRATIVE EXAMPLE]`.
+- *"We only have 8 contracts."* — The proposed Radar tier would cover up to 50; one correctly executed 2% escalation on a CHF 500k/yr contract could return the fee ~10× `[ILLUSTRATIVE EXAMPLE]`; actual execution and return are UNVERIFIED.
 
 ---
 
 ## FAQ (the questions we actually expect in the K1 pilot)
 
 **"Can't my fiduciary just do this?"**
-Your fiduciary may not ask whether an escalation clause *fired on time*; that is a proposed workflow hypothesis, not a measured fact. Peer-corpus availability remains UNVERIFIED. The white-label tier is a proposed way for your fiduciary to deliver the review using our engine and math.
+Your fiduciary may not ask whether an escalation clause *fired on time*; that is a proposed workflow hypothesis, not a measured fact. Peer-corpus availability remains UNVERIFIED. The white-label tier is a proposed way for your fiduciary to deliver the review using the proposed engine and math.
 
 **"What if the clause extraction is wrong?"**
 Every proposed extraction would carry a confidence score and a visible gate at 0.93; below it, nothing would be computed. Above it, the proposed trace would quote the clause text so you (or your fiduciary) can verify the reading. Confidence is not a correctness guarantee, and human confirmation would be required before a notice is sent; implementation is UNVERIFIED #8/#9.
@@ -223,7 +223,7 @@ Relationship impact is unvalidated. The fiduciary tier proposes white-label outp
 
 - **To the SME owner:** *"You may have negotiated escalation clauses that are not executed on time. We propose to compute them against the official index, cite them line by line, and hand you the notice to send."*
 - **To the fiduciary:** *"If your clients' contract archives are already on your desk, we propose turning them into an annual Contract Revenue Review under your brand — with the math to back it."*
-- **To the skeptic:** *"Proposed no-legal-assurance vocabulary, no dispatch, and no custody. A computation record, a deadline radar, and a benchmark that shows its `n=` — and we refuse to compute what we can't read confidently. Regulatory questions remain open for counsel."*
+- **To the skeptic:** *"Proposed no-legal-assurance vocabulary, no dispatch, and no custody. A proposed computation record, deadline radar, and benchmark that would show its distinct-peer `n=` — and proposed refusal to compute what we can't read confidently. Regulatory questions remain open for counsel."*
 
 ---
 

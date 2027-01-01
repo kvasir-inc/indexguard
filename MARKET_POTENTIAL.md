@@ -14,7 +14,7 @@
 2. **The available dossier sources did not identify an official Swiss federal statistic measuring the share of non-real-estate B2B contracts containing indexation/escalation clauses; this is a bounded finding, not proof of absence.** The original search queries, dates, and coverage are unavailable, so no broader absence claim is made `[PROVENANCE-MISSING]`. The entire market sizing therefore rests on **`[A1]`: a material minority (working planning range 15–40%) of Swiss non-real-estate B2B service/supply contracts carry at least one actionable money-trigger clause** (reine Indexklausel, Kostenelement-/Spannungsklausel, Preisvorbehalt, Verzugszins/Fristen). This assumption is not defended further — it is **proposed for pre-build validation through Kill-Gate K1: a 50-contract Swiss B2B corpus pilot before engineering or marketing spend; if `<15%` contain ≥1 actionable money-trigger, the proposed rule is to kill the project** `[INTERNAL: BUSINESS_PLAN.md §9]`. Corroborating-but-non-proving signals (BFS's own indexation guidance, bexio's AGB §15.3, the Legartis/SPS enterprise campaign) are cited in §2.3–2.4; they justify *running* K1, not skipping it.
 3. **Real-estate leases are excluded as a proposed product-scope and risk decision.** Official sources verify limited OR Art. 269 b/269 d and VMWG Arts. 16–19 propositions (REG-063/REG-064); BGE 110 II 494 and case-specific application remain OPEN for counsel. Suspected leases would be quarantined for human review and possible refusal, with appeal; this is not an implemented capability or legal guarantee.
 4. **Proposed no-assurance vocabulary and no dispatch** ("rechtssicher", "Seal", claim-enforcement promises would be banned). The proposed product would compute arithmetic *as written*, cite the clause paragraph and the pinned BFS snapshot, and the **user would send every notice**. UPL/SchKG and other regulatory questions remain OPEN for counsel `[INTERNAL: proposed guardrail; legal conclusions UNVERIFIED]`.
-5. **Benchmark data is separate opt-in and pseudonymized, not called anonymous.** Participation, hosting, retention, deletion, and any legal review follow [SCOPE_DECISIONS.md §3](SCOPE_DECISIONS.md) and remain subject to #8; no compliance is claimed.
+5. **Benchmark data would be separate opt-in and pseudonymized, not called anonymous.** Proposed participation, hosting, retention, and deletion would follow [SCOPE_DECISIONS.md §3](SCOPE_DECISIONS.md); implementation and any legal review remain OPEN #8; no compliance is claimed.
 
 ---
 
@@ -40,15 +40,15 @@ Anything outside these four families (or below `0.93` extraction confidence) wou
 
 ### 2.1 The buyer pool (grounded exclusively in BFS STATENT 2024)
 - **631,801 total enterprises; 629,975 KMU (1–249 FTE) in 2024** — 99.7% of all Swiss firms `[UNVERIFIED — claim-level source pending]`.
-- The addressable band — firms with **5–99 FTE** — numbers **122,749 firms** (5–9: 63,988 · 10–19: 33,667 · 20–49: 18,951 · 50–99: 6,143) `[UNVERIFIED — claim-level source pending]`. Sub-5-FTE micro-firms are excluded from the planning band: a 2-person consultancy with 3 contracts has no portfolio problem `[A2]`.
-- **12,772 firms** in Buchführung/Wirtschaftsprüfung/Steuerberatung/Treuhand (NOGA 6920, 2024) `[UNVERIFIED — claim-level source pending]`; the association-reachable core is ≈ **5,100 firms** (`TREUHAND|SUISSE` ~4,300 members `[UNVERIFIED — claim-level source pending]`, EXPERTsuisse ~800 `[UNVERIFIED — claim-level source pending]`). Fiduciaries hold their clients' contract archives and are the B2B2B white-label channel (§5.3).
+- The addressable band — firms with **5–99 FTE** — numbers **122,749 firms** (5–9: 63,988 · 10–19: 33,667 · 20–49: 18,951 · 50–99: 6,143) `[UNVERIFIED — claim-level source pending]`. Sub-5-FTE micro-firms are excluded from the planning band: a 2-person consultancy with 3 contracts may have limited portfolio need; this is a planning exclusion hypothesis `[A2]`, not a measured fact.
+- **12,772 firms** in Buchführung/Wirtschaftsprüfung/Steuerberatung/Treuhand (NOGA 6920, 2024) `[UNVERIFIED — claim-level source pending]`; the association-reachable core is ≈ **5,100 firms** (`TREUHAND|SUISSE` ~4,300 members `[UNVERIFIED — claim-level source pending]`, EXPERTsuisse ~800 `[UNVERIFIED — claim-level source pending]`). Fiduciaries may hold their clients' contract archives and are a proposed B2B2B white-label channel hypothesis (§5.3); actual holdings and conversion are UNVERIFIED.
 
 ### 2.2 Vertical segmentation of the band `[A3]`
 No single BFS figure isolates the target sub-basket; the split below is a planning decomposition of the 122,749-firm 5–99-FTE band into verticals plausibly carrying recurring outgoing customer contracts `[A3: vertical split deferred to FINANCIAL_MODEL.md for pinning]`:
 
 | Vertical | Why the pain fits | Planning share of band `[A3]` |
 |---|---|---|
-| Facility management / cleaning / security | Long multi-year service contracts, labor-cost + index pass-through clauses common in practice | ~8–10% |
+| Facility management / cleaning / security | Long multi-year service contracts, labor-cost + index pass-through clauses may be common; prevalence UNVERIFIED | ~8–10% `[A3]` |
 | IT/MSP & managed services | Multi-year SLAs with annual price-adjustment mechanics | ~5–7% |
 | Engineering / planning / architecture | Fee agreements with indexation and renewal windows | ~3–4% |
 | Logistics / transport / warehousing | Fuel- and index-linked surcharge ladders | ~4–6% |
@@ -58,9 +58,9 @@ No single BFS figure isolates the target sub-basket; the split below is a planni
 
 The K1 pilot corpus must be drawn across at least 4 of these verticals, not one — otherwise the prevalence estimate is vertical-biased `[A4]`.
 
-### 2.3 Why the pain is on the *revenue* side and compounds when ignored
+### 2.3 Why revenue-side pain may persist (compounding UNVERIFIED)
 - A missed escalation window may under-price a contract until a later adjustment — a planning hypothesis, not a measured loss or legal recovery conclusion `[A5]`. The proposed retention engine would re-earn its fee on a review calendar; series cadence, notice-window frequency, and `OR Art. 104` day-count/application remain UNVERIFIED or OPEN for counsel.
-- Swiss B2B practice recognizes the full clause taxonomy — `Preisvorbehalt`, `Spannungs-/Kostenelementklauseln`, `Gestaltungsrecht`, reine Indexklauseln — with materially different mechanics per family (percentage pass-through with caps and thresholds, first-adjustment delays, anniversary dates) `[UNVERIFIED — claim-level source pending]`. Interpreting them is bespoke work SMEs do today in Excel + memory `[A6]`.
+- The proposed clause taxonomy hypothesis covers `Preisvorbehalt`, `Spannungs-/Kostenelementklauseln`, `Gestaltungsrecht`, and reine Indexklauseln with materially different mechanics per family (percentage pass-through with caps and thresholds, first-adjustment delays, anniversary dates); recognition and prevalence are UNVERIFIED `[UNVERIFIED — claim-level source pending]`. SMEs may manage them in Excel + memory; current practice is UNVERIFIED `[A6]`.
 
 ### 2.4 Demand signals requiring verification (not proof)
 - **bexio AGB §15.3** permits annual LIK adjustment (Dec 2020 = 100, rounded to the next franc, initial Aug 2023) — one vendor example, not evidence of standard practice or market prevalence ([official AGB PDF](https://cdn.www.bexio.com/assets/content/documents/legal/bexio_agb_DE.pdf)).
@@ -69,7 +69,7 @@ The K1 pilot corpus must be drawn across at least 4 of these verticals, not one 
 - **Accountex (Jul 2026)** was removed from demand evidence because the alleged guide and recommendation could not be located (COMPETITOR_REGISTER.md).
 
 ### 2.5 Why now
-- Post-2022 inflation volatility made Teuerungsklauseln economically live on both sides of Swiss B2B contracts `[A7: qualitative environment claim]`; the 2026 vendor-side repricing asymmetry (indexed supplier pass-through vs. Excel-and-memory customer side) widens annually `[A8]`.
+- Post-2022 inflation volatility may make Teuerungsklauseln economically relevant on both sides of Swiss B2B contracts `[A7: qualitative environment hypothesis]`; any 2026 vendor-side repricing asymmetry (indexed supplier pass-through vs. Excel-and-memory customer side) and its annual trend are UNVERIFIED `[A8]`.
 - The ingestion/extraction substrate is a proposed design; solo-dev economics and any reuse percentage are unvalidated internal planning assumptions `[A9]`.
 - The competitive window is a hypothesis. The bounded official-page review records overlapping formula/indexation features, especially Escalake and PAXLY; it does not approve a whitespace claim, a 12–24-month window, or named fast-follower roadmaps. See [COMPETITOR_REGISTER.md](COMPETITOR_REGISTER.md) `[A10]`.
 
@@ -111,7 +111,7 @@ A wrong CHF adjustment figure could severely damage customer trust `[A18: intern
 
 ### 3.3 DACH expansion (Phase 2, from Y2–Y3) `[A]`
 - **Germany:** the clause taxonomy and Destatis index series may be analogous, but engine portability and the competitor landscape are unverified `[A30: engineering hypothesis; no DE competitor sweep claimed]`.
-- **Austria/Liechtenstein:** small incremental surface on the same rails (AT: Statistik Austria VPI) `[A30]`.
+- **Austria/Liechtenstein:** a small incremental surface on the same rails is hypothetical (AT: Statistik Austria VPI); portability is UNVERIFIED `[A30]`.
 - Expansion is a **data-led hypothesis**: corpus value and cross-border comparability are unvalidated `[A31]`. No expansion claim is made before Swiss Y1 data exists.
 
 ---
@@ -120,7 +120,7 @@ A wrong CHF adjustment figure could severely damage customer trust `[A18: intern
 
 The original 18-row competitor matrix and its presence/absence tallies were removed as evidence. Flenio, ContractValor, Fiscanto, vertragsmanagement.io, DARION-AI, fynk, ContractHero, top.legal, Legartis, Jurilo, otris, index4cloud, Handyman, Yuman, PAXLY, Escalake, bexio, and Abacus remain **research leads only** (REG-038 and COMPETITOR_REGISTER.md). Escalake and PAXLY have overlapping features (REG-069), so no whitespace claim is approved.
 
-No pricing, capability, market-coverage, fast-follower, or absence claim is approved. The hypothesis to test is whether portfolio ingestion, pinned official-series computation, user-sent drafts, and an opt-in corpus create defensible value. A bounded search protocol with claim-level official vendor evidence is required before any comparative publication.
+No pricing, capability, market-coverage, fast-follower, or absence claim is approved. The hypothesis to test is whether portfolio ingestion, pinned official-series computation, user-sent drafts, and an opt-in corpus create defensible value. The completed bounded protocol is in COMPETITOR_REGISTER.md; comparative publication beyond its limited VERIFIED rows remains prohibited.
 
 
 ## 5. Search intent, organic channels & the fiduciary multiplier
@@ -132,7 +132,7 @@ No pricing, capability, market-coverage, fast-follower, or absence claim is appr
 - **Free-tool funnel:** the proposed CHF 0 Clause-Scan is a top-of-funnel hypothesis. Flenio pricing/features and relative conversion performance are unverified; no arithmetic-only competition is proposed.
 
 ### 5.2 Positioning discipline (binding)
-The positioning hypothesis is to sell the **portfolio radar + deterministic official-series CHF math + the appreciating escalation-norms corpus**, not only a calculator or reminder. Competitor prices and threat rankings are UNVERIFIED; ContractValor, Legartis, fynk, and Fiscanto remain leads for a quarterly bounded re-sweep.
+The positioning hypothesis is to sell the **portfolio radar + deterministic official-series CHF math + a proposed escalation-norms corpus whose appreciation is UNVERIFIED**, not only a calculator or reminder. Competitor prices and threat rankings are UNVERIFIED; ContractValor, Legartis, fynk, and Fiscanto remain leads for a quarterly bounded re-sweep.
 
 ### 5.3 Fiduciary multiplier dynamics
 - Channel math: CHF 249/mo white-label across ≤15 client entities (+ CHF 12/mo each) ≈ CHF 16.60/mandate/mo is a pricing hypothesis `[A23]`; resale margin and manual-alternative savings are unvalidated. Each onboarded fiduciary may (a) contribute corpus volume, (b) review calculation discipline, and (c) receive proposed macro-wall referrals; legal effect is UNVERIFIED.
@@ -153,7 +153,7 @@ A quarterly pseudonymized, `n=`-disclosed report may support PR/SEO only after p
 | Fiduciary tier price | CHF 249/mo + CHF 12/mo per extra entity (≤15) | `[INTERNAL: BUSINESS_PLAN.md §4]` |
 | Effective cost per client mandate | ≈ CHF 16.60/mo at full utilization | `[A23]` |
 | Fiduciary resale framing | Contract-economics review as a mandatable service line | `[A23]` |
-| Corpus contribution | A 15-mandate fiduciary imports a multiple of single-SME volume into the ledger | `[A14/A20]` |
+| Corpus contribution | A 15-mandate fiduciary would import a multiple of single-SME volume into the proposed ledger; actual contribution is UNVERIFIED | `[A14/A20]` |
 | Referral role | Proposed recipient of `Verify Yourself` macro-wall referrals; no UPL-safe conclusion | `[UNVERIFIED — regulatory application OPEN for counsel]` |
 | Launch gate | 10-fiduciary vouching cohort before scale marketing | `[INTERNAL: proposed gate in BUSINESS_PLAN.md §5]` |
 
@@ -235,7 +235,7 @@ Every `[A]` in this document, with owner and challenge path (via `EVIDENCE_REGIS
 | A2 | Sub-5-FTE firms excluded from planning band | §2.1 | — |
 | A3 | Vertical split of the 122,749-firm band | §2.2 | K1 corpus design |
 | A4 | K1 corpus drawn across ≥4 verticals | §2.2 | K1 design |
-| A5 | Missed windows under-price for remaining contract life | §2.3 | Y1 retention data (K2/K3) |
+| A5 | Missed windows may affect future pricing; duration and recovery remain OPEN for counsel | §2.3 | Y1 retention data (K2/K3) + counsel |
 | A6 | SMEs manage clauses in Excel + memory today | §2.3 | K1 interviews |
 | A7–A8 | Inflation environment; substrate buildable solo | §2.5 | Build plan |
 | A9–A10 | ~40% rail reuse; 12–24-month corpus window | §2.5 | Quarterly re-sweep |
