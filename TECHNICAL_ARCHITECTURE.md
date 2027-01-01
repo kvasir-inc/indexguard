@@ -74,11 +74,16 @@ flowchart TB
     B2 -->|Yes| B3
     B2 -->|No| C1
     B3 --> B4
-    B4 -->|"Manual release: reclassified non-lease"| C3
+    B4 -->|"Document-level manual release: OCR and schema mapping"| C1
     B4 -->|Confirmed out of scope| B5
-    C1 --> C2 --> C6
-    C6 -->|Yes| B3
+    C1 --> C2
+    C2 --> C6
+    C2 -->|"Document-level manual override after OCR/schema mapping"| B8["Manual override\n(skips only C6)"]
+    B8 --> C3
+    C6 -->|Yes| B6["Clause-level quarantine and human review/appeal"]
     C6 -->|No| C3
+    B6 -->|"Clause-level manual release: reclassified non-lease"| C3
+    B6 -->|Confirmed out of scope| B5
     C3 --> C4
     C3 --> C5
     C4 -->|PURE_INDEX| D1
