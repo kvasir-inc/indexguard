@@ -99,11 +99,13 @@ flowchart TB
     BFS -->|"Monthly Series Releases"| SeriesSync
     SeriesSync --> SnapshotStore
     SnapshotStore -->|"Pinned snapshot"| Engine
-    Engine -->|"Clause Calculation Trace"| TenantDB
-    TenantDB -->|"Proposed opt-in + completed evaluation; row-level pseudonyms (grain OPEN #8)"| BenchEngine
+    Engine --> Evaluation["Completed Evaluation\n(user-confirmed trace; proposed)"]
+    Evaluation -->|"Clause Calculation Trace"| TenantDB
+    Evaluation -->|"Radar and Trace Output"| Gateway
+    Evaluation -->|"Separate explicit opt-in; row-level pseudonyms (grain OPEN #8)"| BenchEngine
     BenchEngine --> BenchDB
     BenchDB -->|"Proposed aggregate medians; distinct-peer n/k OPEN #8"| BenchEngine
-    BenchEngine -->|"Radar, Trace and Benchmark Output"| Gateway
+    BenchEngine -->|"Proposed Benchmark Output"| Gateway
     AgentFleet -.->|"Proposed async upkeep; workload hypothesis"| Ingest
 ```
 
@@ -137,11 +139,12 @@ flowchart LR
     end
 
     subgraph P4["4. Proposed Radar, Notice and Retention"]
-        Grade --> Radar["Proposed Rolling 60-90-Day Revenue Trigger Radar"]
+        Grade --> Evaluation["Completed Evaluation\n(user-confirmed trace; proposed)"]
+        Evaluation --> Radar["Proposed Rolling 60-90-Day Revenue Trigger Radar"]
         Radar -->|"Proposed Push Alert Max 90 Days Ahead"| Draft["Proposed Adjustment Notice Draft (DE / FR / IT / EN)"]
-        Grade --> Trace["Proposed Clause Calculation Trace Report"]
+        Evaluation --> Trace["Proposed Clause Calculation Trace Report"]
         Draft --> Send["User Would Send the Notice (No Product Dispatch Proposed)"]
-        Grade -->|Separate explicit opt-in + completed evaluation| Ledger["Proposed opt-in pseudonymized observation (grain OPEN #8)"]
+        Evaluation -->|Separate explicit opt-in| Ledger["Proposed opt-in pseudonymized observation (grain OPEN #8)"]
         Ledger --> Bench["Proposed Peer Norm Refresh (distinct-peer n/k OPEN #8)"]
         Bench --> Retain(["Proposed Next BFS Release and Next Contract Window"])
     end
