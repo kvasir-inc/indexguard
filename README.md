@@ -5,7 +5,7 @@
 
 `kvasir-inc/indexguard` · Web + Mobile PWA · proposed Swiss-hosted design (privacy compliance unverified) · proposed calculation record with user-sent notices
 
-> **Evidence status:** the [Evidence Register](EVIDENCE_REGISTER.md) covers all seven dossier documents at bounded claim-group level. External claims not explicitly marked `VERIFIED` there are unverified and must not be used as factual marketing claims. See the [Remediation Log](REMEDIATION_LOG.md) and the canonical [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md), [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md), [FINANCIAL_RECOMPUTATION.md](FINANCIAL_RECOMPUTATION.md), [LEGAL_REVIEW.md](LEGAL_REVIEW.md), and [COMPETITOR_REGISTER.md](COMPETITOR_REGISTER.md) for claim-level evidence and open work.
+> **Evidence status:** the [Evidence Register](EVIDENCE_REGISTER.md) covers all seven dossier documents at bounded claim-group level. External claims not explicitly marked `VERIFIED` there are unverified and must not be used as factual marketing claims. See the [Remediation Log](REMEDIATION_LOG.md) and the canonical [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md), [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md), [FINANCIAL_RECOMPUTATION.md](FINANCIAL_RECOMPUTATION.md), [LEGAL_REVIEW.md](LEGAL_REVIEW.md), and [COMPETITOR_REGISTER.md](COMPETITOR_REGISTER.md) for claim-level evidence and open work. The proposed [K1 validation protocol](K1_VALIDATION_PROTOCOL.md) defines sampling, measurements, exact gate arithmetic, and the separate accuracy/paid-demand gates; it does not execute a pilot.
 
 ---
 
@@ -232,7 +232,7 @@ Proposed design — a computation record intended to support review; audit effec
 
 | Gate | Condition | Action |
 |---|---|---|
-| **K1 (pre-build)** | 50-contract Swiss B2B corpus pilot: fewer than **15%** contain an actionable money-trigger | Kill before any engineering/marketing spend — clause prevalence is the dominant risk and stays a gate, not an assumption |
+| **K1 (pre-build)** | 50-contract Swiss B2B corpus pilot: fewer than **15%** contain an actionable money-trigger; **7/50 = 14% fails, 8/50 = 16% passes** | Kill before engineering/marketing spend unless prevalence G0-P and separate extraction-accuracy G0-A pass; paid demand G1-D remains separate — [K1 protocol](K1_VALIDATION_PROTOCOL.md) |
 | **K2** | Fewer than 20 paying accounts by month 6 | Kill |
 | **K3** | Benchmark adoption below 15% by month 15 | Revert to pure Radar pricing |
 | **K4** | Founder steady-state over 5 hrs/wk for 2 consecutive months | Cut the offending channel |
@@ -257,6 +257,7 @@ Real-estate leases would be excluded as a **proposed product-scope and risk deci
 | [`MARKET_POTENTIAL.md`](MARKET_POTENTIAL.md) | TAM/SAM/SOM hypotheses and competitive claims pending source verification |
 | [`EVIDENCE_REGISTER.md`](EVIDENCE_REGISTER.md) | Bounded claim-group evidence status across all seven dossier documents |
 | [`SCOPE_DECISIONS.md`](SCOPE_DECISIONS.md) | Canonical glossary, scope, retention, sibling, timeline, and Mermaid decisions |
+| [`K1_VALIDATION_PROTOCOL.md`](K1_VALIDATION_PROTOCOL.md) | Proposed K1 sampling, consent, measurements, exact threshold arithmetic, and separate accuracy/paid-demand gates; no pilot execution |
 | [`REMEDIATION_LOG.md`](REMEDIATION_LOG.md) | Completed corrections and explicit pending work |
 | [`TECHNICAL_ARCHITECTURE.md`](TECHNICAL_ARCHITECTURE.md) | Ingestion, deterministic engine, snapshot pinning, agent fleet, Swiss hosting |
 | [`FINANCIAL_MODEL.md`](FINANCIAL_MODEL.md) | Canonical assumptions, formulas, P50/P25 scenarios, fees, break-even, and bootstrap |

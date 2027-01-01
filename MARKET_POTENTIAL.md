@@ -99,11 +99,11 @@ Each proposed series would enter the whitelist engine with base-year ID, release
 | **Financial projections** | Canonical hypotheses and formulas: [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) §3–§4; independent checks: [FINANCIAL_RECOMPUTATION.md](FINANCIAL_RECOMPUTATION.md) | All values remain hypotheses |
 
 ### 3.1 The K1 pilot is the sizing instrument, not a formality
-Proposed design of the pre-build pilot `[INTERNAL: BUSINESS_PLAN.md §9]`:
+Proposed design of the pre-build pilot `[INTERNAL: BUSINESS_PLAN.md §9]`, specified fully in [K1_VALIDATION_PROTOCOL.md](K1_VALIDATION_PROTOCOL.md) without executing recruitment or validation:
 - **Corpus:** 50 real Swiss B2B customer contracts (non-lease), sourced via 3–5 friendly SMEs/fiduciaries across ≥4 verticals, de-identified before analysis.
 - **Counted trigger:** ≥1 clause meeting the four-family and actionable-window definition in [SCOPE_DECISIONS.md](SCOPE_DECISIONS.md); other entitlements are excluded.
-- **Kill line:** `<15%` of the 50 contracts (i.e., ≤7) contain any money-trigger → **KILL, no build investment**.
-- **Pass band:** 15–40% → proceed with conservative P25 sizing; >40% → treat as upside, still launch on P25 assumptions `[A17]`.
+- **Kill line:** `<15%` of the 50 contracts (i.e., ≤7) contain any money-trigger → **KILL, no build investment**. Exact arithmetic: **7/50 = 14% fails; 8/50 = 16% passes**, compared before display rounding.
+- **Pass band:** 15–40% → proceed with conservative P25 sizing only after G0-P and G0-A pass; >40% → treat as upside only, with the P25 baseline and G1-D paid-demand gate still applicable `[A17]`.
 - **Proposed honesty rule:** record the pilot result in the remediation log; a failed K1 is a proposed kill gate, not a completed project kill.
 
 ### 3.2 Why SOM is capped by trust, not demand
