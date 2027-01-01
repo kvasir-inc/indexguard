@@ -8,6 +8,7 @@
 - **Independent recomputation:** [FINANCIAL_RECOMPUTATION.md](FINANCIAL_RECOMPUTATION.md)
 - **Legal/source review:** [LEGAL_REVIEW.md](LEGAL_REVIEW.md)
 - **Competitor research:** [COMPETITOR_REGISTER.md](COMPETITOR_REGISTER.md)
+- **K1 protocol:** [K1_VALIDATION_PROTOCOL.md](K1_VALIDATION_PROTOCOL.md) — specification only; no pilot execution
 
 This is the single reference for the decisions propagated by #3. It does not validate market demand, legal conclusions, financial projections, or implementation capability.
 
@@ -69,7 +70,7 @@ All targets are planning hypotheses unless explicitly identified as an accepted 
 
 | Checkpoint | Canonical rule | Type |
 |---|---|---|
-| K1 / M1 (Day 30) | Before engineering or marketing spend, evaluate 50 real, authorized contracts across at least four verticals. `<15%` with an actionable money-trigger invokes the proposed kill rule; synthetic contracts never count toward prevalence. Record the result before build. | Accepted issue-body gate; protocol details remain #6. |
+| K1 / M1 (Day 30) | Before engineering or marketing spend, evaluate 50 real, authorized contracts across at least four verticals. `<15%` with an actionable money-trigger invokes the proposed kill rule; synthetic contracts never count toward prevalence. Exact arithmetic: 7/50 fails and 8/50 passes. Prevalence G0-P and extraction-accuracy G0-A are separate gates; paid demand G1-D is also separate. See [K1_VALIDATION_PROTOCOL.md](K1_VALIDATION_PROTOCOL.md). | Accepted issue-body gate; protocol specified in #6, with #7/#8 approvals and execution still OPEN. |
 | Concierge pilot / M3 (Day 90) | Onboard the proposed 10-fiduciary cohort; at least 8 willing to vouch is the proposed launch gate. Extraction/trace QA thresholds are defined in #7, not invented here. | Proposed pilot gate. |
 | K2 / M6 (Day 180) | Fewer than 20 paying accounts invokes the proposed kill rule for the current GTM thesis. MRR and larger account targets are hypotheses, not additional gates. | Accepted issue-body threshold. |
 | M12 | 85 active accounts is a canonical financial hypothesis, not a kill gate. | [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) §3–§4. |
@@ -79,7 +80,7 @@ All targets are planning hypotheses unless explicitly identified as an accepted 
 | M36 | 195 active accounts is a canonical financial hypothesis only. | [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) §3–§4. |
 | K5 / standing | Any legal-assurance overclaim triggers messaging freeze and rewrite. | Accepted issue-body guardrail. |
 
-**Sequence:** K1 → concierge pilot → K2 → benchmark validation/K3 → later scale checkpoints. No roadmap may schedule engineering before K1. Canonical subscriber and revenue hypotheses are in [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) §3–§4, with independent checks in [FINANCIAL_RECOMPUTATION.md](FINANCIAL_RECOMPUTATION.md).
+**Sequence:** pre-register thresholds → K1 prevalence G0-P and extraction-accuracy G0-A independently → concierge pilot/paid-demand G1-D → K2 → benchmark validation/K3 → later scale checkpoints. No engineering or marketing spend occurs before G0-P and G0-A; no scale marketing occurs before G1-D. Canonical subscriber and revenue hypotheses are in [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) §3–§4, with independent checks in [FINANCIAL_RECOMPUTATION.md](FINANCIAL_RECOMPUTATION.md). Protocol details and non-execution boundary: [K1_VALIDATION_PROTOCOL.md](K1_VALIDATION_PROTOCOL.md).
 
 ## 6. Mermaid Semantics Decision
 

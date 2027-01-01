@@ -136,7 +136,7 @@ Every proposed monthly report would be a **ranked list of potential contract rev
 
 ## 5. Zero-Sales-Team Go-To-Market `[ALL FUNNEL FIGURES: PRE-LAUNCH HYPOTHESIS — gated on K1/K2]`
 
-**Stage 0 — Kill-Gate K1 pilot (M1 / Day 30, before any build/marketing spend).** Recruit fiduciaries/SME owners to contribute 50 real, authorized, de-identified outgoing customer contracts; synthetic fixtures excluded from prevalence; measure the share containing ≥1 money-trigger. **<15% → kill, pre-build.** This is the entire demand thesis in one experiment.
+**Stage 0 — Kill-Gate K1 pilot (M1 / Day 30, before any build/marketing spend).** Recruit fiduciaries/SME owners to contribute 50 real, authorized, de-identified outgoing customer contracts; synthetic fixtures excluded from prevalence; measure the share containing ≥1 money-trigger. **<15% → kill, pre-build.** Exact arithmetic and the separate extraction-accuracy and paid-demand gates are specified in [K1_VALIDATION_PROTOCOL.md](K1_VALIDATION_PROTOCOL.md): no engineering/marketing spend before G0-P and G0-A pass, and no scale marketing before G1-D passes. This is the entire demand thesis in one experiment.
 
 **Proposed Stage 1 — First 10 fiduciary vouching pilots (M2–M3 / Day 90, after K1 passes).** 10 Swiss *Treuhänder* would be onboarded personally (~2 hrs each, front-loaded hypothesis); each would ingest 3–5 client contract portfolios. **Launch gate: 8/10 publicly vouch.** No public launch would occur before it; actual onboarding effort and failure impact are UNVERIFIED.
 
@@ -243,7 +243,7 @@ No cold outbound, paid-ad burn, demo-gating, enterprise RFPs, or "book a call" w
 
 ### 9.1 Metric definitions (so kill criteria can't be gamed)
 - **Paying account:** any direct SME subscription or fiduciary office with ≥3 active client entities, 30+ days after first payment.
-- **Actionable money-trigger:** use the four-family and actionable-window definition in [SCOPE_DECISIONS.md §1](SCOPE_DECISIONS.md), counted once per contract in K1.
+- **Actionable money-trigger:** use the four-family and actionable-window definition in [SCOPE_DECISIONS.md §1](SCOPE_DECISIONS.md), counted once per contract in K1. Measurement definitions and the rule that generic notice/late-interest clauses alone cannot satisfy the core BFS-indexation hypothesis are in [K1_VALIDATION_PROTOCOL.md §2 and §5](K1_VALIDATION_PROTOCOL.md).
 - **Benchmark `n`:** intended to mean distinct independent peers, not observation rows; enforcement and privacy design remain #8 (SCOPE_DECISIONS.md §1).
 - **Benchmark integrity:** proposed QA metric for observations that re-pass normalization QA on re-run; the 90% target is a hypothesis, not an additional gate.
 - **Support load:** proposed inbound tickets per paying user per month, template-replied ones included; the cheap ones would be counted too.
@@ -254,7 +254,7 @@ If a competitor ships credible deterministic BFS-series CHF adjustment math for 
 
 ### 9.3 Validation-gated build sequence
 
-Use [SCOPE_DECISIONS.md §5](SCOPE_DECISIONS.md): K1 → concierge pilot → K2 → benchmark validation/K3 → later scale checkpoints. No engineering is scheduled before K1. The former 10+8-week roadmap and its conflicting checkpoints are withdrawn.
+Use [SCOPE_DECISIONS.md §5](SCOPE_DECISIONS.md) and [K1_VALIDATION_PROTOCOL.md §7](K1_VALIDATION_PROTOCOL.md): pre-register thresholds → K1 prevalence G0-P and extraction-accuracy G0-A independently → concierge pilot/paid-demand G1-D → K2 → benchmark validation/K3 → later scale checkpoints. No engineering or marketing spend occurs before G0-P and G0-A; no scale marketing occurs before G1-D. The former 10+8-week roadmap and its conflicting checkpoints are withdrawn.
 
 ---
 
