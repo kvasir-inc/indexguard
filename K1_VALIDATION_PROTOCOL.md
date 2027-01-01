@@ -36,7 +36,7 @@ Before any execution, the PO must approve the final protocol version and every t
 ## 3. Sampling Frame, Coverage, and Deduplication
 
 1. **Frame:** 50 real, authorized, non-lease outgoing customer contracts from 3–5 contributing SMEs/fiduciaries across at least four verticals. Candidate verticals are facility/cleaning/security, IT/MSP/maintenance, logistics/industrial supply, and engineering/planning. The frame and eligibility rules are fixed before outcomes are inspected.
-2. **Selection:** include all eligible contracts when fewer than 50 are available; otherwise use a reproducible random selection with the method and seed recorded before review. Report any shortfall rather than backfilling with synthetic contracts or convenience substitutes.
+2. **Selection and shortfall:** target exactly 50 eligible contracts at the pre-registered cutoff. Include all eligible contracts when fewer than 50 are available; otherwise use a reproducible random selection with the method and seed recorded before review. If fewer than 50 are eligible at cutoff, G0-P is **NOT EVALUABLE / NOT PASSED for spend purposes**. Report actual `n` and the shortfall; do not impute, backfill with synthetic contracts or convenience substitutes, or compare `x/n` with the 15% gate. A replacement frame requires a new pre-registered version before outcomes are unblinded; no post-hoc denominator changes are allowed.
 3. **Independence and concentration:** report the number of distinct independent businesses, common ownership/control, contracts per business, and contracts per vertical. Do not claim statistical representativeness or independent-peer coverage from 50 contract rows alone. Benchmark `n` remains distinct independent peers, not `count(*)` observations.
 4. **Deduplication:** hash exact files, record contributor and contractual relationship IDs, and link amendments/side letters to the parent. Exact duplicates count once. Distinct relationships are not removed merely because terms are similar.
 5. **Version uncertainty:** record the cutoff and clause-version validity. Unclear amendments or missing version evidence are flagged and reported; they are not silently removed or treated as validated. Denominator treatment for each uncertainty class is fixed before review.
@@ -54,6 +54,8 @@ Before any execution, the PO must approve the final protocol version and every t
 ## 5. Measurement Definitions and Reporting
 
 Every metric reports its numerator, denominator, missing-data count, vertical/business coverage, and protocol version. Denominators are not changed after seeing results.
+
+The `/50` denominators apply only to a completed `n=50` frame. For `n<50`, report actual `n` for descriptive metrics only and mark G0-P **NOT EVALUABLE / NOT PASSED**; do not impute missing contracts or claim a gate ratio. Any `n>50` at analysis is a protocol deviation and is also not gate-evaluable until a new frame is pre-registered; no favorable subset may be selected post hoc.
 
 | Measure | Numerator / denominator | Interpretation and gate use |
 |---|---|---|
@@ -79,6 +81,8 @@ The interval describes uncertainty; it does not change a pre-registered gate. Be
 
 ## 6. Exact Prevalence Threshold Arithmetic
 
+**Evaluability precondition:** G0-P requires exactly 50 eligible contracts at the pre-registered cutoff. If `n<50`, G0-P is **NOT EVALUABLE / NOT PASSED for spend purposes**; `x/n` and the Wilson interval may be descriptive only and cannot be compared with the 15% rule. If `n>50` at analysis, record a deviation and do not select a favorable subset; a new frame must be pre-registered before outcomes are unblinded. No imputation or synthetic backfill is allowed.
+
 Let `x` be the integer number of the 50 eligible contracts with at least one actionable money-trigger. The accepted issue-body rule is `<15%` → kill:
 
 - `x/50 < 0.15` iff `x < 7.5`.
@@ -92,7 +96,7 @@ The 15–40% range remains a planning hypothesis, not proof of demand. A result 
 
 | Gate | Rule and current status | Permitted next step |
 |---|---|---|
-| **G0-P — prevalence (K1 / M1, Day 30)** | Accepted issue-body rule in §6. **Not executed.** | Fail stops the proposal. Pass permits only the next validation activity, not production or scale. |
+| **G0-P — prevalence (K1 / M1, Day 30)** | Accepted issue-body rule in §6, evaluated only at exactly `n=50`. A shortfall is **NOT EVALUABLE / NOT PASSED for spend purposes**, not a pass or a license to impute. **Not executed.** | Fail or non-evaluable status stops the proposal and prevents engineering/marketing spend. Pass permits only the next validation activity, not production or scale. |
 | **G0-A — extraction accuracy (pre-build with K1)** | Critical-field set, calibration method, abstention coverage, and numeric threshold must be pre-registered under #7 before outcomes are inspected. **OPEN #7; not passed.** Any confirmed systemic series/base/party/amount error stops the affected pipeline and requires adjudication. | No engineering or marketing spend until #7 approves the threshold and the gate passes. Human confirmation is required before computed output is used. |
 | **G1-D — paid demand** | WTP is measured independently under §5. The proposed 8/10 fiduciary-vouch gate at M3 and K2 rule `<20 paying accounts` at M6 remain separate accepted/proposed gates. **Not executed.** | No scale marketing until the applicable paid-demand gate passes. Extraction accuracy, usage, quantified value, or confirmed customer value cannot substitute for WTP. No paid pilot occurs without separate opt-in and #8 approval. |
 
@@ -100,7 +104,7 @@ The 15–40% range remains a planning hypothesis, not proof of demand. A result 
 
 ## 8. Required Report and Deviation Record
 
-The eventual report must include: protocol version and pre-registration timestamp; frame and eligibility rules; contributor and independent-business counts; vertical coverage; selection method/seed; deduplication and version log; consent/withdrawal log; missing data; reviewer agreement and adjudication; every numerator/denominator; uncertainty intervals; threshold outcomes; deviations; and stop decisions. Publish only reviewed aggregates with small-cell protection—never raw contracts, direct identifiers, or the reidentification mapping.
+The eventual report must include: protocol version and pre-registration timestamp; frame and eligibility rules; actual `n` and G0-P evaluability status; contributor and independent-business counts; vertical coverage; selection method/seed; deduplication and version log; consent/withdrawal log; missing data; reviewer agreement and adjudication; every numerator/denominator; uncertainty intervals; threshold outcomes; deviations; and stop decisions. Publish only reviewed aggregates with small-cell protection—never raw contracts, direct identifiers, or the reidentification mapping.
 
 Any deviation from the pre-registered frame, denominator, threshold, or adjudication rule is recorded before unblinding results. A failed gate is reported as failed; it is not rewritten as a pass through exclusions, rounding, or a different denominator.
 
@@ -109,7 +113,7 @@ Any deviation from the pre-registered frame, denominator, threshold, or adjudica
 | AC5 requirement | Protocol location | Evidence / boundary |
 |---|---|---|
 | Real authorized contracts; synthetic only for fixtures | §2–§4 | REG-003, REG-016, REG-055, REG-058; no execution |
-| Frame, independence, verticals, deduplication, unit, consent/anonymization, uncertainty | §3–§5 | REG-003, REG-034, REG-037; independence and representativeness remain unproven |
+| Frame, independence, verticals, deduplication, unit, consent/anonymization, uncertainty, and shortfall evaluability | §3–§6 | REG-003, REG-034, REG-037; independence and representativeness remain unproven; `n<50` is not gate-evaluable |
 | Separate trigger, indexation, mapping, field, window, value, confirmed-value, and WTP measures | §2 and §5 | REG-016, REG-043, REG-055; definitions are INTERNAL proposals |
 | Generic notice/late interest insufficient for core hypothesis | §2 and §5 | REG-004, REG-055, REG-063; day-count/application remains OPEN for counsel |
 | Exact `7/50` fail and `8/50` pass arithmetic | §6 | Accepted issue-body `<15%` rule; independently checkable arithmetic |

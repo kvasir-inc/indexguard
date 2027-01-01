@@ -236,7 +236,7 @@ Every `[A]` in this document, with owner and challenge path (via `EVIDENCE_REGIS
 | A3 | Vertical split of the 122,749-firm band | §2.2 | K1 corpus design |
 | A4 | K1 corpus drawn across ≥4 verticals | §2.2 | K1 design |
 | A5 | Missed windows may affect future pricing; duration and recovery remain OPEN for counsel | §2.3 | Y1 retention data (K2/K3) + counsel |
-| A6 | SMEs manage clauses in Excel + memory today | §2.3 | K1 interviews |
+| A6 | SMEs manage clauses in Excel + memory today | §2.3 | K1 document review only; no interviews |
 | A7–A8 | Inflation environment; substrate buildable solo | §2.5 | Build plan |
 | A9–A10 | ~40% rail reuse; 12–24-month corpus window | §2.5 | Quarterly re-sweep |
 | A11–A13 | Portfolio filter, ARPU blend, SAM share | §3 | K2/K3 conversion data |
