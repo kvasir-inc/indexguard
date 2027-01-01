@@ -6,6 +6,8 @@
 - **Change history:** [REMEDIATION_LOG.md](REMEDIATION_LOG.md)
 - **Canonical financial model:** [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md)
 - **Independent recomputation:** [FINANCIAL_RECOMPUTATION.md](FINANCIAL_RECOMPUTATION.md)
+- **Legal/source review:** [LEGAL_REVIEW.md](LEGAL_REVIEW.md)
+- **Competitor research:** [COMPETITOR_REGISTER.md](COMPETITOR_REGISTER.md)
 
 This is the single reference for the decisions propagated by #3. It does not validate market demand, legal conclusions, financial projections, or implementation capability.
 
@@ -15,18 +17,18 @@ This is the single reference for the decisions propagated by #3. It does not val
 |---|---|---|
 | `PURE_INDEX` | Proposed evaluator for a pure index-linked price adjustment using the clause’s named series, base/reference values, thresholds, collars, cadence, and rounding. | INTERNAL design; schema completeness remains #7. |
 | `COST_BASKET` | Proposed evaluator for weighted cost-element/index baskets with fixed shares and caps. | INTERNAL design; schema completeness remains #7. |
-| `STEP_OR_RESERVATION` | Proposed dated step/price-reservation and notice-window evaluator. It does not assess legal validity and computes CHF only from an explicit quantified schedule. | INTERNAL design. |
-| `DEFAULT_INTEREST_AND_WINDOW` | Proposed default-interest arithmetic on user-confirmed overdue amounts plus notice/renewal deadlines. No dunning or counterparty contact. | INTERNAL design; legal propositions remain UNVERIFIED under #5. |
+| `STEP_OR_RESERVATION` | Proposed dated step/price-reservation and notice-window evaluator. It would not assess legal validity and would compute CHF only from an explicit quantified schedule. | INTERNAL design; implementation UNVERIFIED. |
+| `DEFAULT_INTEREST_AND_WINDOW` | Proposed default-interest arithmetic on user-confirmed overdue amounts plus notice/renewal deadlines. No dunning or counterparty contact is proposed. | INTERNAL design; OR Art. 104’s 5% default rate is VERIFIED within REG-063; day-count and application remain OPEN for counsel. |
 | Financial prevalence planning range | 15–40% of contracts with an actionable money-trigger; a planning assumption to be tested by K1, not a measured fact. | `[A]` canonical hypothesis in [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) §1. |
 | Actionable money-trigger | A clause inside one of the four families above with the required fields and an actionable window in the product horizon. K1 counts it once per contract. | INTERNAL definition for the proposed K1 protocol in #6. |
-| Out-of-scope entitlements | Volume-bonus tiers, minimum-offtake/make-whole payments, standby/mobilization fees, and other bespoke entitlements not represented by the four families. No CHF figure, draft, or ledger contribution. | Proposed scope exclusion; not a claim that such clauses lack value. |
+| Out-of-scope entitlements | Volume-bonus tiers, minimum-offtake/make-whole payments, standby/mobilization fees, and other bespoke entitlements not represented by the four families. No CHF figure, draft, or ledger contribution would be produced under the proposed scope. | Proposed scope exclusion; not a claim that such clauses lack value. |
 | Free Clause-Scan | Up to two contracts producing trigger count and window dates only: **no CHF amount, estimated unexecuted CHF, calculation trace, or notice draft**. | Proposed product-scope decision D-01. |
 | Paying account | A direct SME subscription or a fiduciary office with at least three active client entities, measured 30 days after first payment. | INTERNAL definition from BUSINESS_PLAN §9.1; validate in #6. |
 | MRR | Monthly recurring subscription revenue at a point in time; excludes one-off fees. | Metric definition; canonical hypotheses: [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) §3. |
 | ARR | MRR × 12 at a point in time; not revenue recognized during the year. | Metric definition; canonical hypotheses: [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) §3. |
 | Recognized revenue | Subscription revenue earned during a stated period, distinct from ARR and cash collected. | Metric definition; canonical hypotheses: [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) §3. |
 | Blended ARPU | Independent planning assumption per paying account per month; **not derived from tier mix**. Quarterly interpolation inputs are listed separately. | Canonical hypotheses: [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) §1 and quarterly inputs in §4. |
-| Benchmark `n` | Intended to mean distinct independent peers in a disclosed cohort, not observation rows, clauses, or contracts. | Proposed privacy/statistics requirement; enforcement remains #8. |
+| Benchmark `n` | Intended to mean distinct independent peers in a disclosed cohort, not observation rows, clauses, or contracts. The illustrative SQL `count(*)` counts observation rows and does **not** satisfy this definition; row-level pseudonyms also conflict with aggregate-only wording. | Proposed privacy/statistics requirement; grain, distinct-peer counting, k enforcement, and anonymization remain OPEN #8. |
 | `VERIFIED` | The exact limited claim was checked against a read source and is within that source’s support. | EVIDENCE_REGISTER rule. |
 | `UNVERIFIED` | External claim is not approved as an established fact. | EVIDENCE_REGISTER rule. |
 | `INTERNAL` | Product decision, design proposal, or planning assumption, not external evidence. | EVIDENCE_REGISTER rule. |
@@ -38,7 +40,7 @@ This is the single reference for the decisions propagated by #3. It does not val
 
 - **Proposed initial evaluator set:** `LIK`, `EPI`, `PPI`, and `BAUPREISINDEX`, matching the existing technical schema proposal.
 - **SLI:** the official BFS definition is **Schweizerischer Lohnindex / Swiss Wage Index**, measuring nominal and real wages ([official source](https://statistik.admin.ch/de/themen/arbeit-erwerb/schweizerischer-lohnindex); REG-022). SLI is **not enabled** in the initial evaluator set until its metadata and clause demand are assessed.
-- LIK/EPI/PPI/BAUPREISINDEX names, endpoints, base references, and release cadence remain UNVERIFIED until service-specific BFS evidence is captured under #4/#9. Narrative series lists must use the proposed evaluator set rather than implying that SLI is already supported.
+- LIK/EPI/PPI/BAUPREISINDEX names, endpoints, base references, and release cadence remain UNVERIFIED until service-specific BFS evidence is captured under #9. Narrative series lists must use the proposed evaluator set rather than implying that SLI is already supported.
 
 ## 3. Data-Retention Decision Table
 
@@ -49,9 +51,10 @@ All periods below are **proposed defaults requiring #8 privacy/security approval
 | Transient upload processing | Raw bytes exist only for the ingestion job, proposed maximum 24 hours; raw persistence is off by default. | Delete raw bytes at job completion or expiry; include temporary storage in deletion. |
 | Raw-document vault | Store raw documents only after separate explicit user opt-in for trace evidence; proposed maximum 12 months with user-selected earlier deletion. | User deletion triggers vault-object deletion and cryptographic erasure where supported. |
 | Refused documents | Do not retain raw refused documents by default. Retain only proposed refusal metadata: hash, document class, timestamp, and reason, proposed maximum 30 days for abuse analysis. | Delete refusal metadata at expiry or request; raw refused bytes follow the transient rule. |
-| Derived clause data | Retain validated clause fields and citations while the contract is active; low-confidence items retain citation and reminder date only, with no CHF, draft, or ledger contribution. | Delete with the parent contract and propagate to traces and derived stores. |
-| Computation traces | Append-only while required for the active audit record; historical recomputation creates a new linked trace rather than overwriting. | Delete on validated erasure request unless a documented legal hold applies; no hold is assumed here. |
-| Benchmark observations | Separate explicit opt-in only, after a completed evaluation; pseudonymized data is not called anonymous. | Delete by stable tenant mapping; key rotation and released-aggregate treatment remain #8 design questions. |
+| Reviewer/appeal audit data | Only the proposed minimum event fields in LEGAL_REVIEW.md §3. Reviewer identity minimization/pseudonymization, purpose limitation, retention period, deletion, and backup treatment are **OPEN #8**; no logging behavior or period is approved here. | Assign data minimization, retention, deletion, and backup tombstones in #8 before any implementation. |
+| Derived clause data | Would retain validated clause fields and citations while the contract is active; low-confidence items would retain citation and reminder date only, with no CHF, draft, or ledger contribution. | Would delete with the parent contract and propagate to traces and derived stores; implementation UNVERIFIED #8. |
+| Computation traces | Proposed append-only records while required for the active audit record; historical recomputation would create a new linked trace rather than overwriting. Append-only enforcement and historical behavior are UNVERIFIED #8/#9. | Would delete on validated erasure request unless a documented legal hold applies; no hold is assumed here. |
+| Benchmark observations | Separate explicit opt-in only, after a completed evaluation; pseudonymized data is not called anonymous. Row-level pseudonyms versus aggregate-only wording and `count(*)` versus distinct-peer `n` are unresolved mismatches, not enforced controls. | Delete by stable tenant mapping; grain, distinct-peer counting, k enforcement, key rotation, and released-aggregate treatment remain #8 design questions. |
 | Backups | Encrypted backups follow the same classification and retention rules; proposed maximum 35 days. | Purge within the backup cycle; restoration must re-apply deletion tombstones so deleted data is not restored. |
 
 ## 4. Sibling and Reuse Decision
@@ -80,10 +83,10 @@ All targets are planning hypotheses unless explicitly identified as an accepted 
 
 ## 6. Mermaid Semantics Decision
 
-- Lease classifier branches must be labeled `Yes` and `No`.
+- Lease classifier branches must be labeled `Yes` and `No`; every diagram path for suspected leases must route through proposed quarantine/human review/appeal to labeled manual reclassification or confirmed refusal, with no direct auto-decline edge and no CHF/trace/draft/ledger output before release.
 - Accepted clauses route to the evaluator for their own family, not to every evaluator.
 - Snapshot stores are read by the index evaluators; arrows must not imply that evaluators write official snapshots.
-- Ledger projection requires a separately labeled explicit opt-in and completed evaluation before the projection edge.
+- Ledger projection requires a separately labeled explicit opt-in and completed evaluation before the projection edge, topologically after the family evaluator and a user-confirmed completed-evaluation node; direct extraction-to-ledger edges are rejected.
 - Diagrams are proposed design views and must match the text rather than imply implemented behavior.
 
 ## 7. Rejected or Deferred Alternatives

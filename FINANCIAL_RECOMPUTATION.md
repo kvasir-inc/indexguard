@@ -39,20 +39,20 @@ Annual sums:
 | Gross profit | `42,117 × 0.90 = 37,905.30` | `145,114.50 × 0.91 = 132,054.195` | `247,909.50 × 0.91 = 225,597.645` |
 | Variable COGS | `42,117 − 37,905.30 = 4,211.70` | `145,114.50 − 132,054.195 = 13,060.305` | `247,909.50 − 225,597.645 = 22,311.855` |
 | Pre-tax profit | `37,905.30 − 12,000 = 25,905.30` | `132,054.195 − 14,000 = 118,054.195` | `225,597.645 − 15,000 = 210,597.645` |
-| Social charges | `25,905.30 × 0.068 = 1,761.5604` | `118,054.195 × 0.10 = 11,805.4195` | `210,597.645 × 0.10 = 21,059.7645` |
-| Founder net | `25,905.30 − 1,761.5604 = 24,143.7396` | `118,054.195 − 11,805.4195 = 106,248.7755` | `210,597.645 − 21,059.7645 = 189,537.8805` |
+| Social charges | `25,905.30 × 0.05741 = 1,487.223273` | `118,054.195 × 0.10 = 11,805.4195` | `210,597.645 × 0.10 = 21,059.7645` |
+| Founder net | `25,905.30 − 1,487.223273 = 24,418.076727` | `118,054.195 − 11,805.4195 = 106,248.7755` | `210,597.645 − 21,059.7645 = 189,537.8805` |
 | Simple LTV | `105 × 12 × 0.90 / 0.26 = 4,361.53846…` | `114 × 12 × 0.91 / 0.20 = 6,224.40` | `126 × 12 × 0.91 / 0.17 = 8,093.64705…` |
 | LTV:CAC | `4,361.53846… / 95 = 45.91093…` | `6,224.40 / 95 = 65.52` | `8,093.64705… / 95 = 85.19628…` |
 
-Displayed results are CHF 24,143.74, CHF 106,248.78, and CHF 189,537.88 founder net; LTV:CAC is 45.91×, 65.52×, and 85.20×.
+Displayed results are CHF 24,418.08, CHF 106,248.78, and CHF 189,537.88 founder net before cantonal income tax and the admin-cost supplement; LTV:CAC is 45.91×, 65.52×, and 85.20×. The Y1 rate is the official 5.741% bracket, not the earlier 6.8% assumption.
 
 ## 3. Fee and Margin Recompute
 
-Fee formulas:
+Fee formulas (all outputs are planning hypotheses):
 
-- Monthly Checkout: `price × 0.05 + 0.45`.
-- Annual Checkout/month: `(annual price × 0.05 + 0.45) / 12`.
-- Invoice/month: `annual price × 0.035 / 12`.
+- Monthly Checkout placeholder: `price × 0.05 + 0.45` `[A]`. Official MSA clause 3.2 states 5% of SRP + $0.50; CHF 0.45 is not a verified Paddle fee and currency conversion is OPEN.
+- Annual Checkout/month placeholder: `(annual price × 0.05 + 0.45) / 12` `[A]`.
+- Invoice/month: `annual price × 0.035 / 12`; the 3.5% rate is VERIFIED in MSA clause 3.2 and its application here is `[A]`.
 
 | Tier | Monthly fee | Annual fee/month | Invoice fee/month |
 |---|---:|---:|---:|
@@ -106,15 +106,15 @@ Y3 monthly overhead = `15,000 / 12 = CHF 1,250`. Accounts = `1,250 / contributio
 
 ## 6. P25 Recompute
 
-Using `gross profit = revenue × 0.89`, `pre-tax = gross profit − overhead`, and the same social-rate assumptions as P50:
+Using `gross profit = revenue × 0.89` and `pre-tax = gross profit − overhead`. Y1 applies the CHF 530 minimum, Y2 the official 6.728% bracket for CHF 38,000–40,500, and Y3 10%; every application to a founder-profit proxy remains `[A]`:
 
 | Metric | Y1 | Y2 | Y3 |
 |---|---:|---:|---:|
 | Gross profit | `18,500 × .89 = 16,465` | `58,000 × .89 = 51,620` | `92,000 × .89 = 81,880` |
 | Variable COGS | `18,500 − 16,465 = 2,035` | `58,000 − 51,620 = 6,380` | `92,000 − 81,880 = 10,120` |
 | Pre-tax profit | `16,465 − 12,000 = 4,465` | `51,620 − 12,500 = 39,120` | `81,880 − 12,000 = 69,880` |
-| Social charges | `4,465 × .068 = 303.62` | `39,120 × .10 = 3,912` | `69,880 × .10 = 6,988` |
-| Founder net | `4,465 − 303.62 = 4,161.38` | `39,120 − 3,912 = 35,208` | `69,880 − 6,988 = 62,892` |
+| Social charges | `CHF 530 minimum (profit proxy < CHF 10,100)` | `39,120 × .06728 = 2,631.9936` | `69,880 × .10 = 6,988` |
+| Founder net | `4,465 − 530 = 3,935` | `39,120 − 2,631.9936 = 36,488.0064` | `69,880 − 6,988 = 62,892` |
 
 ## 7. Market-Ratio and Bootstrap Checks
 
@@ -137,6 +137,7 @@ All checks passed at full precision before display rounding:
 - Gross profit + variable COGS = recognized revenue.
 - Pre-tax profit + fixed overhead = gross profit.
 - Founder net + social charges = pre-tax profit.
+- **11 source-table/proxy-mapping checks passed.** Source-table-to-model bracket mapping was checked against AHV/IV Merkblatt 2.02 p. 5: P50 Y1 CHF 25,905.30 → CHF 25,500–28,000 / 5.741%; P25 Y1 below CHF 10,100 → CHF 530 minimum (p. 6); P25 Y2 CHF 39,120 → CHF 38,000–40,500 / 6.728%; P50 Y2/Y3 and P25 Y3 above CHF 60,500 → 10%. The separate administration-cost supplement of up to 5% of contributions (p. 6) is excluded, so founder net is before cantonal income tax and that supplement.
 - Bootstrap line items sum to CHF 4,045.
 - Annual/invoice margin denominators use annual price / 12.
 - The 120-day actual/365 result is CHF 789.04; CHF 657.53 is reproduced only at 100 days.
