@@ -87,7 +87,7 @@ flowchart TB
     Gateway --> Ingest
     Ingest --> LeaseGate{"Lease or Pacht detected?"}
     LeaseGate -->|Yes| Review["Quarantine for Human Review and Appeal"]
-    Review -->|"Reclassified non-lease: OCR and clause text"| ZDRLLM
+    Review -->|"Manual release: reclassified non-lease"| Engine
     Review -->|"Reclassified non-lease + raw-vault opt-in"| Vault
     Review -->|"Confirmed out of scope"| Decline["Refuse with explanatory notice (no CHF / trace / draft / ledger)"]
     Decline --> Gateway
@@ -128,7 +128,7 @@ flowchart LR
         Upload --> LeaseGate{"Lease or Pacht Document Detected?"}
         LeaseGate -->|Yes| Review["Quarantine for Human Review and Appeal"]
         LeaseGate -->|No| Gate{"Extraction Confidence 93%+ and Clause in Whitelist?"}
-        Review -->|Reclassified Non-Lease| Gate
+        Review -->|"Manual release: reclassified non-lease"| Pin
         Review -->|Confirmed Out of Scope| Decline["Refuse With Explanatory Notice (No CHF / Trace / Draft / Ledger)"]
         Gate -->|Yes| Schema["Proposed Structured Trigger Schema (Index, Base, Window, Notice, Caps)"]
         Gate -->|No| Verify["Verify Yourself — Not Computed"]

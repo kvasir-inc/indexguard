@@ -74,7 +74,7 @@ flowchart TB
     B2 -->|Yes| B3
     B2 -->|No| C1
     B3 --> B4
-    B4 -->|Reclassified non-lease| C1
+    B4 -->|"Manual release: reclassified non-lease"| C3
     B4 -->|Confirmed out of scope| B5
     C1 --> C2 --> C6
     C6 -->|Yes| B3
