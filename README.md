@@ -94,8 +94,10 @@ flowchart TB
     LeaseGate -->|"No: OCR and clause text"| ZDRLLM
     LeaseGate -->|"No + raw-vault opt-in"| Vault
     ZDRLLM -->|"Structured Clause JSON"| Extract
-    Extract -->|"Confidence 93%+ and Clause In Whitelist"| Engine
+    Extract -->|"Confidence 93%+ and Clause In Whitelist"| ClauseLeaseGate{"Second clause-level lease-vocabulary screen\n(suspected lease?)"}
     Extract -->|"Below Gate or Bespoke: Verify Yourself"| Gateway
+    ClauseLeaseGate -->|Yes| Review
+    ClauseLeaseGate -->|No| Engine
     BFS -->|"Monthly Series Releases"| SeriesSync
     SeriesSync --> SnapshotStore
     SnapshotStore -->|"Pinned snapshot"| Engine
@@ -133,7 +135,9 @@ flowchart LR
     end
 
     subgraph P3["3. Proposed Deterministic Computation"]
-        Schema --> Pin["Proposed Pin of BFS Series ID, Release Date and Index Value"]
+        Schema --> ClauseLeaseGate{"Second clause-level lease-vocabulary screen\n(suspected lease?)"}
+        ClauseLeaseGate -->|Yes| Review
+        ClauseLeaseGate -->|No| Pin["Proposed Pin of BFS Series ID, Release Date and Index Value"]
         Pin --> Calc["Proposed CHF Adjustment Computation Per Clause As Written"]
         Calc --> Grade["Proposed Grade: Computed or Verify Yourself"]
     end

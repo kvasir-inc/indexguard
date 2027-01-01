@@ -43,6 +43,7 @@ flowchart TB
         C3{"confidence gate"}
         C4["0.93 or higher: proposed accepted clause record\n(into trigger_clause active design)"]
         C5["below 0.93 or outside whitelist:\nVerify Yourself - Not Computed\n(proposed citation + deadline storage,\nno CHF figure, no draft)"]
+        C6{"Second clause-level lease-vocabulary screen\n(suspected lease?)"}
     end
     subgraph CORE["Proposed Deterministic Clause Engine (versioned, pure design)"]
         D1["PURE_INDEX evaluator\n(threshold, collar, reset cadence)"]
@@ -75,7 +76,9 @@ flowchart TB
     B3 --> B4
     B4 -->|Reclassified non-lease| C1
     B4 -->|Confirmed out of scope| B5
-    C1 --> C2 --> C3
+    C1 --> C2 --> C6
+    C6 -->|Yes| B3
+    C6 -->|No| C3
     C3 --> C4
     C3 --> C5
     C4 -->|PURE_INDEX| D1
